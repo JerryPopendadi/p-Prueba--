@@ -2,14 +2,14 @@
 /**
  * Plugin Name: THE FACES · Treatments shop page
  * Description: Luxury spa-menu page to find and prepay THE FACES treatments, with the THE FACES header and footer, descriptions in 9 languages, search, category and salon filters, motion and optional video per treatment. Page /prepay-treatments/ (shortcode [thefaces_shop]). /tienda/ redirects here.
- * Version:     1.2.6
+ * Version:     1.2.7
  * Author:      THE FACES
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TF_SHOP_VER', '1.2.6' );
+define( 'TF_SHOP_VER', '1.2.7' );
 define( 'TF_SHOP_URL', plugin_dir_url( __FILE__ ) );
 define( 'TF_SHOP_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -132,6 +132,13 @@ function tf_shop_shortcode( $atts ) {
 			$descs[ $it['sku'] ] = $i18n['desc'][ $it['sku'] ];
 		}
 	}
+	$rich = array();
+	foreach ( $items as $it ) {
+		if ( isset( $i18n['rich'][ $it['sku'] ] ) ) {
+			$rich[ $it['sku'] ] = $i18n['rich'][ $it['sku'] ];
+		}
+	}
+	$labels = isset( $i18n['labels'] ) ? $i18n['labels'] : array();
 	$hero_video = defined( 'TF_SPA_URL' ) ? TF_SPA_URL . 'assets/media/hero-1280.mp4' : '';
 	$hero_img   = TF_SHOP_URL . 'assets/img/headspa-pool-2.jpg';
 
@@ -208,6 +215,8 @@ body.admin-bar #tfshop .bar{top:32px}body.admin-bar #tfshop.with-hero .bar{top:9
 #tfshop .help b{display:block;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:30px;color:#fff;margin-bottom:6px}
 #tfshop .help a{color:var(--g2);font-weight:500;border-bottom:1px solid rgba(231,198,122,.4)}
 #tfshop [hidden]{display:none!important}
+#tfshop .more{display:inline-flex;align-items:center;gap:12px;margin:14px 0 0;padding:0 0 4px;border:0;border-bottom:1px solid var(--g);background:none;font:inherit;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--g);cursor:pointer;transition:color .3s,gap .4s}#tfshop .more:hover{color:var(--ink);gap:16px}#tfshop .more i{position:relative;width:9px;height:9px}#tfshop .more i:before,#tfshop .more i:after{content:'';position:absolute;left:0;top:4px;width:9px;height:1px;background:currentColor;transition:transform .5s cubic-bezier(.2,.7,.2,1)}#tfshop .more i:after{transform:rotate(90deg)}#tfshop .item.open .more i:after{transform:rotate(0)}#tfshop .rich{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1)}#tfshop .item.open .rich{grid-template-rows:1fr}#tfshop .rin{overflow:hidden;min-height:0}#tfshop .rin>div{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}#tfshop .item.open .rin>div{opacity:1;transform:none}#tfshop .item.open .rin>div:nth-child(2){transition-delay:.08s}#tfshop .item.open .rin>div:nth-child(3){transition-delay:.16s}#tfshop .item.open .rin>div:nth-child(4){transition-delay:.24s}#tfshop .item.open .rin>div:nth-child(5){transition-delay:.32s}#tfshop .rin .rl{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-style:italic;font-weight:300;line-height:1.5;color:var(--ink);margin:22px 0 4px;padding-left:18px;border-left:1px solid var(--g2);max-width:620px}#tfshop .rin .rg{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px;max-width:640px}#tfshop .rin h4{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--g);font-weight:500;margin:22px 0 10px}#tfshop .rin ul{list-style:none;margin:0;padding:0}#tfshop .rin li{position:relative;padding:0 0 9px 20px;font-size:14px;font-weight:300;line-height:1.55;color:#4a453d}#tfshop .rin li:before{content:'';position:absolute;left:0;top:9px;width:9px;height:1px;background:var(--g)}#tfshop .rin .ri{font-size:14px;font-weight:300;line-height:1.65;color:#4a453d;margin:0;max-width:620px}#tfshop .rin .rx{margin:24px 0 6px;padding:18px 22px;background:var(--bg);border-radius:2px;max-width:640px}#tfshop .rin .rx h4{margin-top:0}#tfshop .rin .rx p{margin:0;font-size:13px;font-weight:300;line-height:1.7;color:#5c574e}#tfshop .item.open .media,#tfshop .item.open .act{align-self:start;position:sticky;top:190px}@media(max-width:760px){#tfshop .rin .rg{grid-template-columns:1fr}#tfshop .rin .rl{font-size:17px;padding-left:14px}#tfshop .item.open .media,#tfshop .item.open .act{position:static}}@media(prefers-reduced-motion:reduce){#tfshop .rich,#tfshop .rin>div{transition:none}}
+
 #tfshop .hero-langs{display:none;justify-content:center;margin-top:26px;position:relative;z-index:1}#tfshop .hero-langs button{color:rgba(255,255,255,.7)}#tfshop .hero-langs button.on{color:var(--g2)}@media(max-width:760px){#tfshop .bar-langs{display:none}#tfshop .hero-langs{display:flex}#tfshop .row1{padding:12px 0 6px}#tfshop input[type=search]{height:42px}#tfshop .seg button{padding:8px 13px}}
 
 @media(prefers-reduced-motion:reduce){#tfshop .item{opacity:1;transform:none;transition:none}#tfshop .hero .reveal,#tfshop .scroll{animation:none}}
@@ -281,6 +290,10 @@ body.admin-bar #tfshop .bar{top:32px}body.admin-bar #tfshop.with-hero .bar{top:9
 <p class="meta"><?php echo esc_html( trim( $it['dur'] . ( $it['dur'] && $where ? ' · ' : '' ) . $where ) ); ?></p>
 <h3><a href="<?php echo esc_url( $it['url'] ); ?>"><?php echo esc_html( $it['name'] ); ?></a></h3>
 <p class="sd"><?php echo esc_html( isset( $descs[ $it['sku'] ]['en'] ) ? $descs[ $it['sku'] ]['en'] : $it['short'] ); ?></p>
+			<?php if ( isset( $rich[ $it['sku'] ] ) ) : ?>
+<button type="button" class="more" aria-expanded="false"><span>Discover the ritual</span><i aria-hidden="true"></i></button>
+<div class="rich"><div class="rin"></div></div>
+			<?php endif; ?>
 </div>
 <div class="act">
 <div class="price" data-price><?php echo ( $same ? '' : '<span class="fr" data-t="from">from</span>' ) . esc_html( tf_shop_price( $min ) ); ?><small>IDR</small></div>
@@ -306,6 +319,7 @@ body.admin-bar #tfshop .bar{top:32px}body.admin-bar #tfshop.with-hero .bar{top:9
 <div class="help"><div><b data-t="help_t">Not sure which ritual to choose?</b><span data-t="help">Our team will help you on WhatsApp.</span><br>
 <a href="https://wa.me/6282266999965" target="_blank" rel="noopener">Ubud · +62 822 6699 9965</a> &nbsp;·&nbsp; <a href="https://wa.me/6281337709190" target="_blank" rel="noopener">Sanur · +62 813 3770 9190</a></div></div>
 <script type="application/json" id="tfs-desc"><?php echo wp_json_encode( $descs ); ?></script>
+<script type="application/json" id="tfs-rich"><?php echo wp_json_encode( array( 'r' => $rich, 'l' => $labels ) ); ?></script>
 <script>
 (function(){
 var root=document.getElementById('tfshop');if(!root){return}
@@ -321,6 +335,17 @@ th:{eye:'THE FACES · อูบุด และ ซานูร์',h1:'ชำ�
 ja:{eye:'THE FACES · ウブド & サヌール',h1:'<em>リチュアル</em>を事前予約',lead:'施術とサロンを選び、オンラインで支払い、ご都合のよい日をお選びください。有効期限6か月。',s1:'施術を選ぶ',s2:'ウブドまたはサヌール',s3:'オンライン決済',s4:'日付を選ぶ',ph:'施術を検索…',all_s:'すべてのサロン',all_t:'すべての施術',from:'から',only:'{s}のみ',book:'予約',none:'該当する施術がありません。',help_t:'どれを選べばよいか迷ったら',help:'WhatsAppでチームがご案内します。',cats:{'Face massage':'フェイシャルマッサージ','Air kiss & foam':'Air kiss & 泡','Head spa & hair':'ヘッドスパ & ヘア','Cleansing & care':'クレンジング & ケア','Five elements':'五元素','Packages':'パッケージ','For couples':'カップル','For men':'メンズ','Body, feet & legs':'ボディ・足・脚'}}
 };
 var D={};try{D=JSON.parse(document.getElementById('tfs-desc').textContent)}catch(e){}
+var RD={r:{},l:{}};try{RD=JSON.parse(document.getElementById('tfs-rich').textContent)}catch(e){}
+function esc(t){var e=document.createElement('i');e.textContent=t||'';return e.innerHTML}
+function rich(it,l){var box=it.querySelector('.rin');if(!box){return}var all=RD.r[it.getAttribute('data-sku')];if(!all){return}
+var x=all[l]?all[l]:all.en,ll=all[l]?l:'en',L=RD.l[ll]||RD.l.en,UL=RD.l[l]||L,h='';
+box.setAttribute('lang',ll);it.querySelector('.more span').textContent=it.classList.contains('open')?UL.less:UL.more;
+h+='<div><p class="rl">'+esc(x.lead)+'</p></div>';
+var cols='';if(x.includes&&x.includes.length){cols+='<div><h4>'+esc(L.includes)+'</h4><ul><li>'+x.includes.map(esc).join('</li><li>')+'</li></ul></div>'}
+if(x.benefits&&x.benefits.length){cols+='<div><h4>'+esc(L.benefits)+'</h4><ul><li>'+x.benefits.map(esc).join('</li><li>')+'</li></ul></div>'}
+if(cols){h+='<div class="rg">'+cols+'</div>'}
+if(x.ideal){h+='<div><h4>'+esc(L.ideal)+'</h4><p class="ri">'+esc(x.ideal)+'</p></div>'}
+h+='<div class="rx"><h4>'+esc(L.exp)+'</h4><p>'+esc(L.exp_text)+'</p></div>';box.innerHTML=h}
 function $$(s,el){return [].slice.call((el||root).querySelectorAll(s))}
 var st={q:'',cat:'',salon:'',lang:'en'};
 function setLang(l){if(!UI[l]){l='en'}st.lang=l;var u=UI[l];
@@ -328,7 +353,7 @@ $$('[data-t]').forEach(function(el){var k=el.getAttribute('data-t');if(u[k]){if(
 $$('[data-tp]').forEach(function(el){el.setAttribute('placeholder',u[el.getAttribute('data-tp')])});
 $$('[data-only]').forEach(function(el){el.textContent=u.only.replace('{s}',el.getAttribute('data-only'))});
 $$('[data-c]').forEach(function(el){var c=el.getAttribute('data-c');el.textContent=(u.cats&&u.cats[c])||c});
-$$('.item').forEach(function(it){var d=D[it.getAttribute('data-sku')];if(d){it.querySelector('.sd').textContent=d[l]||d.en}});
+$$('.item').forEach(function(it){var d=D[it.getAttribute('data-sku')];if(d){it.querySelector('.sd').textContent=d[l]||d.en}rich(it,l)});
 $$('.langs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===l)});
 root.setAttribute('lang',l);try{sessionStorage.setItem('tfs_lang',l)}catch(e){}}
 function choose(item,s){var bs=$$('.pick button',item);if(!bs.length){return}var t=null;bs.forEach(function(b){if(b.getAttribute('data-s')===s){t=b}});if(!t){t=bs[0]}
@@ -338,11 +363,13 @@ function apply(){var total=0;
 $$('section.grp').forEach(function(sec){var n=0,catOk=!st.cat||sec.getAttribute('data-cat')===st.cat;
 $$('.item',sec).forEach(function(it){var ok=catOk,ss=' '+it.getAttribute('data-salons')+' ';
 if(ok){if(st.salon){ok=ss.indexOf(' '+st.salon+' ')>-1||ss.indexOf(' all ')>-1}}
-if(ok){if(st.q){ok=(it.getAttribute('data-text')+' '+it.querySelector('.sd').textContent.toLowerCase()).indexOf(st.q)>-1}}
+if(ok){if(st.q){ok=(it.getAttribute('data-text')+' '+it.querySelector('.sd').textContent.toLowerCase()+' '+((it.querySelector('.rin')||{}).textContent||'').toLowerCase()).indexOf(st.q)>-1}}
 it.hidden=!ok;if(ok){n++;if(st.salon){choose(it,st.salon)}}});
 sec.hidden=!n;sec.querySelector('.n').textContent=n;total+=n});
 document.getElementById('tfs-none').style.display=total?'none':'block'}
 $$('.pick button').forEach(function(b){b.addEventListener('click',function(){choose(b.closest('.item'),b.getAttribute('data-s'))})});
+$$('.more').forEach(function(b){b.addEventListener('click',function(){var it=b.closest('.item'),o=!it.classList.contains('open');it.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');
+var L=RD.l[st.lang]||RD.l.en;if(L){b.querySelector('span').textContent=o?L.less:L.more}})});
 var q=root.querySelector('#tfs-q');q.addEventListener('input',function(){st.q=q.value.trim().toLowerCase();apply()});
 function group(sel,key,attr){$$(sel).forEach(function(b){b.addEventListener('click',function(){$$(sel).forEach(function(x){x.classList.remove('on')});b.classList.add('on');st[key]=b.getAttribute(attr);apply()})})}
 group('.chips button','cat','data-cat');group('.seg button','salon','data-salon');
