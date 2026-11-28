@@ -2,16 +2,17 @@
 /**
  * Plugin Name: THE FACES · Treatments shop page
  * Description: Luxury spa-menu page to find and prepay THE FACES treatments, with the THE FACES header and footer, descriptions in 9 languages, search, category and salon filters, motion and optional video per treatment. Page /prepay-treatments/ (shortcode [thefaces_shop]). /tienda/ redirects here.
- * Version:     1.2.7
+ * Version:     1.3.0
  * Author:      THE FACES
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TF_SHOP_VER', '1.2.7' );
+define( 'TF_SHOP_VER', '1.3.0' );
 define( 'TF_SHOP_URL', plugin_dir_url( __FILE__ ) );
 define( 'TF_SHOP_DIR', plugin_dir_path( __FILE__ ) );
+require_once TF_SHOP_DIR . 'includes/product-page.php';
 
 function tf_shop_cat_order() {
 	return array( 'Face massage', 'Air kiss & foam', 'Head spa & hair', 'Cleansing & care', 'Five elements', 'Packages', 'For couples', 'For men', 'Body, feet & legs' );
@@ -81,6 +82,7 @@ function tf_shop_data() {
 		}
 		ksort( $buy );
 		$items[] = array(
+			'id'    => $p->get_id(),
 			'sku'   => $p->get_sku(),
 			'name'  => $p->get_name(),
 			'url'   => get_permalink( $p->get_id() ),
@@ -139,6 +141,12 @@ function tf_shop_shortcode( $atts ) {
 		}
 	}
 	$labels = isset( $i18n['labels'] ) ? $i18n['labels'] : array();
+	$names  = array();
+	foreach ( $items as $it ) {
+		if ( isset( $i18n['names'][ $it['sku'] ] ) ) {
+			$names[ $it['sku'] ] = $i18n['names'][ $it['sku'] ];
+		}
+	}
 	$hero_video = defined( 'TF_SPA_URL' ) ? TF_SPA_URL . 'assets/media/hero-1280.mp4' : '';
 	$hero_img   = TF_SHOP_URL . 'assets/img/headspa-pool-2.jpg';
 
@@ -319,7 +327,7 @@ body.admin-bar #tfshop .bar{top:32px}body.admin-bar #tfshop.with-hero .bar{top:9
 <div class="help"><div><b data-t="help_t">Not sure which ritual to choose?</b><span data-t="help">Our team will help you on WhatsApp.</span><br>
 <a href="https://wa.me/6282266999965" target="_blank" rel="noopener">Ubud · +62 822 6699 9965</a> &nbsp;·&nbsp; <a href="https://wa.me/6281337709190" target="_blank" rel="noopener">Sanur · +62 813 3770 9190</a></div></div>
 <script type="application/json" id="tfs-desc"><?php echo wp_json_encode( $descs ); ?></script>
-<script type="application/json" id="tfs-rich"><?php echo wp_json_encode( array( 'r' => $rich, 'l' => $labels ) ); ?></script>
+<script type="application/json" id="tfs-rich"><?php echo wp_json_encode( array( 'r' => $rich, 'l' => $labels, 'n' => $names ) ); ?></script>
 <script>
 (function(){
 var root=document.getElementById('tfshop');if(!root){return}
@@ -353,9 +361,9 @@ $$('[data-t]').forEach(function(el){var k=el.getAttribute('data-t');if(u[k]){if(
 $$('[data-tp]').forEach(function(el){el.setAttribute('placeholder',u[el.getAttribute('data-tp')])});
 $$('[data-only]').forEach(function(el){el.textContent=u.only.replace('{s}',el.getAttribute('data-only'))});
 $$('[data-c]').forEach(function(el){var c=el.getAttribute('data-c');el.textContent=(u.cats&&u.cats[c])||c});
-$$('.item').forEach(function(it){var d=D[it.getAttribute('data-sku')];if(d){it.querySelector('.sd').textContent=d[l]||d.en}rich(it,l)});
+$$('.item').forEach(function(it){var k=it.getAttribute('data-sku'),d=D[k];if(d){it.querySelector('.sd').textContent=d[l]||d.en}rich(it,l);var n=RD.n&&RD.n[k],h=it.querySelector('h3 a');if(n&&h){h.textContent=n[l]||n.en}it.querySelectorAll('h3 a,a.media').forEach(function(a){var u=a.getAttribute('data-u')||a.getAttribute('href');a.setAttribute('data-u',u);a.setAttribute('href',l==='en'?u:u+(u.indexOf('?')>-1?'&':'?')+'lang='+l)})});
 $$('.langs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===l)});
-root.setAttribute('lang',l);try{sessionStorage.setItem('tfs_lang',l)}catch(e){}}
+root.setAttribute('lang',l);try{var su=new URL(location.href);if(l==='en'){su.searchParams.delete('lang')}else{su.searchParams.set('lang',l)}history.replaceState(null,'',su.toString())}catch(e){}}
 function choose(item,s){var bs=$$('.pick button',item);if(!bs.length){return}var t=null;bs.forEach(function(b){if(b.getAttribute('data-s')===s){t=b}});if(!t){t=bs[0]}
 bs.forEach(function(b){b.classList.toggle('on',b===t)});item.querySelector('.book').setAttribute('href',t.getAttribute('data-url'));
 item.querySelector('[data-price]').innerHTML=t.getAttribute('data-p')+'<small>IDR</small>'}
@@ -373,11 +381,12 @@ var L=RD.l[st.lang]||RD.l.en;if(L){b.querySelector('span').textContent=o?L.less:
 var q=root.querySelector('#tfs-q');q.addEventListener('input',function(){st.q=q.value.trim().toLowerCase();apply()});
 function group(sel,key,attr){$$(sel).forEach(function(b){b.addEventListener('click',function(){$$(sel).forEach(function(x){x.classList.remove('on')});b.classList.add('on');st[key]=b.getAttribute(attr);apply()})})}
 group('.chips button','cat','data-cat');group('.seg button','salon','data-salon');
-$$('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))})});
-/* language: ?lang= > this visit > device language */
-var l=null,m=location.search.match(/[?&]lang=([a-z]{2})/);if(m){l=m[1]}
-if(!l){try{l=sessionStorage.getItem('tfs_lang')}catch(e){}}
-if(!l){var nl=(navigator.languages||[navigator.language||'en']);for(var i=0;i<nl.length;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(UI[c]){l=c;break}}}
+$$('.langs button').forEach(function(b){b.addEventListener('click',function(){var x=b.getAttribute('data-lang');try{localStorage.setItem('tf_lang_manual',x)}catch(e){}setLang(x)})});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('tf_lang_manual',a.getAttribute('hreflang'))}catch(x){}}});
+/* language: ?lang= > language chosen on the site > device language */
+var l=null,m=location.search.match(/[?&]lang=([a-z]{2})/);if(m&&UI[m[1]]){l=m[1]}
+if(!l){try{var ml=localStorage.getItem('tf_lang_manual');if(UI[ml]){l=ml}}catch(e){}}
+if(!l){var nl=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);for(var i=0;i<nl.length;i++){var c=String(nl[i]).toLowerCase().split(/[-_]/)[0];if(c==='in'){c='id'}if(c==='be'||c==='kk'){c='ru'}if(UI[c]){l=c;break}}}
 setLang(l||'en');
 /* motion: reveal rows, play treatment videos when visible */
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var it=e.target;if(e.isIntersecting){it.classList.add('in-view');var v=it.querySelector('video[data-src]');if(v){if(!v.src){v.src=v.getAttribute('data-src')}var p=v.play();if(p){p.catch(function(){})}}}else{var v2=it.querySelector('video[data-src]');if(v2){v2.pause()}}})},{rootMargin:'0px 0px -8% 0px'});$$('.item').forEach(function(it){io.observe(it)})}else{$$('.item').forEach(function(it){it.classList.add('in-view')})}
@@ -676,7 +685,7 @@ function tf_shop_template_part( $html, $block ) {
 add_filter( 'render_block_core/template-part', 'tf_shop_template_part', 20, 2 );
 
 function tf_shop_body_class( $classes ) {
-	if ( tf_shop_is_woo_page() ) {
+	if ( tf_shop_is_woo_page() && ! tf_shop_is_treatment() ) {
 		$classes[] = 'tf-woo';
 	}
 	return $classes;
@@ -691,6 +700,11 @@ function tf_shop_woo_assets() {
 	$ver = defined( 'TF_SPA_VERSION' ) ? TF_SPA_VERSION : TF_SHOP_VER;
 	wp_enqueue_style( 'thefaces-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap', array(), null );
 	wp_enqueue_style( 'thefaces-spa', TF_SPA_URL . 'assets/thefaces.css', array(), $ver );
+	if ( tf_shop_is_treatment() ) {
+		wp_add_inline_style( 'thefaces-spa', 'body.admin-bar .tf .top{top:32px}@media (max-width:782px){body.admin-bar .tf .top{top:46px}}' );
+		wp_enqueue_script( 'thefaces-spa', TF_SPA_URL . 'assets/thefaces.js', array(), $ver, true );
+		return;
+	}
 	wp_add_inline_style( 'thefaces-spa', 'body.tf-woo .tf .top{background:rgba(10,10,10,.94)!important;padding:12px 0}body.tf-woo .tf-woo-space{height:92px}body.admin-bar.tf-woo .tf .top{top:32px}@media (max-width:782px){body.admin-bar.tf-woo .tf .top{top:46px}body.tf-woo .tf-woo-space{height:76px}}body.tf-woo{font-family:Montserrat,system-ui,sans-serif}body.tf-woo h1,body.tf-woo .wp-block-post-title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}body.tf-woo .wc-block-components-button:not(.is-link),body.tf-woo .wp-element-button{background:#16130f;color:#fff;border-radius:30px;letter-spacing:.12em;text-transform:uppercase;font-size:13px}body.tf-woo .wc-block-components-button:not(.is-link):hover,body.tf-woo .wp-element-button:hover{background:#B08D45}' );
 	wp_enqueue_script( 'thefaces-spa', TF_SPA_URL . 'assets/thefaces.js', array(), $ver, true );
 }
@@ -747,16 +761,18 @@ function tf_shop_no_autolang() {
 add_action( 'wp', 'tf_shop_no_autolang', 20 );
 
 /** Language links of the THE FACES header / footer on the shop page switch the shop language instead of leaving. */
-function tf_shop_lang_links( $html ) {
-	$page = get_page_by_path( 'prepay-treatments' );
-	if ( ! $page ) {
-		return $html;
+function tf_shop_lang_links( $html, $base = '' ) {
+	if ( ! $base ) {
+		$page = get_page_by_path( 'prepay-treatments' );
+		if ( ! $page ) {
+			return $html;
+		}
+		$base = get_permalink( $page );
 	}
-	$base = get_permalink( $page );
 	return preg_replace_callback(
 		'#href="[^"]*"(\s+hreflang="([a-z]{2})")#',
 		function ( $m ) use ( $base ) {
-			return 'href="' . esc_url( add_query_arg( 'lang', $m[2], $base ) ) . '"' . $m[1];
+			return 'href="' . esc_url( tf_shop_lang_url( $base, $m[2] ) ) . '"' . $m[1];
 		},
 		$html
 	);

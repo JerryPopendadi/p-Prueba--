@@ -6,6 +6,15 @@ with contextlib.redirect_stdout(io.StringIO()):
     import build
     import improve_csv as ic
 from products_rich import R, LABELS
+import importlib
+for _l in ['es', 'de', 'fr', 'uk', 'id', 'th', 'ja']:
+    _m = importlib.import_module('rich_i18n.' + _l)
+    for _k, _v in _m.T.items():
+        if _k in R:
+            R[_k][_l] = dict(lead=_v[0], benefits=_v[1], ideal=_v[2], includes=_v[3] if len(_v) > 3 else [])
+    for _tpl in (_m.BODY, _m.REFL, _m.LEG):
+        for _k, _note in _tpl[3].items():
+            R[_k][_l] = dict(lead=_tpl[0] + ('' if _l == 'ja' else ' ') + _note, benefits=_tpl[1], ideal=_tpl[2], includes=[])
 
 LANGS = build.LANGS
 I18N = '/home/user/p-Prueba--/thefaces/wordpress-plugin/thefaces-shop/assets/i18n.json'
@@ -93,8 +102,7 @@ for r in rows:
     x = rich[r['SKU']]
     old = r['Description']
     tail = old[old.index('<p><strong>Duration'):] if '<p><strong>Duration' in old else old[old.index('<p><strong>Salons'):]
-    ru = ('<h3>На русском</h3>' + block(x['ru'], 'ru')) if 'ru' in x else ''
-    r['Description'] = block(x['en'], 'en') + tail + ru
+    r['Description'] = block(x['en'], 'en') + tail
 
 with open(OUT, 'w', encoding='utf-8', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
@@ -102,3 +110,30 @@ with open(OUT, 'w', encoding='utf-8', newline='') as f:
     w.writerows(rows)
 print('rich:', len(rich), 'missing:', missing)
 print('langs per product:', sorted({len(v) for v in rich.values()}))
+
+# 3. Product page: names, page texts and the six senses (all 9 languages)
+from rich_i18n.names import N, ORDER
+names = {}
+for r in rows:
+    if r['Type'] != 'variable':
+        continue
+    m = menu_for(r)
+    if m and m[1] in N:
+        names[r['SKU']] = dict(zip(ORDER, N[m[1]]))
+        names[r['SKU']]['en'] = r['Name']
+PUI = {
+ 'en': dict(title='{n} in Bali · Prepay online | THE FACES', back='All treatments', salon='Choose your salon', reserve='Reserve now', dur='Duration', price='Price', valid='Prepaid voucher · valid 6 months', inc='The ritual', ben='What you will feel', ideal='Created for', senses='Six senses', senses_t='Every ritual is designed for all the senses', how='How it works', h1='Choose the salon and pay securely online.', h2='You receive an email with a link to choose your date, time and therapist.', h3='Arrive, relax and enjoy your ritual.', more='You may also love', from_='from', ask='Questions? Write to us on WhatsApp', scroll='Discover', rating='4.9 · 855 Google reviews'),
+ 'ru': dict(title='{n} на Бали · Оплата онлайн | THE FACES', back='Все процедуры', salon='Выберите салон', reserve='Оплатить', dur='Длительность', price='Стоимость', valid='Сертификат с предоплатой · действует 6 месяцев', inc='Ритуал', ben='Что вы почувствуете', ideal='Кому подойдёт', senses='Шесть чувств', senses_t='Каждый ритуал создан для всех органов чувств', how='Как это работает', h1='Выберите салон и безопасно оплатите онлайн.', h2='Вы получите письмо со ссылкой, чтобы выбрать дату, время и мастера.', h3='Приходите, расслабляйтесь и наслаждайтесь ритуалом.', more='Вам также понравится', from_='от', ask='Вопросы? Напишите нам в WhatsApp', scroll='Подробнее', rating='4.9 · 855 отзывов в Google'),
+ 'es': dict(title='{n} en Bali · Prepago online | THE FACES', back='Todos los tratamientos', salon='Elige tu salón', reserve='Reservar ahora', dur='Duración', price='Precio', valid='Bono prepagado · válido 6 meses', inc='El ritual', ben='Lo que sentirás', ideal='Pensado para', senses='Seis sentidos', senses_t='Cada ritual está creado para todos los sentidos', how='Cómo funciona', h1='Elige el salón y paga online de forma segura.', h2='Recibirás un email con un enlace para elegir fecha, hora y terapeuta.', h3='Llega, relájate y disfruta de tu ritual.', more='También te encantará', from_='desde', ask='¿Dudas? Escríbenos por WhatsApp', scroll='Descubrir', rating='4,9 · 855 reseñas en Google'),
+ 'de': dict(title='{n} auf Bali · Online vorauszahlen | THE FACES', back='Alle Behandlungen', salon='Salon wählen', reserve='Jetzt reservieren', dur='Dauer', price='Preis', valid='Vorausbezahlter Gutschein · 6 Monate gültig', inc='Das Ritual', ben='Was Sie spüren werden', ideal='Gemacht für', senses='Sechs Sinne', senses_t='Jedes Ritual ist für alle Sinne gestaltet', how="So funktioniert's", h1='Salon wählen und sicher online bezahlen.', h2='Sie erhalten eine E-Mail mit einem Link, um Datum, Uhrzeit und Therapeutin zu wählen.', h3='Ankommen, entspannen und Ihr Ritual genießen.', more='Das könnte Ihnen auch gefallen', from_='ab', ask='Fragen? Schreiben Sie uns auf WhatsApp', scroll='Entdecken', rating='4,9 · 855 Google-Bewertungen'),
+ 'fr': dict(title='{n} à Bali · Prépaiement en ligne | THE FACES', back='Tous les soins', salon='Choisissez votre salon', reserve='Réserver', dur='Durée', price='Prix', valid='Bon prépayé · valable 6 mois', inc='Le rituel', ben='Ce que vous ressentirez', ideal='Pensé pour', senses='Six sens', senses_t='Chaque rituel est conçu pour tous les sens', how='Comment ça marche', h1='Choisissez le salon et payez en ligne en toute sécurité.', h2="Vous recevez un e-mail avec un lien pour choisir la date, l'heure et la praticienne.", h3='Arrivez, détendez-vous et savourez votre rituel.', more='Vous aimerez aussi', from_='dès', ask='Des questions ? Écrivez-nous sur WhatsApp', scroll='Découvrir', rating='4,9 · 855 avis Google'),
+ 'uk': dict(title='{n} на Балі · Оплата онлайн | THE FACES', back='Усі процедури', salon='Оберіть салон', reserve='Оплатити', dur='Тривалість', price='Вартість', valid='Сертифікат із передоплатою · діє 6 місяців', inc='Ритуал', ben='Що ви відчуєте', ideal='Кому підійде', senses='Шість чуттів', senses_t='Кожен ритуал створено для всіх чуттів', how='Як це працює', h1='Оберіть салон і безпечно оплатіть онлайн.', h2='Ви отримаєте лист із посиланням, щоб обрати дату, час і майстра.', h3='Приходьте, розслабляйтеся й насолоджуйтеся ритуалом.', more='Вам також сподобається', from_='від', ask='Питання? Напишіть нам у WhatsApp', scroll='Детальніше', rating='4.9 · 855 відгуків у Google'),
+ 'id': dict(title='{n} di Bali · Bayar online | THE FACES', back='Semua perawatan', salon='Pilih salon', reserve='Pesan sekarang', dur='Durasi', price='Harga', valid='Voucher prabayar · berlaku 6 bulan', inc='Ritualnya', ben='Yang akan Anda rasakan', ideal='Dibuat untuk', senses='Enam indra', senses_t='Setiap ritual dirancang untuk semua indra', how='Cara kerjanya', h1='Pilih salon dan bayar online dengan aman.', h2='Anda menerima email berisi tautan untuk memilih tanggal, jam dan terapis.', h3='Datang, bersantai dan nikmati ritual Anda.', more='Anda juga akan suka', from_='mulai', ask='Ada pertanyaan? Hubungi kami di WhatsApp', scroll='Jelajahi', rating='4,9 · 855 ulasan Google'),
+ 'th': dict(title='{n} ในบาหลี · ชำระเงินออนไลน์ | THE FACES', back='ทรีตเมนต์ทั้งหมด', salon='เลือกสาขา', reserve='จองเลย', dur='ระยะเวลา', price='ราคา', valid='บัตรชำระล่วงหน้า · ใช้ได้ 6 เดือน', inc='พิธีกรรม', ben='สิ่งที่คุณจะรู้สึก', ideal='เหมาะสำหรับ', senses='หกประสาทสัมผัส', senses_t='ทุกพิธีกรรมออกแบบมาเพื่อทุกประสาทสัมผัส', how='ขั้นตอน', h1='เลือกสาขาและชำระเงินออนไลน์อย่างปลอดภัย', h2='คุณจะได้รับอีเมลพร้อมลิงก์เพื่อเลือกวัน เวลา และนักบำบัด', h3='มาถึง ผ่อนคลาย และเพลิดเพลินกับพิธีกรรม', more='คุณอาจชอบ', from_='เริ่มต้น', ask='มีคำถาม? ติดต่อเราทาง WhatsApp', scroll='ค้นพบ', rating='4.9 · 855 รีวิวบน Google'),
+ 'ja': dict(title='バリの{n}｜オンライン事前決済｜THE FACES', back='すべての施術', salon='サロンを選ぶ', reserve='今すぐ予約', dur='所要時間', price='料金', valid='前払いバウチャー・有効期限6か月', inc='リチュアル', ben='感じていただけること', ideal='こんな方に', senses='六つの感覚', senses_t='すべてのリチュアルは五感と直感のためにデザインされています', how='ご利用の流れ', h1='サロンを選び、オンラインで安全にお支払い。', h2='日付・時間・セラピストを選べるリンク付きメールが届きます。', h3='ご来店いただき、リチュアルをお楽しみください。', more='こちらもおすすめ', from_='から', ask='ご質問はWhatsAppへ', scroll='詳しく見る', rating='4.9・Google口コミ855件'),
+}
+senses = [dict(id=s['id'], img=s['img'], name=dict(zip(LANGS, s['name'])), line=dict(zip(LANGS, s['line'])), text=dict(zip(LANGS, s['text']))) for s in build.SENSES]
+d = json.load(open(I18N, encoding='utf-8'))
+d['names'], d['pui'], d['senses'] = names, PUI, senses
+json.dump(d, open(I18N, 'w', encoding='utf-8'), ensure_ascii=False)
+print('names:', len(names), 'senses:', len(senses))
