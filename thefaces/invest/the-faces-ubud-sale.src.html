@@ -302,6 +302,34 @@ html.tfl-noscroll,html.tfl-noscroll body{overflow:hidden}
 #tfl .terms .card{background:var(--paper)}
 #tfl .terms .card h3{font-size:25px;margin-bottom:12px}
 @media(max-width:900px){#tfl .reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -5vw;padding:0 5vw 14px;-webkit-overflow-scrolling:touch}#tfl .reel .vc2{flex:0 0 68%;scroll-snap-align:start}#tfl .locg{grid-template-columns:1fr;gap:30px}}
+
+/* immersive */
+#tfl .hero{min-height:100svh;overflow:hidden;background:#0d1511}
+#tfl .hv{position:absolute;inset:-8% 0;display:grid;grid-template-columns:repeat(3,1fr);z-index:0}
+#tfl .hvc{position:relative;overflow:hidden;will-change:transform}
+#tfl .hvc video{width:100%;height:100%;object-fit:cover;display:block}
+#tfl .hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,16,11,.9) 0%,rgba(8,16,11,.62) 52%,rgba(8,16,11,.38) 100%),linear-gradient(180deg,rgba(8,16,11,.35),transparent 30%,rgba(8,16,11,.55))}
+#tfl .hero .hgrid{position:relative;z-index:2}
+#tfl .story{height:420vh;position:relative;padding:0;background:#0d1511}
+#tfl .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
+#tfl .stage{position:absolute;inset:0}
+#tfl .sv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease,transform 6s ease;transform:scale(1.08)}
+#tfl .sv.on{opacity:1;transform:scale(1)}
+#tfl .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,11,.55),rgba(8,16,11,.1) 40%,rgba(8,16,11,.82))}
+#tfl .scopy{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh;z-index:2}
+#tfl .scopy .eb{color:#E2D3B5}
+#tfl .scopy h2{color:#fff;max-width:760px}
+#tfl .scopy .sp{color:rgba(255,255,255,.85);max-width:560px}
+#tfl .caps{position:relative;height:64px;margin:6px 0 22px}
+#tfl .cp{position:absolute;left:0;top:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(28px,4vw,48px);font-style:italic;color:#E2D3B5;opacity:0;transform:translateY(18px);transition:all .6s ease}
+#tfl .cp.on{opacity:1;transform:none}
+#tfl .prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15);z-index:3}
+#tfl .prog i{display:block;height:100%;width:0;background:#E2D3B5}
+#tfl .locg figure{will-change:transform}
+#tfl.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+#tfl.js .rv.in{opacity:1;transform:none}
+@media(max-width:900px){#tfl .hv{grid-template-columns:1fr}#tfl .hvc:nth-child(n+2){display:none}#tfl .hero:before{background:linear-gradient(180deg,rgba(8,16,11,.78),rgba(8,16,11,.55) 50%,rgba(8,16,11,.85))}#tfl .story{height:360vh}#tfl .scopy{padding-bottom:12vh}}
+@media(prefers-reduced-motion:reduce){#tfl .story{height:auto}#tfl .stick{position:relative;height:auto;min-height:80vh}#tfl.js .rv{opacity:1;transform:none;transition:none}#tfl .hvc,#tfl .locg figure{transform:none!important}}
 </style>
 
 <div id="tfl" data-tf-lang-root="" lang="en">
@@ -319,6 +347,7 @@ html.tfl-noscroll,html.tfl-noscroll body{overflow:hidden}
 </header>
 
 <section class="hero" id="tfl-hero">
+  <div class="hv" aria-hidden="true"><div class="hvc"><video muted loop playsinline autoplay preload="auto" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-1.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-1.mp4"></video></div><div class="hvc"><video muted loop playsinline autoplay preload="auto" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-3.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-3.mp4"></video></div><div class="hvc"><video muted loop playsinline autoplay preload="auto" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-2.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-2.mp4"></video></div></div>
   <div class="c hgrid">
     <div class="htxt">
       <span class="eb" id="tfl-eb">THE FACES Ubud · Operating spa, partner wanted</span>
@@ -359,14 +388,19 @@ html.tfl-noscroll,html.tfl-noscroll body{overflow:hidden}
   </div>
 </section>
 
-<section class="sec reelsec" id="tfl-reel" style="padding-bottom:70px">
-  <div class="c">
-    <span class="eb">See the business</span>
-    <h2 style="max-width:820px">A spa that already works</h2>
-    <p style="max-width:680px;margin-bottom:36px">Real guests, real treatments, the real team. This is not a plan on paper.</p>
-    <div class="reel"><figure class="vc2"><video muted loop playsinline preload="none" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-1.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-1.mp4"></video><figcaption>Face massage</figcaption></figure><figure class="vc2"><video muted loop playsinline preload="none" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-2.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-2.mp4"></video><figcaption>The lounge and tea ritual</figcaption></figure><figure class="vc2"><video muted loop playsinline preload="none" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-3.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-3.mp4"></video><figcaption>Body treatment</figcaption></figure><figure class="vc2"><video muted loop playsinline preload="none" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-4.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-4.mp4"></video><figcaption>The team at reception</figcaption></figure></div>
-    <div class="acts" style="margin-top:34px"><a class="btn" href="#tfl-form" data-go="reel">Get the Ubud investor pack</a>
-    <a class="btn btn-o" href="https://calendar.app.google/b7nddp1H5fBoGYT98" target="_blank" rel="noopener" data-cal="reel">Book a private call</a></div>
+<section class="story" id="tfl-reel">
+  <div class="stick">
+    <div class="stage"><video class="sv on" muted loop playsinline preload="auto" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-1.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-1.mp4"></video><video class="sv" muted loop playsinline preload="auto" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-2.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-2.mp4"></video><video class="sv" muted loop playsinline preload="auto" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-3.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-3.mp4"></video><video class="sv" muted loop playsinline preload="auto" poster="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-4.jpg" data-src="https://thefacespeace.com/wp-content/uploads/2026/11/ubud-reel-4.mp4"></video></div>
+    <div class="shade"></div>
+    <div class="c scopy">
+      <span class="eb">See the business</span>
+      <h2>A spa that already works</h2>
+      <p class="sp">Real guests, real treatments, the real team. This is not a plan on paper.</p>
+      <div class="caps"><span class="cp on">Face massage</span><span class="cp">The lounge and tea ritual</span><span class="cp">Body treatment</span><span class="cp">The team at reception</span></div>
+      <div class="acts"><a class="btn btn-l" href="#tfl-form" data-go="reel">Get the Ubud investor pack</a>
+      <a class="btn btn-ow" href="https://calendar.app.google/b7nddp1H5fBoGYT98" target="_blank" rel="noopener" data-cal="reel">Book a private call</a></div>
+    </div>
+    <div class="prog"><i></i></div>
   </div>
 </section>
 
@@ -572,6 +606,20 @@ html.tfl-noscroll,html.tfl-noscroll body{overflow:hidden}
     function play(){if(v.querySelector('iframe'))return;v.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1" title="THE FACES founders" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>');track('thefaces_video_play',{video_id:id,placement:'partners_landing'})}
     v.addEventListener('click',play);v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}})})();
 
+
+  /* ---------- scroll motion: parallax hero, scroll-driven story, reveals ---------- */
+  (function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;root.classList.add('js');
+    var hv=[].slice.call(root.querySelectorAll('.hvc')),hero=q('#tfl-hero'),st=q('#tfl-reel'),svs=[].slice.call(root.querySelectorAll('.sv')),cps=[].slice.call(root.querySelectorAll('.cp')),pg=q('.prog i'),loc=q('.vloc'),cur=-1,tick=false;
+    [].forEach.call(root.querySelectorAll('.sec h2,.sec .eb,.card,.step,.stat,.cmp,.after,.kn-i,details'),function(el){if(!el.closest('.hero')&&!el.closest('.story'))el.classList.add('rv')});
+    if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}})},{threshold:.12});[].forEach.call(root.querySelectorAll('.rv'),function(el){io2.observe(el)})}else{[].forEach.call(root.querySelectorAll('.rv'),function(el){el.classList.add('in')})}
+    function frame(){tick=false;var h=window.innerHeight,y=window.pageYOffset;
+      if(!rm&&hero&&y<h*1.3){var k=[.12,-.07,.18];hv.forEach(function(c,i){c.style.transform='translate3d(0,'+(y*k[i%3])+'px,0) scale('+(1+y*.00018)+')'})}
+      if(st){var r=st.getBoundingClientRect(),tot=st.offsetHeight-h,p=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0,n=svs.length,i2=Math.min(n-1,Math.floor(p*n));
+        if(pg)pg.style.width=(p*100)+'%';
+        if(i2!==cur){cur=i2;svs.forEach(function(v,j){v.classList.toggle('on',j===i2)});cps.forEach(function(c,j){c.classList.toggle('on',j===i2)})}}
+      if(!rm&&loc){var r2=loc.getBoundingClientRect(),d=(r2.top+r2.height/2-h/2)/h;loc.style.transform='translate3d(0,'+(d*-60)+'px,0)'}}
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});window.addEventListener('resize',frame);frame();
+  })();
 
   /* ---------- videos: load and play only while visible ---------- */
   (function(){var vs=[].slice.call(root.querySelectorAll('video[data-src]'));function load(v){if(!v.getAttribute('src')){v.setAttribute('src',v.getAttribute('data-src'))}}
