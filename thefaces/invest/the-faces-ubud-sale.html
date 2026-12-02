@@ -477,6 +477,15 @@ html.tfl-noscroll,html.tfl-noscroll body{overflow:hidden}
 #tfl .hero .hgrid>:not(.fcard) p{font-size:16px;line-height:1.6;max-width:56ch}
 #tfl .hero .chips{margin-top:18px}
 #tfl .hero .acts{margin-top:22px}
+/* story on desktop: vertical reels in a portrait frame, never stretched */
+@media(min-width:901px){
+#tfl .story .stick{background:radial-gradient(120% 90% at 80% 50%,#1f3a2e 0%,#0d1511 70%)}
+#tfl .story .stage{left:auto;right:max(5vw,calc((100vw - 1200px)/2));top:10vh;bottom:10vh;width:calc(80vh*9/16);border-radius:200px 200px 32px 32px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+#tfl .story .shade{display:none}
+#tfl .story .scopy{justify-content:center;padding-bottom:0}
+#tfl .story .scopy>*{max-width:min(560px,calc(100% - 80vh*9/16 - 60px))}
+#tfl .story .scopy .eb{color:#E2D3B5}
+}
 @media(max-width:900px){#tfl .hero .hgrid{min-height:0;grid-template-columns:minmax(0,1fr)}#tfl .hero .hgrid>*{min-width:0}#tfl .topr .btn{display:none}#tfl .hero .chips b{font-size:15px}#tfl .hero .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#tfl .hero .chips>div{padding:12px 10px;min-width:0}#tfl .hero .chips b{font-size:17px;white-space:nowrap}#tfl .hero .chips span{font-size:11px}#tfl .hero h1,#tfl[data-lang] .hero h1{font-size:clamp(32px,8.6vw,44px);max-width:none}}
 </style>
 
