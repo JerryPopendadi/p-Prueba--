@@ -27,9 +27,10 @@ CLIPS = [
   ('card', ['spa-interior.jpg', 'spa-detail.jpg'], 0, 2.0),
   ('v', 'ubud-reel-3.mp4', 2.0, 1.3),
   ('v', 'ubud-reel-1.mp4', 6.0, 1.2),
-  ('v', 'ubud-aerial.mp4', 2.0, 1.4),
-  ('v', 'ubud-aerial.mp4', 12.0, 1.4),
-  ('i', 'spa-room.jpg', 0, 1.4),
+  ('i', 'ubud-sunrise.jpg', 0, 1.2),
+  ('i', 'ubud-terraces.jpg', 0, 1.2),
+  ('i', 'ubud-road.jpg', 0, 1.1),
+  ('i', 'ubud-palms.jpg', 0, 1.4),
   ('v', 'ubud-reel-2.mp4', 6.0, 1.3),
   ('v', 'ubud-reel-3.mp4', 4.5, 1.6),
   ('card', ['founders.jpg'], 0, 1.9),
@@ -40,17 +41,17 @@ def T(*lines): return ''.join('<div class="t">%s</div>' % x for x in lines)
 CAPS = {
  'en': [L('$300,000') + T('for 49% of an', A('operating spa in Ubud')), T('not a project on paper'), T('a spa that already works'),
         T('open for about ' + A('3 years')), T('real guests'), T('a trained team'), L('169 m²') + T('on two floors'),
-        T('massage, face rituals'), T('and ' + A('head spa')), L('Kedewatan, Ubud'), T('the wellness heart of Bali'),
+        T('massage, face rituals'), T('and ' + A('head spa')), L('Ubud, Bali'), T('the wellness heart'), T('of ' + A('Bali')),
         T('you own ' + A('up to 49%')), T('THE FACES runs the spa'), T('a monthly share of the profit') + S('based on actual results'),
         T('talk directly', A('to the founders')), T('request the financial pack'), None],
  'es': [L('300.000 USD') + T('por el 49% de un', A('spa operativo en Ubud')), T('no es un proyecto sobre el papel'), T('es un spa que ya funciona'),
         T('abierto desde hace unos ' + A('3 años')), T('clientes reales'), T('un equipo formado'), L('169 m²') + T('en dos plantas'),
-        T('masajes, rituales faciales'), T('y ' + A('head spa')), L('Kedewatan, Ubud'), T('el corazón del bienestar de Bali'),
+        T('masajes, rituales faciales'), T('y ' + A('head spa')), L('Ubud, Bali'), T('el corazón del bienestar'), T('de ' + A('Bali')),
         T('tienes ' + A('hasta el 49%')), T('THE FACES gestiona el spa'), T('una parte del beneficio cada mes') + S('según los resultados reales'),
         T('habla directamente', A('con los fundadores')), T('pide el dossier financiero'), None],
  'ru': [L('$300 000') + T('за 49%', A('работающего спа в Убуде')), T('не проект на бумаге'), T('спа-салон, который уже работает'),
         T('открыт около ' + A('3 лет')), T('настоящие гости'), T('обученная команда'), L('169 м²') + T('на двух этажах'),
-        T('массаж, уход за лицом'), T('и ' + A('хэд-спа')), L('Кедеватан, Убуд'), T('сердце велнеса на Бали'),
+        T('массаж, уход за лицом'), T('и ' + A('хэд-спа')), L('Убуд, Бали'), T('сердце велнеса'), T('на ' + A('Бали')),
         T('вам принадлежит ' + A('до 49%')), T('салоном управляет THE FACES'), T('ваша доля прибыли каждый месяц') + S('по фактическим результатам'),
         T('общайтесь напрямую', A('с основателями')), T('запросите финансовую презентацию'), None],
 }
@@ -122,7 +123,7 @@ def seg(kind, src, start, dur, png, out):
         inp = ['-ss', str(start), '-t', '%.2f' % dur, '-i', M + src]
         base = '[0:v]fps=%d,scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d,unsharp=5:5:0.7,%s,%s,setsar=1[v]' % (FPS, W, H, W, H, GRADE, zoom)
     elif kind == 'i':
-        inp = ['-loop', '1', '-t', '%.2f' % dur, '-i', I + src]
+        inp = ['-loop', '1', '-t', '%.2f' % dur, '-i', M + src if os.path.exists(M + src) else I + src]
         base = '[0:v]fps=%d,scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d,%s,%s,setsar=1[v]' % (FPS, W, H, W, H, GRADE, zoom)
     else:  # card / end: the whole frame is the PNG, gentle push-in
         inp = ['-loop', '1', '-t', '%.2f' % dur, '-i', png]
