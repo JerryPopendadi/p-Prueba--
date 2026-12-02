@@ -155,3 +155,14 @@ T += [
 ]
 for r in T[-4:]:
     assert len(r) == 10, r[0]
+
+T += [
+("Live from our spa",
+ "En directo desde nuestro spa", "Прямо из нашего SPA", "Просто з нашого SPA", "مباشرة من السبا", "来自我们水疗中心的日常", "スパの日常", "ถ่ายทอดจากสปาของเรา", "En direct de notre spa", "Live aus unserem Spa"),
+("Real days at THE FACES, as our guests see them",
+ "Días reales en THE FACES, como los ven nuestros clientes", "Реальные дни в THE FACES — глазами наших гостей", "Справжні дні в THE FACES — очима наших гостей", "أيام حقيقية في THE FACES كما يراها ضيوفنا", "THE FACES 的真实日常，客人眼中的样子", "お客様が見るTHE FACESのありのままの日々", "วันจริงที่ THE FACES ในมุมมองของแขก", "Des journées réelles chez THE FACES, vues par nos clients", "Echte Tage bei THE FACES, so wie unsere Gäste sie sehen"),
+("View on Instagram",
+ "Ver en Instagram", "Смотреть в Instagram", "Дивитися в Instagram", "عرض على إنستغرام", "在 Instagram 上查看", "Instagramで見る", "ดูบน Instagram", "Voir sur Instagram", "Auf Instagram ansehen"),
+]
+for r in T[-3:]:
+    assert len(r) == 10, r[0]
