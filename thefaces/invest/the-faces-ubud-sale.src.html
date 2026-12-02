@@ -477,6 +477,10 @@ html.tfl-noscroll,html.tfl-noscroll body{overflow:hidden}
 #tfl .hero .hgrid>:not(.fcard) p{font-size:16px;line-height:1.6;max-width:56ch}
 #tfl .hero .chips{margin-top:18px}
 #tfl .hero .acts{margin-top:22px}
+/* no appear/parallax effects: instant, light */
+#tfl.js .rv,#tfl .rv{opacity:1!important;transform:none!important;transition:none!important}
+#tfl .hvc,#tfl .vloc,#tfl .locg figure{transform:none!important;will-change:auto!important}
+#tfl .sv{transition:opacity .4s ease!important;transform:none!important}
 /* story on desktop: vertical reels in a portrait frame, never stretched */
 @media(min-width:901px){
 #tfl .story .stick{background:radial-gradient(120% 90% at 80% 50%,#1f3a2e 0%,#0d1511 70%)}
