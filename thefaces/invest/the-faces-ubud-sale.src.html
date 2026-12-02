@@ -464,6 +464,20 @@ html.tfl-noscroll,html.tfl-noscroll body{overflow:hidden}
 #tfl .btn-ow:hover{background:#fff;color:#0f1a14}
 #tfl .topr .btn{min-height:44px;padding:12px 22px;font-size:11px}
 #tfl .acts{gap:14px}
+/* hero fits one screen */
+#tfl .hero h1,#tfl[data-lang] .hero h1{font-size:clamp(34px,3.7vw,56px);line-height:1.08;letter-spacing:-.02em;font-weight:200;margin:0 0 16px;max-width:15ch}
+#tfl .hero .hgrid{padding:clamp(28px,5vh,56px) 0 clamp(28px,5vh,56px);column-gap:clamp(32px,4vw,64px);align-items:center;min-height:calc(100svh - 92px);grid-template-rows:auto auto;align-content:center}
+#tfl .hero .pill{margin-bottom:14px}
+#tfl .hero .eyebrow,#tfl .hero .kick{margin-bottom:14px}
+#tfl .hero .fcard{padding:clamp(22px,3vh,34px) clamp(22px,2.4vw,34px)}
+#tfl .hero .fcard h2,#tfl .hero .fcard h3{font-size:clamp(22px,1.9vw,28px);line-height:1.2;font-weight:300;margin-bottom:10px}
+#tfl .hero .fcard p,#tfl .hero .fcard li{font-size:14px;line-height:1.5}
+#tfl .hero .fcard ol,#tfl .hero .fcard ul{margin:12px 0}
+#tfl .hero .hgrid>:not(.fcard) ul{display:none}
+#tfl .hero .hgrid>:not(.fcard) p{font-size:16px;line-height:1.6;max-width:56ch}
+#tfl .hero .chips{margin-top:18px}
+#tfl .hero .acts{margin-top:22px}
+@media(max-width:900px){#tfl .hero .hgrid{min-height:0;grid-template-columns:minmax(0,1fr)}#tfl .hero .hgrid>*{min-width:0}#tfl .topr .btn{display:none}#tfl .hero .chips b{font-size:15px}#tfl .hero .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#tfl .hero .chips>div{padding:12px 10px;min-width:0}#tfl .hero .chips b{font-size:17px;white-space:nowrap}#tfl .hero .chips span{font-size:11px}#tfl .hero h1,#tfl[data-lang] .hero h1{font-size:clamp(32px,8.6vw,44px);max-width:none}}
 </style>
 
 <div id="tfl" data-tf-lang-root="" lang="en">
