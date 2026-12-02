@@ -27,7 +27,7 @@ s = s[:a] + f'''
         <div id="tf1-form-slot"><p class="fload">Loading the form…</p></div>
         <p class="fwait" id="tf1-form-wait" hidden><span>The form could not load. Write to us or book a call:</span> <a href="mailto:info@thefacespeace.com?subject=WATERFALL%20Bali%20partnership">info@thefacespeace.com</a> · <a href="{CAL}" target="_blank" rel="noopener" data-cal="missing">Book a private call</a></p>
         <ul class="trust"><li>Encrypted</li><li>Never sold</li><li>No obligation</li></ul>
-        <div class="fdirect"><a data-tf="whatsapp" href="#tfw-contact">WhatsApp +62 823 2322 3433</a><a href="{CAL}" target="_blank" rel="noopener" data-cal="form">Prefer to book a call directly?</a></div>
+        <div class="fdirect"><a data-tf="whatsapp" href="#tfw-contact">WhatsApp +62 851 9022 8802</a><a href="{CAL}" target="_blank" rel="noopener" data-cal="form">Prefer to book a call directly?</a></div>
       </div>''' + s[b:]
 
 # 3. logo + PARTNERS wording, no INVEST
