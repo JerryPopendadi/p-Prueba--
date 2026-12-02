@@ -18,42 +18,49 @@ def S(t): return '<div class="sm">%s</div>' % t
 
 # shared cut list (kind, source, start, duration); captions per language follow the voice-over lines
 CLIPS = [
-  ('card', ['spa-room.jpg'], 0, 2.6),
+  ('card', ['spa-room.jpg'], 0, 2.2),
+  ('v', 'ubud-aerial.mp4', 2.0, 2.8),
   ('v', 'ubud-local.mp4', 0.3, 1.4),
   ('i', 'spa-front.jpg', 0, 1.4),
   ('v', 'ubud-reel-2.mp4', 1.0, 1.3),
   ('v', 'ubud-reel-1.mp4', 2.0, 1.2),
   ('v', 'ubud-reel-4.mp4', 1.2, 1.3),
-  ('card', ['spa-interior.jpg', 'spa-detail.jpg'], 0, 2.0),
-  ('v', 'ubud-reel-3.mp4', 2.0, 1.3),
+  ('card', ['spa-interior.jpg', 'spa-detail.jpg'], 0, 1.6),
+  ('v', 'ubud-reel-3.mp4', 1.5, 1.3),
   ('v', 'ubud-reel-1.mp4', 6.0, 1.2),
   ('i', 'ubud-sunrise.jpg', 0, 1.2),
   ('i', 'ubud-terraces.jpg', 0, 1.2),
   ('i', 'ubud-road.jpg', 0, 1.1),
-  ('i', 'ubud-palms.jpg', 0, 1.4),
-  ('v', 'ubud-reel-2.mp4', 6.0, 1.3),
-  ('v', 'ubud-reel-3.mp4', 4.5, 1.6),
+  ('i', 'ubud-palms.jpg', 0, 1.6),
+  ('v', 'ubud-reel-2.mp4', 6.0, 1.4),
+  ('v', 'ubud-reel-3.mp4', 3.9, 1.6),
+  ('i', 'spa-detail.jpg', 0, 1.4),
   ('card', ['founders.jpg'], 0, 1.9),
-  ('v', 'ubud-reel-4.mp4', 4.0, 1.4),
-  ('end', None, 0, 3.8),
+  ('v', 'ubud-reel-4.mp4', 4.0, 1.6),
+  ('end', None, 0, 3.6),
 ]
 def T(*lines): return ''.join('<div class="t">%s</div>' % x for x in lines)
 CAPS = {
- 'en': [L('$300,000') + T('for 49% of an', A('operating spa in Ubud')), T('not a project on paper'), T('a spa that already works'),
+ 'en': [L('$300,000'), T('for 49% of an', A('operating spa in Ubud')), T('not a project on paper'), T('a spa that already works'),
         T('open for about ' + A('3 years')), T('real guests'), T('a trained team'), L('169 m²') + T('on two floors'),
         T('massage, face rituals'), T('and ' + A('head spa')), L('Ubud, Bali'), T('the wellness heart'), T('of ' + A('Bali')),
-        T('you own ' + A('up to 49%')), T('THE FACES runs the spa'), T('a monthly share of the profit') + S('based on actual results'),
+        T('you own ' + A('up to 49%')), T('THE FACES runs the spa'), T('a monthly share of the profit'), T('based on ' + A('actual results')),
         T('talk directly', A('to the founders')), T('request the financial pack'), None],
- 'es': [L('300.000 USD') + T('por el 49% de un', A('spa operativo en Ubud')), T('no es un proyecto sobre el papel'), T('es un spa que ya funciona'),
+ 'es': [L('300.000 USD'), T('por el 49% de un', A('spa operativo en Ubud')), T('no es un proyecto sobre el papel'), T('es un spa que ya funciona'),
         T('abierto desde hace unos ' + A('3 años')), T('clientes reales'), T('un equipo formado'), L('169 m²') + T('en dos plantas'),
         T('masajes, rituales faciales'), T('y ' + A('head spa')), L('Ubud, Bali'), T('el corazón del bienestar'), T('de ' + A('Bali')),
-        T('tienes ' + A('hasta el 49%')), T('THE FACES gestiona el spa'), T('una parte del beneficio cada mes') + S('según los resultados reales'),
+        T('tienes ' + A('hasta el 49%')), T('THE FACES gestiona el spa'), T('una parte del beneficio cada mes'), T('según los ' + A('resultados reales')),
         T('habla directamente', A('con los fundadores')), T('pide el dossier financiero'), None],
- 'ru': [L('$300 000') + T('за 49%', A('работающего спа в Убуде')), T('не проект на бумаге'), T('спа-салон, который уже работает'),
+ 'ru': [L('$300 000'), T('за 49%', A('работающего спа в Убуде')), T('не проект на бумаге'), T('спа-салон, который уже работает'),
         T('открыт около ' + A('3 лет')), T('настоящие гости'), T('обученная команда'), L('169 м²') + T('на двух этажах'),
         T('массаж, уход за лицом'), T('и ' + A('хэд-спа')), L('Убуд, Бали'), T('сердце велнеса'), T('на ' + A('Бали')),
-        T('вам принадлежит ' + A('до 49%')), T('салоном управляет THE FACES'), T('ваша доля прибыли каждый месяц') + S('по фактическим результатам'),
+        T('вам принадлежит ' + A('до 49%')), T('салоном управляет THE FACES'), T('ваша доля прибыли каждый месяц'), T('по ' + A('фактическим результатам')),
         T('общайтесь напрямую', A('с основателями')), T('запросите финансовую презентацию'), None],
+}
+# cut times (s) synced to the ElevenLabs voice-over: start of each clip; the last value is where the end card starts
+CUTS = {
+ 'en': [0, 2.25, 5.42, 7.17, 9.12, 10.93, 12.08, 13.42, 14.46, 16.15, 17.19, 18.08, 19.0, 19.76, 22.31, 24.09, 26.38, 28.19, 30.1, 31.9],
+ 'ru': [0, 1.87, 5.30, 7.26, 10.0, 11.73, 13.40, 14.85, 15.97, 17.82, 18.84, 19.66, 20.8, 21.68, 24.99, 27.78, 30.75, 32.52, 34.7, 37.1],
 }
 SEQ = {k: [c + (cap,) for c, cap in zip(CLIPS, v)] for k, v in CAPS.items()}
 END = {
@@ -121,7 +128,7 @@ def seg(kind, src, start, dur, png, out):
     zoom = "scale=w='iw*(1+0.06*t/%.2f)':h=-2:eval=frame,crop=%d:%d" % (dur, W, H)
     if kind == 'v':
         inp = ['-ss', str(start), '-t', '%.2f' % dur, '-i', M + src]
-        base = '[0:v]fps=%d,scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d,unsharp=5:5:0.7,%s,%s,setsar=1[v]' % (FPS, W, H, W, H, GRADE, zoom)
+        base = '[0:v]fps=%d,scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d,unsharp=5:5:0.7,tpad=stop_mode=clone:stop_duration=3,%s,%s,setsar=1[v]' % (FPS, W, H, W, H, GRADE, zoom)
     elif kind == 'i':
         inp = ['-loop', '1', '-t', '%.2f' % dur, '-i', M + src if os.path.exists(M + src) else I + src]
         base = '[0:v]fps=%d,scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d,%s,%s,setsar=1[v]' % (FPS, W, H, W, H, GRADE, zoom)
@@ -147,7 +154,11 @@ def make(lang):
     pages, plan = [], []
     voz = os.path.join(D, 'voz', 'voz-%s.mp3' % lang.upper())
     seq = list(SEQ[lang])
-    if os.path.exists(voz):
+    if os.path.exists(voz) and lang in CUTS:
+        c = CUTS[lang]; assert len(c) == len(seq), (len(c), len(seq))
+        fr = [round(t * FPS) for t in c] + [round((c[-1] + seq[-1][3]) * FPS)]  # whole frames, so the cuts never drift
+        seq = [x[:3] + ((fr[i + 1] - fr[i]) / FPS,) + x[4:] for i, x in enumerate(seq)]
+    elif os.path.exists(voz):
         extra = adur(voz) + 0.6 - sum(x[3] for x in seq)
         if extra > 0:
             k, s0, st, du, cp = seq[-1]; seq[-1] = (k, s0, st, du + extra, cp)
@@ -162,7 +173,7 @@ def make(lang):
     lst = os.path.join(OV, 'concat-%s.txt' % lang)
     open(lst, 'w').write(''.join("file '%s'\n" % p[5] for p in plan))
     out = os.path.join(OUT, 'THE-FACES-Ubud-49-promo-%s-9x16.mp4' % lang.upper())
-    aud = ['-i', voz, '-filter_complex', '[1:a]aresample=44100,apad[a]', '-map', '0:v', '-map', '[a]'] if os.path.exists(voz) else \
+    aud = ['-i', voz, '-filter_complex', '[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,aformat=channel_layouts=stereo,apad[a]', '-map', '0:v', '-map', '[a]'] if os.path.exists(voz) else \
           ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-map', '0:v', '-map', '1:a']
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst] + aud + ['-shortest', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out], check=True)
     print(out, sum(p[3] for p in plan))
@@ -170,5 +181,5 @@ def make(lang):
 
 if __name__ == '__main__':
     import sys
-    for lang in (sys.argv[1:] or ['en', 'es', 'ru']):
+    for lang in (sys.argv[1:] or ['en', 'ru']):
         make(lang)
