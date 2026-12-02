@@ -125,3 +125,20 @@ T = [
 ]
 for r in T:
     assert len(r) == 10, r[0]
+
+T += [
+("One 49% stake available",
+ "Una participación del 49% disponible", "Доступна одна доля 49%", "Доступна одна частка 49%", "حصة واحدة بنسبة 49% متاحة", "提供一份 49% 股份", "49%の持分を1口募集", "เปิดรับหุ้น 49% จำนวนหนึ่งส่วน", "Une participation de 49 % disponible", "Ein 49-%-Anteil verfügbar"),
+("49% of the shares",
+ "49% de las acciones", "49% акций", "49% акцій", "49% من الأسهم", "49% 股份", "株式の49%", "หุ้น 49%", "49 % des parts", "49 % der Anteile"),
+("profit share and report",
+ "reparto de beneficio e informe", "доля прибыли и отчёт", "частка прибутку та звіт", "حصة الأرباح والتقرير", "利润分成与报告", "利益分配とレポート", "ส่วนแบ่งกำไรและรายงาน", "part du bénéfice et rapport", "Gewinnanteil und Bericht"),
+("The spa in Kedewatan, Ubud",
+ "El spa en Kedewatan, Ubud", "SPA в Кедеватане, Убуд", "SPA в Кедеватані, Убуд", "السبا في كيديواتان، أوبود", "乌布 Kedewatan 的水疗中心", "ウブド・ケデワタンのスパ", "สปาที่เคเดวาตัน อูบุด", "Le spa à Kedewatan, Ubud", "Das Spa in Kedewatan, Ubud"),
+("Your details are used only to reply to your request.",
+ "Tus datos se usan solo para responder a tu solicitud.", "Ваши данные используются только для ответа на запрос.", "Ваші дані використовуються лише для відповіді на запит.", "تُستخدم بياناتك للرد على طلبك فقط.", "您的信息仅用于回复您的申请。", "ご入力情報はお問い合わせへの返信のみに使用します。", "เราใช้ข้อมูลของคุณเพื่อตอบกลับคำขอเท่านั้น", "Vos données servent uniquement à répondre à votre demande.", "Ihre Daten werden nur zur Beantwortung Ihrer Anfrage verwendet."),
+("Privacy Policy",
+ "Política de privacidad", "Политика конфиденциальности", "Політика конфіденційності", "سياسة الخصوصية", "隐私政策", "プライバシーポリシー", "นโยบายความเป็นส่วนตัว", "Politique de confidentialité", "Datenschutzerklärung"),
+]
+for r in T[-6:]:
+    assert len(r) == 10, r[0]
