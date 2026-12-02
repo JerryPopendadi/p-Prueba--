@@ -69,7 +69,7 @@ HEAD = ('<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis
         '.wm{position:absolute;top:150px;left:50%;transform:translateX(-50%);height:66px;opacity:.6}'
         '.grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.3) 70%,rgba(0,0,0,.45))}'
         '.cap{position:absolute;left:70px;right:70px;top:1130px;text-align:center}'
-        '.t{font-size:58px;font-weight:300;line-height:1.18;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.35)}'
+        '.t{font-size:58px;font-weight:400;line-height:1.18;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.35)}'
         '.acc{font-style:italic}'
         '.lab{display:inline-block;background:#C9A35A;color:#14241B;font-weight:600;font-size:68px;line-height:1.1;padding:10px 28px 12px;margin:0 0 18px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);letter-spacing:-.01em}'
         '.sm{font-size:34px;font-weight:300;margin-top:14px;opacity:.92;text-shadow:0 2px 14px rgba(0,0,0,.6)}'
@@ -98,7 +98,7 @@ def html_end(lang):
     return HEAD + ('<div class="c dark" style="text-align:center">'
                    '<img src="file://%s" style="position:absolute;left:50%%;top:330px;height:120px;transform:translateX(-50%%)">'
                    '<div style="position:absolute;left:70px;right:70px;top:640px">'
-                   '<span class="lab" style="font-size:72px">%s</span>'
+                   '<span class="lab" style="font-size:62px;white-space:nowrap">%s</span>'
                    '<div style="margin:40px auto 0;display:inline-block;background:#F6F1E8;color:#14241B;font-weight:600;font-size:34px;letter-spacing:.06em;text-transform:uppercase;padding:30px 44px;border-radius:999px;max-width:860px;line-height:1.3">%s</div>'
                    '<div style="font-size:42px;font-weight:300;margin-top:56px">thefacespeace.com</div>'
                    '<div style="font-size:36px;font-weight:300;margin-top:18px;opacity:.9">WhatsApp +62 851 9022 8802</div>'
@@ -129,7 +129,7 @@ def seg(kind, src, start, dur, png, out):
         inp = ['-loop', '1', '-t', '%.2f' % dur, '-i', png]
         z = "scale=w='iw*(1+0.03*t/%.2f)':h=-2:eval=frame,crop=%d:%d" % (dur, W, H)
         base = '[0:v]fps=%d,format=rgb24,%s,setsar=1[v]' % (FPS, z)
-        fc = base + ';[v]fade=t=in:st=0:d=0.12,format=yuv420p[o]'
+        fc = base + (';[v]format=yuv420p[o]' if out.endswith('-00.mp4') else ';[v]fade=t=in:st=0:d=0.12,format=yuv420p[o]')  # no fade on frame 1 (thumbnail)
         subprocess.run(['ffmpeg', '-v', 'error', '-y'] + inp + ['-filter_complex', fc, '-map', '[o]', '-t', '%.2f' % dur, '-r', str(FPS),
                         '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-an', out], check=True)
         return
