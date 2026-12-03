@@ -49,7 +49,39 @@ Con copias de las 17 páginas publicadas más la corrección se ha comprobado:
 - La página de los 3 proyectos sigue enviando las reservas al +62 822 6699 9965.
 - La política de privacidad conserva su contacto legal.
 
+## Página Ubud 49% (/own-49-of-operating-spa-in-ubud-bali/)
+Revisión completa del 3 de diciembre, en ordenador (1366 px) y en móvil (390 y 360 px), en inglés, español, ruso y árabe.
+
+**Cambios en la página** (archivo `PEGAR-the-faces-ubud-venta.html`):
+- **Formulario (#tfl-form):** debajo del formulario aparece «Message us on Telegram» junto a «WhatsApp us instead». Está traducido a los 10 idiomas de la página.
+- **Bloque final:** se añade «Telegram @thefaces2025» junto al email y el WhatsApp.
+- **Aviso «el formulario no ha cargado»:** ahora ofrece también WhatsApp y Telegram, además del email y la llamada.
+- **Asunto del email:** era «Spa partnership Bali», que es de otra página. Ahora es «THE FACES Ubud 49%», en el formulario y en el bloque final.
+- **Mensaje automático:** WhatsApp y Telegram llevan el texto del 49% por 300.000 USD en el idioma elegido, más el origen de la visita: la página y la campaña UTM, Google Ads o Meta.
+- **Traducciones que fallaban en la web publicada:**
+  - «…need the partner’s approval» no se traducía, porque WordPress cambia el apóstrofo recto por uno tipográfico. El buscador de traducciones ya acepta las dos formas.
+  - «Open daily 10:00–22:00» junto a la dirección no se traducía. Corregido.
+  - «Include your country code», en el formulario, no se traducía. Añadida la traducción. El formulario no se ha tocado: solo se traduce el texto que ve el visitante.
+
+**Comprobado:**
+- No queda ningún número antiguo. Todos los WhatsApp van a 6282147087927.
+- No hay botones de Telegram duplicados, ni con el fragmento de WPCode ni sin él.
+- No hay desbordamiento horizontal en el móvil. No hay imágenes rotas. El JSON-LD es válido.
+- La página no da errores de JavaScript propios.
+- Al cambiar de idioma, cambian los textos de los botones y los mensajes de WhatsApp y Telegram.
+- **Analítica:**
+  - El clic en WhatsApp envía los mismos eventos que antes: `thefaces_whatsapp_click` de la página y `contact_link_click` de Site Kit.
+  - El clic en Telegram lo mide Site Kit automáticamente como `contact_link_click` con `link_type: telegram`.
+  - No se ha creado ningún evento nuevo.
+
+**No se pudo comprobar desde aquí:** la red de este entorno no deja abrir t.me, wa.me, Instagram, Google Maps ni Google Calendar. Hay que probar en el móvil que @thefaces2025 es una cuenta personal o de empresa. Si es un canal, no se le pueden escribir mensajes. También hay que probar que Telegram abre el chat con el texto ya escrito; las versiones antiguas de Telegram abren el chat vacío.
+
+**Errores de la web en general**, que no son de esta página. Aparecen en todas las páginas:
+- `elementorFrontendConfig is not defined`: falta la configuración de Elementor en el HTML. Puede fallar lo que depende del JavaScript de Elementor: menús desplegables, popups, animaciones y botones flotantes de Elementor. La causa probable es un plugin de optimización o caché que quita ese script, o un conflicto con Essential Addons.
+- `Function rdt not implemented` y `Function snaptr not implemented`: los plugins «Reddit for WooCommerce» y «Snapchat for WooCommerce» están activos sin su píxel. Si no se usan, se pueden desactivar.
+
 ## Archivos
+- `PEGAR-the-faces-ubud-venta.html`: la página Ubud 49% completa, lista para pegar en su widget HTML. Lleva WhatsApp y Telegram con mensaje automático. Se genera con `build_pages.py` y después `whatsapp-fix/pegar_ubud49.py`.
 - `WPCODE-whatsapp-fix-sitewide.html`: el fragmento para WPCode que lo corrige todo en la web en vivo.
 - `wa_fix.py` y `messages.json`: el script que limpia el código de cada página y los mensajes por proyecto e idioma.
 - Archivos de origen en `thefaces/invest/`: todos usan ya +62 821 4708 7927.
