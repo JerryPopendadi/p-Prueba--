@@ -80,7 +80,27 @@ Revisión completa del 3 de diciembre, en ordenador (1366 px) y en móvil (390 y
 - `elementorFrontendConfig is not defined`: falta la configuración de Elementor en el HTML. Puede fallar lo que depende del JavaScript de Elementor: menús desplegables, popups, animaciones y botones flotantes de Elementor. La causa probable es un plugin de optimización o caché que quita ese script, o un conflicto con Essential Addons.
 - `Function rdt not implemented` y `Function snaptr not implemented`: los plugins «Reddit for WooCommerce» y «Snapchat for WooCommerce» están activos sin su píxel. Si no se usan, se pueden desactivar.
 
+## Barra de contacto de toda la web («Contact us»)
+El fragmento `WPCODE-contact-bar-whatsapp-telegram.html` sustituye al fragmento actual de la barra en WPCode. Parte de la versión publicada y, además, incluye:
+- **Opción Telegram** (@thefaces2025) debajo de WhatsApp, con el mismo paso de consentimiento: sin marcar la casilla no se abre.
+- **Origen en el mensaje:** WhatsApp y Telegram llevan el mensaje automático más de dónde viene la persona (página y campaña). En las páginas de inversión el mensaje es el del proyecto y el del idioma.
+- **Texto de consentimiento:** ahora nombra Telegram como destino de los datos, en los 10 idiomas.
+- **Errata corregida:** el botón «Call» en español decía «Ll am ar»; ahora dice «Llamar».
+- **El arreglo de WhatsApp y Telegram va dentro:** no hace falta activar también `WPCODE-whatsapp-fix-sitewide.html`.
+- **Corrección del arreglo:** fuera de las páginas de inversión, el arreglo ya no cambia los enlaces de Telegram. Antes ponía el mensaje de inversiones en cualquier página.
+
+Se ha probado en la portada, Ubud 49%, Ubud inversión y la política de privacidad, en ordenador y en móvil:
+- Sin consentimiento, el enlace no se abre.
+- Los eventos son los mismos de siempre: `thefaces_contact_click` con `contact_method: telegram` y el `contact_link_click` de Site Kit.
+- No hay errores de JavaScript.
+- La página Ubud 49% oculta esta barra a propósito, porque tiene su propia barra de contacto.
+
+Queda por decidir:
+- El «Call» de la barra sigue en +34 644 744 557, como en la versión publicada.
+- La política de privacidad debería mencionar Telegram como canal de contacto.
+
 ## Archivos
+- `WPCODE-contact-bar-whatsapp-telegram.html`: la barra de contacto con Telegram más el arreglo de WhatsApp y Telegram, en un solo fragmento. Se genera con `build_contact_bar.py` a partir de `contact-bar-live-base.html`, que es la copia de la versión publicada.
 - `PEGAR-the-faces-ubud-venta.html`: la página Ubud 49% completa, lista para pegar en su widget HTML. Lleva WhatsApp y Telegram con mensaje automático. Se genera con `build_pages.py` y después `whatsapp-fix/pegar_ubud49.py`.
 - `WPCODE-whatsapp-fix-sitewide.html`: el fragmento para WPCode que lo corrige todo en la web en vivo.
 - `wa_fix.py` y `messages.json`: el script que limpia el código de cada página y los mensajes por proyecto e idioma.

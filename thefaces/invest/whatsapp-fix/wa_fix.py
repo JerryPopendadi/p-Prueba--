@@ -120,6 +120,11 @@ if __name__ == '__main__':
     print(out, rep)
 
 
+def _rep1(s, a, b):
+    assert s.count(a) >= 1, a[:70]
+    return s.replace(a, b)
+
+
 def sitewide_snippet():
     """One footer snippet for WPCode (HTML snippet, site-wide footer): runtime version of the fix,
     picks the project from the URL slug. Use it when the page sources cannot be edited one by one."""
@@ -129,12 +134,12 @@ def sitewide_snippet():
           .replace('__NEW__', NEW).replace('__ALL__', json.dumps(msgs, ensure_ascii=False))
           .replace('__MAP__', json.dumps(PROJECT_BY_SLUG)).replace('__BOOK__', json.dumps(BOOKING)))
     # outside the investor pages only the number is fixed: the links keep their own text
-    js = js.replace('if(own(a[i])&&(!n||n===N||num(h)===N)){', 'if(P&&own(a[i])&&(!n||n===N||num(h)===N)){')
-    js = js.replace('if(a.getAttribute("data-tf-wa")&&own(a))', 'if(P&&a.getAttribute("data-tf-wa")&&own(a))')
-    js = js.replace('if(!/[?&]text=/.test(s))s=url(', 'if(P&&!/[?&]text=/.test(s))s=url(')
-    js = js.replace('function tg(){var a=', 'function tg(){if(!P)return;var a=')
-    js = js.replace('id="tf-wa-fix"', 'id="tf-wa-fix-sitewide"')
+    js = _rep1(js, 'if(own(a[i])&&(!n||n===N||num(h)===N)){', 'if(P&&own(a[i])&&(!n||n===N||num(h)===N)){')
+    js = _rep1(js, 'if(a.getAttribute("data-tf-wa")&&own(a))', 'if(P&&a.getAttribute("data-tf-wa")&&own(a))')
+    js = _rep1(js, 'if(!/[?&]text=/.test(s))s=url(', 'if(P&&!/[?&]text=/.test(s))s=url(')
+    js = _rep1(js, 'function tg(){var a,', 'function tg(){if(!P)return;var a,')
+    js = _rep1(js, 'id="tf-wa-fix"', 'id="tf-wa-fix-sitewide"')
     # site-wide: only the old investor number is replaced (+62 851 9022 8802 stays on the privacy policy)
-    js = js.replace('OLD=/(?:62|0)?8(?:2323223433|5190228802)/g', 'OLD=/(?:62|0)?82323223433/g')
-    js = js.replace('r=/\\+?\\s?62[\\s\\-.]?8(?:23[\\s\\-.]?2322[\\s\\-.]?3433|51[\\s\\-.]?9022[\\s\\-.]?8802)/g', 'r=/\\+?\\s?62[\\s\\-.]?823[\\s\\-.]?2322[\\s\\-.]?3433/g')
+    js = _rep1(js, 'OLD=/(?:62|0)?8(?:2323223433|5190228802)/g', 'OLD=/(?:62|0)?82323223433/g')
+    js = _rep1(js, 'r=/\\+?\\s?62[\\s\\-.]?8(?:23[\\s\\-.]?2322[\\s\\-.]?3433|51[\\s\\-.]?9022[\\s\\-.]?8802)/g', 'r=/\\+?\\s?62[\\s\\-.]?823[\\s\\-.]?2322[\\s\\-.]?3433/g')
     return js

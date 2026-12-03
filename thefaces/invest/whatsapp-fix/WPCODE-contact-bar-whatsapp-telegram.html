@@ -1,0 +1,1859 @@
+<!-- THE FACES · Site-wide contact bar · v2 + Telegram · 10 languages
+     Options: Book a call (calendar) · Send a request (Forminator form 703) · WhatsApp · Telegram · Call · Email
+     Also contains the WhatsApp + Telegram fix: investor WhatsApp +62 821 4708 7927, Telegram @thefaces2025,
+     prefilled message per project, language and visitor origin.
+     Forminator 703 is printed hidden on every page by the existing WPCode PHP snippet. Keep that PHP snippet active.
+     Install: WordPress → WPCode → HTML snippet → Site Wide Footer. It REPLACES the previous contact-bar snippet.
+     Do not also activate the separate "WhatsApp + Telegram contact fix" snippet: it is included here.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* Google Material 3 look · Google blue #1a73e8 */
+#tfc,#tfc *,#tfc-modal,#tfc-modal *{box-sizing:border-box}
+#tfc-modal .tfc-in{overflow-wrap:break-word}
+#tfc-modal .forminator-ui{max-width:100%!important}
+
+#tfc{
+ --g-blue:#1a73e8;
+ --g-blue-d:#1765cc;
+ --g-blue-l:#e8f0fe;
+ --g-green:#34a853;
+ --g-ink:#202124;
+ --g-sub:#5f6368;
+ --g-line:#dadce0;
+ position:fixed;
+ right:max(20px,env(safe-area-inset-right));
+ bottom:calc(20px + env(safe-area-inset-bottom,0px));
+ z-index:99990;
+ font-family:"Google Sans",Roboto,"Noto Sans JP","Noto Sans SC","Noto Sans Thai",Arial,sans-serif!important;
+ line-height:1.4;
+ -webkit-font-smoothing:antialiased
+}
+
+#tfc .tfc-fab{
+ all:unset;
+ box-sizing:border-box;
+ display:inline-flex!important;
+ align-items:center;
+ gap:12px;
+ cursor:pointer;
+ height:56px;
+ background:var(--g-blue)!important;
+ color:#fff!important;
+ border-radius:16px!important;
+ padding:0 20px 0 16px!important;
+ font:500 14px/1 "Google Sans",Roboto,Arial,sans-serif!important;
+ letter-spacing:.01em;
+ box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15);
+ transition:box-shadow .2s,background .2s,transform .2s
+}
+
+#tfc .tfc-fab:hover{
+ background:var(--g-blue-d)!important;
+ box-shadow:0 2px 3px rgba(60,64,67,.3),0 6px 10px 4px rgba(60,64,67,.15)
+}
+
+#tfc .tfc-fab:active{transform:scale(.97)}
+#tfc .tfc-fab svg{width:22px;height:22px}
+
+#tfc .tfc-fab:focus-visible,
+#tfc a:focus-visible,
+#tfc button:focus-visible,
+#tfc-modal button:focus-visible{
+ outline:3px solid #a8c7fa;
+ outline-offset:2px
+}
+
+#tfc .tfc-dot{
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:var(--g-green);
+ box-shadow:0 0 0 2px #fff
+}
+
+#tfc .tfc-panel{
+ position:absolute;
+ right:0;
+ bottom:calc(100% + 12px);
+ width:min(360px,calc(100vw - 32px));
+ background:#fff;
+ color:var(--g-ink);
+ border-radius:28px;
+ box-shadow:0 1px 3px rgba(60,64,67,.3),0 8px 24px 6px rgba(60,64,67,.15);
+ padding:20px 16px 16px;
+ opacity:0;
+ transform:translateY(8px) scale(.97);
+ transform-origin:bottom right;
+ pointer-events:none;
+ transition:opacity .18s cubic-bezier(.2,0,0,1),transform .22s cubic-bezier(.2,0,0,1)
+}
+
+#tfc.open .tfc-panel{
+ opacity:1;
+ transform:none;
+ pointer-events:auto
+}
+
+#tfc .tfc-h{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin:0 4px 14px 8px
+}
+
+#tfc .tfc-h b{
+ font:400 18px/1.3 "Google Sans",Roboto,Arial,sans-serif;
+ color:var(--g-ink)!important
+}
+
+#tfc .tfc-x{
+ all:unset;
+ cursor:pointer;
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ display:grid!important;
+ place-items:center;
+ color:var(--g-sub)!important;
+ font:400 22px/1 Arial,sans-serif!important;
+ transition:background .15s
+}
+
+#tfc .tfc-x:hover{
+ background:rgba(32,33,36,.08)!important
+}
+
+#tfc .tfc-o{
+ all:unset;
+ box-sizing:border-box;
+ display:flex!important;
+ align-items:center;
+ gap:14px;
+ padding:10px 14px;
+ margin:0 0 4px;
+ border-radius:16px;
+ background:transparent!important;
+ color:var(--g-ink)!important;
+ text-decoration:none!important;
+ cursor:pointer;
+ width:100%;
+ text-align:left;
+ transition:background .15s
+}
+
+#tfc .tfc-o:hover{
+ background:rgba(26,115,232,.08)!important
+}
+
+#tfc .tfc-o:active{
+ background:rgba(26,115,232,.14)!important
+}
+
+#tfc .tfc-o.main{
+ background:var(--g-blue)!important;
+ color:#fff!important;
+ padding:12px 14px;
+ margin-bottom:8px;
+ box-shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)
+}
+
+#tfc .tfc-o.main:hover{
+ background:var(--g-blue-d)!important
+}
+
+#tfc .tfc-o.main .tfc-s{
+ color:#d2e3fc!important
+}
+
+#tfc .tfc-i{
+ flex:none;
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:var(--g-blue-l);
+ color:var(--g-blue)
+}
+
+#tfc .tfc-o.main .tfc-i{
+ background:rgba(255,255,255,.2);
+ color:#fff
+}
+
+#tfc .tfc-o[data-a=whatsapp] .tfc-i{
+ background:#e6f4ea;
+ color:#188038
+}
+
+#tfc .tfc-o[data-a=telegram] .tfc-i{
+ background:#e8f4fb;
+ color:#1d8ccc
+}
+
+#tfc .tfc-i svg{
+ width:20px;
+ height:20px;
+ display:block
+}
+
+#tfc .tfc-t{
+ display:block;
+ font:500 15px/1.3 "Google Sans",Roboto,Arial,sans-serif
+}
+
+#tfc .tfc-s{
+ display:block;
+ font:400 13px/1.35 Roboto,Arial,sans-serif;
+ color:var(--g-sub)!important;
+ margin-top:2px
+}
+
+#tfc .tfc-row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ margin-top:8px;
+ padding-top:12px;
+ border-top:1px solid var(--g-line)
+}
+
+#tfc .tfc-row .tfc-o{
+ margin:0;
+ padding:6px 14px 6px 6px;
+ border:1px solid var(--g-line);
+ border-radius:100px;
+ justify-content:flex-start
+}
+
+#tfc .tfc-row .tfc-o:hover{
+ background:var(--g-blue-l)!important;
+ border-color:transparent
+}
+
+#tfc .tfc-row .tfc-i{
+ width:34px;
+ height:34px
+}
+
+#tfc .tfc-row .tfc-t{
+ font-size:14px;
+ color:var(--g-blue)
+}
+
+#tfc .tfc-c{
+ display:flex!important;
+ gap:10px;
+ align-items:flex-start;
+ margin:12px 4px 0;
+ padding:10px 12px;
+ border-radius:12px;
+ background:#f8f9fa;
+ font:400 12px/1.45 Roboto,Arial,sans-serif;
+ color:#5f6368!important;
+ cursor:pointer
+}
+
+#tfc .tfc-c input{
+ all:revert;
+ flex:none;
+ width:18px;
+ height:18px;
+ margin:1px 0 0;
+ accent-color:#1a73e8;
+ cursor:pointer
+}
+
+#tfc .tfc-c a{
+ color:#1a73e8!important;
+ text-decoration:underline!important
+}
+
+#tfc .tfc-c.shake{
+ animation:tfcsh .35s;
+ outline:2px solid #d93025
+}
+
+@keyframes tfcsh{
+ 25%{transform:translateX(-4px)}
+ 75%{transform:translateX(4px)}
+}
+
+#tfc .tfc-need{
+ margin:6px 8px 0;
+ font:500 12px/1.4 Roboto,Arial,sans-serif;
+ color:#d93025!important
+}
+
+#tfc .tfc-need[hidden]{
+ display:none!important
+}
+
+#tfc-modal{
+ position:fixed;
+ inset:0;
+ z-index:99995;
+ background:rgba(32,33,36,.6);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:24px;
+ overscroll-behavior:contain
+}
+
+#tfc-modal[hidden]{
+ display:none!important
+}
+
+#tfc-modal>.tfc-box{
+ position:relative;
+ width:min(640px,100%);
+ max-height:min(92vh,980px);
+ max-height:min(92dvh,980px);
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;
+ background:#fff;
+ border-radius:28px;
+ box-shadow:0 1px 3px rgba(60,64,67,.3),0 12px 32px 8px rgba(60,64,67,.2);
+ animation:tfcin .25s cubic-bezier(.2,0,0,1) both;
+ outline:none;
+ scrollbar-width:thin
+}
+
+@keyframes tfcin{
+ from{opacity:0;transform:translateY(16px) scale(.98)}
+ to{opacity:1;transform:none}
+}
+
+#tfc-modal .tfc-top{
+ position:sticky;
+ top:0;
+ z-index:5;
+ height:0;
+ display:flex;
+ justify-content:flex-end
+}
+
+#tfc-modal .tfc-mx{
+ all:unset;
+ margin:14px 14px 0 0;
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ background:#1a73e8!important;
+ color:#fff!important;
+ display:grid!important;
+ place-items:center;
+ cursor:pointer;
+ font:400 22px/1 Arial,sans-serif!important;
+ box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15);
+ flex:none
+}
+
+#tfc-modal .tfc-mx:hover{
+ background:#1765cc!important
+}
+
+/* Forminator 703 inside the window */
+
+#tfc-modal .tfc-in{
+ padding:32px 36px 30px;
+ font:400 15px/1.55 Montserrat,Roboto,"Noto Sans JP","Noto Sans SC","Noto Sans Thai",Arial,sans-serif;
+ color:#202124
+}
+
+#tfc-modal .tfc-ttl{
+ font:500 24px/1.25 Montserrat,Roboto,Arial,sans-serif;
+ margin:0 52px 4px 0;
+ color:#111711
+}
+
+#tfc-modal .tfc-sub{
+ font-size:13px;
+ color:#5f6368;
+ margin:0 0 18px
+}
+
+#tfc-modal .forminator-ui.forminator-custom-form{
+ margin:0!important;
+ font-family:inherit!important
+}
+
+#tfc-modal .forminator-row{
+ margin-bottom:14px!important
+}
+
+#tfc-modal .forminator-label{
+ font-size:12px!important;
+ font-weight:600!important;
+ color:#2a312a!important;
+ margin-bottom:6px!important
+}
+
+#tfc-modal .forminator-input,
+#tfc-modal .forminator-textarea,
+#tfc-modal select{
+ width:100%!important;
+ min-height:48px!important;
+ padding:11px 12px!important;
+ border:1px solid #c6cdbf!important;
+ border-radius:10px!important;
+ background:#fff!important;
+ color:#111711!important;
+ font-size:16px!important;
+ box-shadow:none!important
+}
+
+#tfc-modal .forminator-input:focus,
+#tfc-modal .forminator-textarea:focus{
+ border-color:#1a73e8!important;
+ outline:3px solid rgba(26,115,232,.2)!important
+}
+
+#tfc-modal .forminator-button-submit{
+ width:100%!important;
+ min-height:54px!important;
+ background:#1a73e8!important;
+ border:0!important;
+ color:#fff!important;
+ border-radius:999px!important;
+ font-weight:600!important;
+ letter-spacing:.08em!important;
+ text-transform:uppercase!important;
+ cursor:pointer;
+ box-shadow:0 8px 20px -8px rgba(26,115,232,.6)!important
+}
+
+#tfc-modal .forminator-button-submit:hover{
+ background:#1765cc!important
+}
+
+#tfc-modal .forminator-error-message{
+ font-size:12px!important
+}
+
+#tfc-modal .tfc-trust{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:4px 14px;
+ margin:14px 0 0;
+ padding:0;
+ list-style:none;
+ font-size:12px;
+ color:#5f6368
+}
+
+#tfc-modal .tfc-trust li::before{
+ content:"\2713  ";
+ color:#188038
+}
+
+#tfc-modal .tfc-cal{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:100%;
+ min-height:50px;
+ margin-top:14px;
+ border-radius:999px;
+ background:#111711;
+ color:#fff!important;
+ text-decoration:none!important;
+ font-weight:600;
+ font-size:13px;
+ letter-spacing:.06em;
+ text-transform:uppercase
+}
+
+#tfc-modal .tfc-miss{
+ font-size:14px;
+ color:#5f6368
+}
+
+#tfc-modal .tfc-miss a{
+ color:#1a73e8;
+ text-decoration:underline
+}
+
+#tf-form-703-src{
+ display:none!important
+}
+
+@media (max-width:1024px){
+ #tfc-modal{padding:16px}
+}
+
+@media (max-width:600px),(max-height:520px){
+ #tfc-modal{
+  padding:0;
+  align-items:flex-end;
+  background:rgba(32,33,36,.5)
+ }
+
+ #tfc-modal>.tfc-box{
+  width:100%;
+  max-width:none;
+  height:100%;
+  max-height:none;
+  border-radius:0;
+  box-shadow:none;
+  animation:tfcup .28s cubic-bezier(.2,0,0,1) both;
+  padding-bottom:env(safe-area-inset-bottom,0px)
+ }
+
+ @keyframes tfcup{
+  from{transform:translateY(40px);opacity:.4}
+  to{transform:none;opacity:1}
+ }
+
+ #tfc-modal .tfc-mx{
+  margin:10px 10px 0 0;
+  width:44px;
+  height:44px
+ }
+
+ #tfc-modal .tfc-in{
+  padding:22px 16px 28px
+ }
+
+ #tfc-modal .tfc-ttl{
+  font-size:21px;
+  margin-right:56px
+ }
+
+ #tfc-modal .forminator-button-submit{
+  position:sticky;
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  z-index:4
+ }
+}
+
+html.tfc-lock,
+html.tfc-lock body{
+ overflow:hidden!important
+}
+
+html.tfc-lock #tfc{
+ display:none!important
+}
+
+@media (max-width:600px){
+ #tfc .tfc-fab{
+  height:52px;
+  padding:0 18px 0 14px!important;
+  font-size:13px!important
+ }
+}
+
+#tfc .tfc-panel{
+ max-height:calc(100vh - 110px);
+ max-height:calc(100dvh - 110px);
+ overflow-y:auto;
+ overscroll-behavior:contain
+}
+
+@media print{
+ #tfc,#tfc-modal{display:none!important}
+}
+</style>
+
+<script>
+(function(){
+'use strict';
+
+if(window.__tfcLoaded)return;
+window.__tfcLoaded=1;
+
+/* ==================================================
+   CONFIGURATION
+   UPDATED CONTACT NUMBERS
+   ================================================== */
+
+var CONFIG={
+  calendar:'https://calendar.app.google/b7nddp1H5fBoGYT98',
+
+  phone:'+34 644 744 557',
+
+  whatsapp:'6282147087927',
+
+  telegram:'thefaces2025',
+
+  email:'info@thefacespeace.com',
+
+  privacyUrl:'https://thefacespeace.com/privacy-policy/',
+
+  hideOn:[],
+
+  formId:703,
+
+  investorPage:'https://thefacespeace.com/book-an-investor-meeting/#tf1-contact',
+
+  sheetUrl:'https://script.google.com/macros/s/AKfycbyPEJXBnZmt9cVSWmZcpf2ZONai3JsfcLjdKkD9bcdV3jdJDJnAtJ4Wg8id8qcQxXEBWQ/exec',
+
+  leadValue:0,
+
+  fields:{
+    name:'name-1',
+    email:'email-1',
+    phone:'phone-1',
+    country:'text-1',
+    budget:'radio-1'
+  },
+
+  hidden:{
+    lead_id:'hidden-1',
+    language:'hidden-2',
+    placement:'hidden-3',
+    utm_source:'hidden-4',
+    utm_medium:'hidden-5',
+    utm_campaign:'hidden-6',
+    gclid:'hidden-7',
+    page:'hidden-8'
+  }
+};
+
+if(CONFIG.hideOn.some(function(p){
+ return p&&location.pathname.indexOf(p)>-1;
+}))return;
+
+
+/* ==================================================
+   TRANSLATIONS
+   ================================================== */
+
+var T={
+
+en:[
+'Contact us',
+'How would you like to get in touch?',
+'Book a call',
+'Pick a time in our calendar',
+'Send a request',
+'1-minute form · we reply within 24 h',
+'WhatsApp',
+'Write to us now',
+'Call',
+'Email',
+'Close',
+'Hello THE FACES, I would like to talk about a partnership.',
+"I agree to the processing of my data under the {p}, including its transfer to Google, WhatsApp (Meta) and Telegram when I use them.",
+"Privacy Policy",
+"Please tick the box to continue.",
+'Request a partnership call',
+'About 1 minute. We reply personally.',
+'Reply within 24 h',
+'Speak directly with the founders',
+'Confidential · never sold',
+'Book your call now',
+'The form could not load. Write to us or book a call:'
+],
+
+es:[
+'Contacto',
+'¿Cómo prefiere contactarnos?',
+'Agendar una llamada',
+'Elija una hora en nuestro calendario',
+'Enviar una solicitud',
+'Formulario de 1 minuto · respondemos en 24 h',
+'WhatsApp',
+'Escríbanos ahora',
+'Llamar',
+'Email',
+'Cerrar',
+'Hola THE FACES, me gustaría hablar sobre una colaboración.',
+"Acepto el tratamiento de mis datos según la {p}, incluida su transferencia a Google, WhatsApp (Meta) y Telegram cuando los uso.",
+"Política de privacidad",
+"Marque la casilla para continuar.",
+'Solicitar una llamada',
+'Alrededor de 1 minuto. Respondemos personalmente.',
+'Respuesta en 24 h',
+'Hablas directamente con los fundadores',
+'Confidencial · nunca se venden sus datos',
+'Reservar la llamada ahora',
+'No se ha podido cargar el formulario. Escríbanos o reserve una llamada:'
+],
+
+ru:[
+'Связаться',
+'Как вам удобнее связаться?',
+'Записаться на звонок',
+'Выберите время в календаре',
+'Оставить заявку',
+'Форма на 1 минуту · ответим за 24 ч',
+'WhatsApp',
+'Напишите нам',
+'Позвонить',
+'Email',
+'Закрыть',
+'Здравствуйте, THE FACES! Хочу обсудить партнёрство.',
+"Я согласен(на) на обработку моих данных согласно {p}, включая их передачу Google, WhatsApp (Meta) и Telegram при использовании этих сервисов.",
+"Политике конфиденциальности",
+"Отметьте согласие, чтобы продолжить.",
+'Запросить звонок',
+'Около минуты. Отвечаем лично.',
+'Ответ в течение 24 ч',
+'Общение напрямую с основателями',
+'Конфиденциально · данные не продаются',
+'Записаться на звонок сейчас',
+'Не удалось загрузить форму. Напишите нам или запишитесь на звонок:'
+],
+
+uk:[
+"Зв'язатися",
+"Як вам зручніше зв'язатися?",
+'Записатися на дзвінок',
+'Оберіть час у календарі',
+'Залишити заявку',
+'Форма на 1 хвилину · відповімо за 24 год',
+'WhatsApp',
+'Напишіть нам',
+'Зателефонувати',
+'Email',
+'Закрити',
+'Вітаю, THE FACES! Хочу обговорити партнерство.',
+"Я погоджуюся на обробку моїх даних відповідно до {p}, зокрема їх передачу Google, WhatsApp (Meta) і Telegram під час використання цих сервісів.",
+"Політики конфіденційності",
+"Позначте згоду, щоб продовжити.",
+'Запросити дзвінок',
+'Близько хвилини. Відповідаємо особисто.',
+'Відповідь протягом 24 год',
+'Спілкування напряму із засновниками',
+'Конфіденційно · дані не продаються',
+'Записатися на дзвінок зараз',
+'Не вдалося завантажити форму. Напишіть нам або запишіться на дзвінок:'
+],
+
+fr:[
+'Contact',
+'Comment souhaitez-vous nous contacter ?',
+'Réserver un appel',
+'Choisissez un créneau dans notre agenda',
+'Envoyer une demande',
+"Formulaire d'1 minute · réponse sous 24 h",
+'WhatsApp',
+'Écrivez-nous',
+'Appeler',
+'E-mail',
+'Fermer',
+'Bonjour THE FACES, je souhaite parler d’un partenariat.',
+"J’accepte le traitement de mes données selon la {p}, y compris leur transfert à Google, WhatsApp (Meta) et Telegram lorsque je les utilise.",
+"Politique de confidentialité",
+"Cochez la case pour continuer.",
+'Demander un appel',
+'Environ 1 minute. Nous répondons personnellement.',
+'Réponse sous 24 h',
+'Échange direct avec les fondateurs',
+'Confidentiel · jamais vendu',
+'Réserver l’appel maintenant',
+'Le formulaire n’a pas pu se charger. Écrivez-nous ou réservez un appel :'
+],
+
+ja:[
+'お問い合わせ',
+'ご希望の連絡方法をお選びください',
+'通話を予約',
+'カレンダーから日時を選択',
+'リクエストを送信',
+'1分で入力 · 24時間以内に返信',
+'WhatsApp',
+'今すぐメッセージ',
+'電話する',
+'メール',
+'閉じる',
+'THE FACES様、パートナーシップについてご相談したいです。',
+"{p}に基づく個人データの取り扱い（利用時のGoogle、WhatsApp（Meta）およびTelegramへの移転を含む）に同意します。",
+"プライバシーポリシー",
+"続行するにはチェックを入れてください。",
+'通話を依頼する',
+'約1分。担当者が個別にご返信します。',
+'24時間以内に返信',
+'創業者と直接お話しいただけます',
+'秘密厳守 · データの販売なし',
+'今すぐ通話を予約',
+'フォームを読み込めませんでした。メールまたは通話のご予約でご連絡ください：'
+],
+
+zh:[
+'联系我们',
+'您希望如何与我们联系？',
+'预约通话',
+'在日历中选择时间',
+'提交申请',
+'1 分钟表单 · 24 小时内回复',
+'WhatsApp',
+'立即留言',
+'致电',
+'电子邮件',
+'关闭',
+'您好 THE FACES，我想洽谈合作。',
+"我同意按照{p}处理我的数据，包括在我使用 Google、WhatsApp（Meta）和 Telegram 时向其传输数据。",
+"隐私政策",
+"请勾选同意后继续。",
+'申请合作通话',
+'约 1 分钟。我们会亲自回复。',
+'24 小时内回复',
+'直接与创始人沟通',
+'保密 · 绝不出售数据',
+'立即预约通话',
+'表单无法加载。请给我们写信或预约通话：'
+],
+
+th:[
+'ติดต่อเรา',
+'คุณสะดวกติดต่อแบบไหน?',
+'นัดเวลาคุย',
+'เลือกเวลาในปฏิทินของเรา',
+'ส่งคำขอ',
+'แบบฟอร์ม 1 นาที · ตอบกลับภายใน 24 ชม.',
+'WhatsApp',
+'ส่งข้อความหาเรา',
+'โทร',
+'อีเมล',
+'ปิด',
+'สวัสดี THE FACES ฉันอยากคุยเรื่องความร่วมมือ',
+"ฉันยินยอมให้ประมวลผลข้อมูลของฉันตาม{p} รวมถึงการโอนข้อมูลไปยัง Google, WhatsApp (Meta) และ Telegram เมื่อฉันใช้บริการเหล่านั้น",
+"นโยบายความเป็นส่วนตัว",
+"โปรดทำเครื่องหมายยินยอมเพื่อดำเนินการต่อ",
+'ขอนัดโทรคุยเรื่องความร่วมมือ',
+'ประมาณ 1 นาที เราตอบกลับเป็นการส่วนตัว',
+'ตอบกลับภายใน 24 ชม.',
+'คุยกับผู้ก่อตั้งโดยตรง',
+'เป็นความลับ · ไม่ขายข้อมูล',
+'นัดเวลาโทรเลย',
+'ไม่สามารถโหลดแบบฟอร์มได้ ติดต่อเราทางอีเมลหรือนัดเวลาโทร:'
+],
+
+id:[
+'Hubungi kami',
+'Bagaimana Anda ingin menghubungi kami?',
+'Jadwalkan panggilan',
+'Pilih waktu di kalender kami',
+'Kirim permintaan',
+'Formulir 1 menit · kami balas dalam 24 jam',
+'WhatsApp',
+'Kirim pesan sekarang',
+'Telepon',
+'Email',
+'Tutup',
+'Halo THE FACES, saya ingin membahas kemitraan.',
+"Saya setuju data saya diproses sesuai {p}, termasuk transfer ke Google, WhatsApp (Meta), dan Telegram saat saya menggunakannya.",
+"Kebijakan Privasi",
+"Centang kotak untuk melanjutkan.",
+'Minta panggilan kemitraan',
+'Sekitar 1 menit. Kami membalas secara pribadi.',
+'Balasan dalam 24 jam',
+'Bicara langsung dengan para pendiri',
+'Rahasia · data tidak pernah dijual',
+'Jadwalkan panggilan sekarang',
+'Formulir tidak dapat dimuat. Tulis kepada kami atau jadwalkan panggilan:'
+],
+
+vi:[
+'Liên hệ',
+'Bạn muốn liên hệ theo cách nào?',
+'Đặt lịch gọi',
+'Chọn thời gian trong lịch',
+'Gửi yêu cầu',
+'Biểu mẫu 1 phút · phản hồi trong 24 giờ',
+'WhatsApp',
+'Nhắn cho chúng tôi',
+'Gọi điện',
+'Email',
+'Đóng',
+'Xin chào THE FACES, tôi muốn trao đổi về hợp tác.',
+"Tôi đồng ý cho xử lý dữ liệu của mình theo {p}, bao gồm việc chuyển dữ liệu cho Google, WhatsApp (Meta) và Telegram khi tôi sử dụng.",
+"Chính sách quyền riêng tư",
+"Vui lòng đánh dấu ô để tiếp tục.",
+'Yêu cầu cuộc gọi hợp tác',
+'Khoảng 1 phút. Chúng tôi phản hồi trực tiếp.',
+'Phản hồi trong 24 giờ',
+'Trao đổi trực tiếp với nhà sáng lập',
+'Bảo mật · không bao giờ bán dữ liệu',
+'Đặt lịch gọi ngay',
+'Không tải được biểu mẫu. Hãy viết cho chúng tôi hoặc đặt lịch gọi:'
+]
+
+};
+
+
+/* ==================================================
+   ICONS
+   ================================================== */
+
+var I={
+
+cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+
+form:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+
+wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>',
+
+tg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 4.1 2.9 11.2c-.8.3-.8 1.4 0 1.7l4.6 1.6 1.7 5.4c.2.6 1 .8 1.5.3l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.5-.6l3-15.3c.2-.9-.6-1.6-1.4-1.3z"/><path d="m7.5 14.5 10-7.2-7.4 8.2"/></svg>',
+
+tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+
+mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
+
+chat:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>'
+
+};
+
+
+/* ==================================================
+   TRACKING
+   ================================================== */
+
+window.dataLayer=window.dataLayer||[];
+
+function track(ev,p){
+ try{
+  window.dataLayer.push(
+   Object.assign({event:ev},p||{})
+  );
+ }catch(e){}
+}
+
+function esc(s){
+ return String(s).replace(/[&<>"]/g,function(c){
+  return{
+   '&':'&amp;',
+   '<':'&lt;',
+   '>':'&gt;',
+   '"':'&quot;'
+  }[c];
+ });
+}
+
+
+/* ==================================================
+   LANGUAGE
+   ================================================== */
+
+var ROOTS='#tfSite,#tfw,#wt,#faces-ubud,#tf1,[data-tf-lang-root]';
+
+function langEl(){
+ var r=document.querySelector(ROOTS);
+ return (r&&r.getAttribute('lang'))?r:document.documentElement;
+}
+
+function lang(){
+ var l=(langEl().getAttribute('lang')||'en').toLowerCase().slice(0,2);
+
+ if(l==='ua')l='uk';
+ if(l==='in')l='id';
+
+ return T[l]?l:'en';
+}
+
+
+/* ==================================================
+   ELEMENTS
+   ================================================== */
+
+var bar=document.createElement('div');
+
+bar.id='tfc';
+bar.setAttribute('data-noi18n','');
+bar.setAttribute('translate','no');
+
+var modal=document.createElement('div');
+
+modal.id='tfc-modal';
+modal.hidden=true;
+modal.setAttribute('role','dialog');
+modal.setAttribute('aria-modal','true');
+modal.setAttribute('data-noi18n','');
+
+modal.innerHTML=
+'<div class="tfc-box" tabindex="-1">'+
+'<div class="tfc-top">'+
+'<button type="button" class="tfc-mx" aria-label="Close">×</button>'+
+'</div>'+
+'<div class="tfc-in">'+
+'<p class="tfc-ttl"></p>'+
+'<p class="tfc-sub"></p>'+
+'<div class="tfc-slot"></div>'+
+'<ul class="tfc-trust"><li></li><li></li><li></li></ul>'+
+'</div>'+
+'</div>';
+
+
+/* ==================================================
+   RENDER CONTACT BAR
+   ================================================== */
+
+function origin(){
+ var w=location.host+location.pathname;
+ try{
+  var q=new URLSearchParams(location.search);
+  var c=[q.get('utm_source'),q.get('utm_medium'),q.get('utm_campaign')].filter(Boolean).join(' / ');
+  if(!c&&attr.utm_source)c=[attr.utm_source,attr.utm_medium,attr.utm_campaign].filter(Boolean).join(' / ');
+  if(c)w+=' · '+c;
+  else if(q.get('gclid')||attr.gclid)w+=' · google ads';
+  else if(q.get('fbclid'))w+=' · meta';
+  else{var r=document.referrer&&new URL(document.referrer).host;if(r&&r!==location.host)w+=' · '+r}
+ }catch(e){}
+ return w;
+}
+
+function render(){
+
+ var t=T[lang()];
+ var h='';
+
+ h+='<div class="tfc-panel" id="tfc-panel" role="dialog" aria-label="'+esc(t[1])+'">'+
+ '<div class="tfc-h">'+
+ '<b>'+esc(t[1])+'</b>'+
+ '<button type="button" class="tfc-x" aria-label="'+esc(t[10])+'">×</button>'+
+ '</div>';
+
+ if(CONFIG.calendar){
+  h+='<a class="tfc-o main" data-a="book" href="'+CONFIG.calendar+'" target="_blank" rel="noopener">'+
+  '<span class="tfc-i">'+I.cal+'</span>'+
+  '<span><span class="tfc-t">'+esc(t[2])+'</span>'+
+  '<span class="tfc-s">'+esc(t[3])+'</span></span>'+
+  '</a>';
+ }
+
+ h+='<button type="button" class="tfc-o" data-a="form">'+
+ '<span class="tfc-i">'+I.form+'</span>'+
+ '<span><span class="tfc-t">'+esc(t[4])+'</span>'+
+ '<span class="tfc-s">'+esc(t[5])+'</span></span>'+
+ '</button>';
+
+ if(CONFIG.whatsapp){
+  h+='<a class="tfc-o" data-a="whatsapp" href="https://wa.me/'+
+  CONFIG.whatsapp.replace(/\D/g,'')+
+  '?text='+encodeURIComponent(t[11]+'\n— '+origin())+
+  '" target="_blank" rel="noopener">'+
+  '<span class="tfc-i">'+I.wa+'</span>'+
+  '<span><span class="tfc-t">'+esc(t[6])+'</span>'+
+  '<span class="tfc-s">'+esc(t[7])+'</span></span>'+
+  '</a>';
+ }
+
+ if(CONFIG.telegram){
+  h+='<a class="tfc-o" data-a="telegram" href="https://t.me/'+
+  CONFIG.telegram.replace(/^@/,'')+
+  '?text='+encodeURIComponent(t[11]+'\n— '+origin())+
+  '" target="_blank" rel="noopener">'+
+  '<span class="tfc-i">'+I.tg+'</span>'+
+  '<span><span class="tfc-t">Telegram</span>'+
+  '<span class="tfc-s">'+esc(t[7])+'</span></span>'+
+  '</a>';
+ }
+
+ var row='';
+
+ if(CONFIG.phone){
+  row+='<a class="tfc-o" data-a="call" href="tel:'+
+  CONFIG.phone.replace(/[^\d+]/g,'')+
+  '">'+
+  '<span class="tfc-i">'+I.tel+'</span>'+
+  '<span class="tfc-t">'+esc(t[8])+'</span>'+
+  '</a>';
+ }
+
+ if(CONFIG.email){
+  row+='<a class="tfc-o" data-a="email" href="mailto:'+
+  CONFIG.email+
+  '">'+
+  '<span class="tfc-i">'+I.mail+'</span>'+
+  '<span class="tfc-t">'+esc(t[9])+'</span>'+
+  '</a>';
+ }
+
+ if(row){
+  h+='<div class="tfc-row">'+row+'</div>';
+ }
+
+ h+='<label class="tfc-c">'+
+ '<input type="checkbox" id="tfc-ok"'+(consented()?' checked':'')+'>'+
+ '<span>'+
+ esc(t[12]).replace(
+  '{p}',
+  '<a href="'+CONFIG.privacyUrl+'" target="_blank" rel="noopener">'+esc(t[13])+'</a>'
+ )+
+ '</span></label>'+
+ '<p class="tfc-need" role="alert" hidden>'+esc(t[14])+'</p>';
+
+ h+='</div>';
+
+ h+='<button type="button" class="tfc-fab" aria-expanded="'+bar.classList.contains('open')+'" aria-controls="tfc-panel">'+
+ '<span class="tfc-dot" aria-hidden="true"></span>'+
+ I.chat+
+ '<span>'+esc(t[0])+'</span>'+
+ '</button>';
+
+ bar.innerHTML=h;
+
+ modal.setAttribute('lang',lang());
+
+ modal.querySelector('.tfc-mx').setAttribute('aria-label',t[10]);
+
+ modal.querySelector('.tfc-ttl').textContent=t[15];
+ modal.querySelector('.tfc-sub').textContent=t[16];
+
+ var li=modal.querySelectorAll('.tfc-trust li');
+
+ li[0].textContent=t[17];
+ li[1].textContent=t[18];
+ li[2].textContent=t[19];
+
+ var cal=modal.querySelector('.tfc-cal');
+
+ if(cal){
+  cal.textContent=t[20];
+ }
+
+}
+
+
+/* ==================================================
+   OPEN / CLOSE
+   ================================================== */
+
+function setOpen(o){
+
+ bar.classList.toggle('open',o);
+
+ var f=bar.querySelector('.tfc-fab');
+
+ if(f){
+  f.setAttribute('aria-expanded',o);
+ }
+
+ if(o){
+  track('thefaces_contact_open');
+ }
+
+}
+
+
+/* ==================================================
+   CONSENT
+   ================================================== */
+
+var CK='tfc_consent';
+
+function consented(){
+ try{
+  return sessionStorage.getItem(CK)==='1';
+ }catch(e){
+  return !!window.__tfcOk;
+ }
+}
+
+function setConsent(v){
+
+ window.__tfcOk=v;
+
+ try{
+  v
+  ?sessionStorage.setItem(CK,'1')
+  :sessionStorage.removeItem(CK);
+ }catch(e){}
+
+}
+
+
+/* ==================================================
+   FORM ATTRIBUTION
+   ================================================== */
+
+var attr={};
+
+try{
+
+ var q=new URLSearchParams(location.search);
+
+ [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'gclid',
+  'gbraid',
+  'wbraid'
+ ].forEach(function(k){
+
+  var v=q.get(k);
+
+  if(v){
+   attr[k]=String(v).slice(0,150);
+  }
+
+ });
+
+ if(Object.keys(attr).length){
+
+  sessionStorage.setItem(
+   'tf_attr',
+   JSON.stringify(attr)
+  );
+
+ }else{
+
+  attr=JSON.parse(
+   sessionStorage.getItem('tf_attr')||'{}'
+  );
+
+ }
+
+}catch(e){}
+
+
+/* ==================================================
+   FORM HELPERS
+   ================================================== */
+
+function investorPage(){
+ return !!document.getElementById('tf1');
+}
+
+function srcForm(){
+
+ var s=document.getElementById('tf-form-703-src');
+
+ return(
+  (s&&s.querySelector('form.forminator-custom-form'))||
+  modal.querySelector('form.forminator-custom-form')
+ );
+
+}
+
+function fEl(form,key){
+
+ var n=(CONFIG.fields||{})[key]||
+       (CONFIG.hidden||{})[key];
+
+ if(!n)return null;
+
+ return form.querySelector('[name="'+n+'"]')||
+        form.querySelector('[name^="'+n+'-"]');
+
+}
+
+function fVal(form,key){
+
+ var el=fEl(form,key);
+
+ if(!el)return '';
+
+ if(el.type==='radio'||el.type==='checkbox'){
+
+  var c=form.querySelector(
+   '[name="'+el.name+'"]:checked'
+  );
+
+  return c?c.value:'';
+
+ }
+
+ if(key==='name'&&el.name!==CONFIG.fields.name){
+
+  return [].map.call(
+   form.querySelectorAll('[name^="'+CONFIG.fields.name+'-"]'),
+   function(x){return x.value}
+  ).join(' ').trim();
+
+ }
+
+ return String(el.value||'').trim();
+
+}
+
+
+/* ==================================================
+   FORM SUBMISSION + TRACKING
+   ================================================== */
+
+var pending=null;
+
+function wire(form){
+
+ if(!form||form.dataset.tfcWired)return;
+
+ form.dataset.tfcWired='1';
+
+ form.addEventListener('focusin',function(){
+
+  if(!form.dataset.started){
+
+   form.dataset.started='1';
+
+   track('thefaces_form_start',{
+    form_id:CONFIG.formId,
+    placement:'contact_bar'
+   });
+
+  }
+
+ });
+
+ form.addEventListener('submit',function(){
+
+  var em=fVal(form,'email');
+  var nm=fVal(form,'name');
+
+  if(
+   !/^[^\s@<>"'()]+@[^\s@<>"'()]+\.[a-z]{2,}$/i.test(em)||
+   nm.replace(/\s/g,'').length<2
+  )return;
+
+  var id='lead-'+Date.now()+'-'+
+  Math.random().toString(36).slice(2,8);
+
+  var hv={
+   lead_id:id,
+   language:lang(),
+   placement:'contact_bar',
+   page:location.href.split('#')[0].slice(0,250)
+  };
+
+  for(var k in attr){
+   hv[k]=attr[k];
+  }
+
+  Object.keys(CONFIG.hidden||{}).forEach(function(k){
+
+   var el=fEl(form,k);
+
+   if(el&&hv[k]!==undefined){
+    el.value=hv[k];
+   }
+
+  });
+
+  pending={
+   lead_id:id,
+   name:nm,
+   email:em,
+   phone:fVal(form,'phone'),
+   country:fVal(form,'country'),
+   budget:fVal(form,'budget'),
+   hv:hv
+  };
+
+ },true);
+
+
+ function done(){
+
+  if(!pending)return;
+
+  var d=pending;
+  pending=null;
+
+  track('generate_lead',{
+
+   lead_id:d.lead_id,
+   form_id:'forminator_'+CONFIG.formId,
+   lead_method:'forminator',
+
+   budget:d.budget||'not_given',
+   country:d.country||'',
+
+   form_language:lang(),
+   placement:'contact_bar',
+
+   page_path:location.pathname,
+
+   value:CONFIG.leadValue,
+   currency:'USD',
+
+   utm_source:attr.utm_source,
+   utm_medium:attr.utm_medium,
+   utm_campaign:attr.utm_campaign,
+
+   gclid:attr.gclid
+
+  });
+
+
+  if(
+   /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(
+    CONFIG.sheetUrl||''
+   )
+  ){
+
+   var F=CONFIG.fields;
+   var H=CONFIG.hidden;
+   var row={};
+
+   row[F.name]=d.name;
+   row[F.email]=d.email;
+
+   if(d.phone)row[F.phone]=d.phone;
+   if(d.country)row[F.country]=d.country;
+   if(d.budget)row[F.budget]=d.budget;
+
+   Object.keys(H).forEach(function(k){
+
+    if(d.hv[k]!==undefined){
+     row[H[k]]=d.hv[k];
+    }
+
+   });
+
+   try{
+
+    fetch(CONFIG.sheetUrl,{
+
+     method:'POST',
+     mode:'no-cors',
+     keepalive:true,
+
+     body:new URLSearchParams(row)
+
+    });
+
+   }catch(x){}
+
+  }
+
+
+  if(
+   CONFIG.calendar&&
+   !modal.querySelector('.tfc-cal')
+  ){
+
+   var a=document.createElement('a');
+
+   a.className='tfc-cal';
+   a.href=CONFIG.calendar;
+   a.target='_blank';
+   a.rel='noopener';
+
+   a.textContent=T[lang()][20];
+
+   a.addEventListener('click',function(){
+
+    track('thefaces_booking_click',{
+     source:'after_lead'
+    });
+
+   });
+
+   modal.querySelector('.tfc-slot').appendChild(a);
+
+  }
+
+ }
+
+
+ if(window.jQuery){
+
+  var $j=window.jQuery;
+
+  $j(document).on(
+   'forminator:form:submit:success',
+   function(e){
+
+    if(
+     e.target===form||
+     $j(form).is(e.target)||
+     $j(e.target).closest(form).length
+    ){
+     done();
+    }
+
+   }
+  );
+
+  $j(document).on(
+   'forminator:form:submit:failed',
+   function(e){
+
+    if(
+     e.target===form||
+     $j(form).is(e.target)
+    ){
+     pending=null;
+    }
+
+   }
+  );
+
+ }
+
+
+ try{
+
+  new MutationObserver(function(){
+
+   if(
+    pending&&
+    form.querySelector(
+     '.forminator-response-message.forminator-success,.forminator-success'
+    )
+   ){
+    done();
+   }
+
+  }).observe(form,{
+
+   subtree:true,
+   childList:true,
+   attributes:true,
+   attributeFilter:['class']
+
+  });
+
+ }catch(e){}
+
+}
+
+
+/* ==================================================
+   OPEN FORM
+   ================================================== */
+
+function openForm(){
+
+ var onPage=
+ document.getElementById('tf1-contact')||
+ document.getElementById('tf1-form-slot');
+
+ if(investorPage()&&onPage){
+
+  setOpen(false);
+
+  onPage.scrollIntoView({
+   behavior:'smooth',
+   block:'start'
+  });
+
+  return;
+ }
+
+ var form=srcForm();
+ var slot=modal.querySelector('.tfc-slot');
+
+ if(!form){
+
+  if(!slot.querySelector('.tfc-miss')){
+
+   slot.innerHTML=
+   '<p class="tfc-miss">'+
+   esc(T[lang()][21])+
+   ' <a href="mailto:'+CONFIG.email+'">'+
+   CONFIG.email+
+   '</a> · <a href="'+CONFIG.calendar+
+   '" target="_blank" rel="noopener">'+
+   esc(T[lang()][2])+
+   '</a></p>';
+
+  }
+
+ }else if(!slot.contains(form)){
+
+  slot.appendChild(form);
+  wire(form);
+
+ }
+
+ modal.hidden=false;
+
+ document.documentElement.classList.add('tfc-lock');
+
+ setOpen(false);
+
+ modal.querySelector('.tfc-box').scrollTop=0;
+
+ setTimeout(function(){
+
+  var n=form&&form.querySelector(
+   'input:not([type=hidden])'
+  );
+
+  if(n){
+
+   try{
+    n.focus({preventScroll:true});
+   }catch(e){}
+
+  }
+
+ },250);
+
+}
+
+function closeForm(){
+
+ modal.hidden=true;
+
+ document.documentElement.classList.remove('tfc-lock');
+
+ var f=bar.querySelector('.tfc-fab');
+
+ if(f){
+  f.focus();
+ }
+
+}
+
+
+/* ==================================================
+   CONTACT EVENTS
+   ================================================== */
+
+bar.addEventListener('click',function(e){
+
+ if(e.target.closest('.tfc-fab')){
+
+  setOpen(!bar.classList.contains('open'));
+
+  return;
+ }
+
+ if(e.target.closest('.tfc-x')){
+
+  setOpen(false);
+
+  return;
+ }
+
+ var o=e.target.closest('[data-a]');
+
+ if(!o)return;
+
+ var a=o.getAttribute('data-a');
+
+ if(a!=='form'&&!consented()){
+
+  e.preventDefault();
+
+  var n=bar.querySelector('.tfc-need');
+  var c=bar.querySelector('.tfc-c');
+
+  n.hidden=false;
+
+  c.classList.remove('shake');
+
+  void c.offsetWidth;
+
+  c.classList.add('shake');
+
+  bar.querySelector('#tfc-ok').focus();
+
+  return;
+ }
+
+ if(a!=='form'){
+
+  track('thefaces_contact_consent',{
+
+   consent:'yes',
+   ts:new Date().toISOString()
+
+  });
+
+ }
+
+ track('thefaces_contact_click',{
+  contact_method:a
+ });
+
+ if(a==='book'){
+
+  track('thefaces_booking_click',{
+   source:'contact_bar'
+  });
+
+ }
+
+ if(a==='whatsapp'){
+
+  track('thefaces_whatsapp_click',{
+   source:'contact_bar'
+  });
+
+ }
+
+ if(a==='form'){
+
+  openForm();
+
+ }else{
+
+  setOpen(false);
+
+ }
+
+});
+
+
+bar.addEventListener('change',function(e){
+
+ if(e.target.id==='tfc-ok'){
+
+  setConsent(e.target.checked);
+
+  if(e.target.checked){
+
+   bar.querySelector('.tfc-need').hidden=true;
+
+  }
+
+ }
+
+});
+
+
+modal.addEventListener('click',function(e){
+
+ if(
+  e.target===modal||
+  e.target.closest('.tfc-mx')
+ ){
+  closeForm();
+ }
+
+});
+
+
+document.addEventListener('click',function(e){
+
+ if(
+  bar.classList.contains('open')&&
+  !bar.contains(e.target)
+ ){
+  setOpen(false);
+ }
+
+});
+
+
+document.addEventListener('keydown',function(e){
+
+ if(e.key!=='Escape')return;
+
+ if(!modal.hidden){
+  closeForm();
+ }else{
+  setOpen(false);
+ }
+
+});
+
+
+/* ==================================================
+   FORM LINKS
+   ================================================== */
+
+document.addEventListener('click',function(e){
+
+ var a=e.target.closest&&e.target.closest(
+  'a[href="#request"],a[href="#tfc-form"],a[href$="#request"]'
+ );
+
+ if(a){
+
+  e.preventDefault();
+
+  openForm();
+
+ }
+
+});
+
+
+/* ==================================================
+   MOUNT
+   ================================================== */
+
+function mount(){
+
+ document.body.appendChild(bar);
+ document.body.appendChild(modal);
+
+ render();
+
+ if(!investorPage()){
+
+  var f0=srcForm();
+
+  if(f0){
+   wire(f0);
+  }
+
+ }
+
+ var last=lang();
+
+ var mo=new MutationObserver(function(){
+
+  if(lang()!==last){
+
+   last=lang();
+
+   render();
+
+  }
+
+ });
+
+ mo.observe(document.documentElement,{
+
+  attributes:true,
+  attributeFilter:['lang'],
+  subtree:true
+
+ });
+
+ if(/[#&](request|tfc-form)\b/.test(location.hash)){
+
+  setTimeout(openForm,400);
+
+ }
+
+}
+
+if(document.body){
+
+ mount();
+
+}else{
+
+ document.addEventListener('DOMContentLoaded',mount);
+
+}
+
+})();
+</script>
+
+<script data-cfasync="false" id="tf-wa-fix-sitewide">(function(){if(window.__tfWaFix)return;window.__tfWaFix=1;
+var N="6282147087927",ALL={"ubud49": {"en": "Hello THE FACES, I am interested in the 49% stake in THE FACES Ubud for USD 300,000. Please send me the financial and investment pack.", "es": "Hola THE FACES, me interesa la participación del 49% en THE FACES Ubud por 300.000 USD. Por favor, enviadme el dossier financiero y de inversión.", "ru": "Здравствуйте, THE FACES! Меня интересует доля 49% в THE FACES Ubud за 300 000 USD. Пришлите, пожалуйста, финансовую презентацию.", "uk": "Вітаю, THE FACES! Мене цікавить частка 49% у THE FACES Ubud за 300 000 USD. Надішліть, будь ласка, фінансову презентацію.", "fr": "Bonjour THE FACES, je suis intéressé(e) par la participation de 49 % dans THE FACES Ubud pour 300 000 USD. Merci de m'envoyer le dossier financier.", "de": "Hallo THE FACES, ich interessiere mich für die 49-%-Beteiligung an THE FACES Ubud für 300.000 USD. Bitte senden Sie mir das Finanz- und Investorenpaket.", "it": "Buongiorno THE FACES, sono interessato/a alla quota del 49% di THE FACES Ubud per 300.000 USD. Potete inviarmi il dossier finanziario?", "ar": "مرحباً THE FACES، أنا مهتم بحصة 49٪ في THE FACES Ubud مقابل 300,000 دولار أمريكي. أرجو إرسال الملف المالي والاستثماري.", "zh": "您好 THE FACES，我对以 300,000 美元收购 THE FACES Ubud 49% 股份感兴趣，请发送财务与投资资料。", "ja": "THE FACES 様、THE FACES Ubud の49%持分（300,000 USD）に関心があります。財務・投資資料をお送りください。", "th": "สวัสดี THE FACES ฉันสนใจหุ้น 49% ใน THE FACES Ubud ราคา 300,000 USD กรุณาส่งข้อมูลการเงินและการลงทุนให้ด้วย", "id": "Halo THE FACES, saya tertarik dengan kepemilikan 49% di THE FACES Ubud seharga USD 300.000. Mohon kirimkan paket keuangan dan investasi."}, "ubud": {"en": "Hello THE FACES, I am interested in investing in THE FACES Ubud, your operating spa in Bali. Please send me the details.", "es": "Hola THE FACES, me interesa invertir en THE FACES Ubud, vuestro spa en funcionamiento en Bali. Por favor, enviadme la información.", "ru": "Здравствуйте, THE FACES! Меня интересуют инвестиции в THE FACES Ubud — ваш работающий спа на Бали. Пришлите, пожалуйста, подробности.", "uk": "Вітаю, THE FACES! Мене цікавлять інвестиції в THE FACES Ubud — ваш діючий спа на Балі. Надішліть, будь ласка, деталі.", "fr": "Bonjour THE FACES, je suis intéressé(e) par un investissement dans THE FACES Ubud, votre spa en activité à Bali. Merci de m'envoyer les détails.", "de": "Hallo THE FACES, ich interessiere mich für eine Investition in THE FACES Ubud, Ihr laufendes Spa auf Bali. Bitte senden Sie mir die Details.", "it": "Buongiorno THE FACES, sono interessato/a a investire in THE FACES Ubud, la vostra spa operativa a Bali. Potete inviarmi i dettagli?", "ar": "مرحباً THE FACES، أنا مهتم بالاستثمار في THE FACES Ubud، السبا العامل لديكم في بالي. أرجو إرسال التفاصيل.", "zh": "您好 THE FACES，我有意投资 THE FACES Ubud（巴厘岛正在营业的水疗中心），请发送详细资料。", "ja": "THE FACES 様、バリ島で営業中の THE FACES Ubud への投資に関心があります。詳細をお送りください。", "th": "สวัสดี THE FACES ฉันสนใจลงทุนใน THE FACES Ubud สปาที่เปิดดำเนินการอยู่ในบาหลี กรุณาส่งรายละเอียดให้ด้วย", "id": "Halo THE FACES, saya tertarik berinvestasi di THE FACES Ubud, spa Anda yang sudah beroperasi di Bali. Mohon kirimkan detailnya."}, "waterfall": {"en": "Hello THE FACES, I am interested in the THE FACES Waterfall project in Bali. Please send me the investment details.", "es": "Hola THE FACES, me interesa el proyecto THE FACES Waterfall en Bali. Por favor, enviadme la información de inversión.", "ru": "Здравствуйте, THE FACES! Меня интересует проект THE FACES Waterfall на Бали. Пришлите, пожалуйста, инвестиционные детали.", "uk": "Вітаю, THE FACES! Мене цікавить проєкт THE FACES Waterfall на Балі. Надішліть, будь ласка, інвестиційні деталі.", "fr": "Bonjour THE FACES, je suis intéressé(e) par le projet THE FACES Waterfall à Bali. Merci de m'envoyer les détails d'investissement.", "de": "Hallo THE FACES, ich interessiere mich für das Projekt THE FACES Waterfall auf Bali. Bitte senden Sie mir die Investitionsdetails.", "it": "Buongiorno THE FACES, sono interessato/a al progetto THE FACES Waterfall a Bali. Potete inviarmi i dettagli dell'investimento?", "ar": "مرحباً THE FACES، أنا مهتم بمشروع THE FACES Waterfall في بالي. أرجو إرسال تفاصيل الاستثمار.", "zh": "您好 THE FACES，我对巴厘岛 THE FACES Waterfall 项目感兴趣，请发送投资详情。", "ja": "THE FACES 様、バリ島の THE FACES Waterfall プロジェクトに関心があります。投資の詳細をお送りください。", "th": "สวัสดี THE FACES ฉันสนใจโครงการ THE FACES Waterfall ในบาหลี กรุณาส่งรายละเอียดการลงทุนให้ด้วย", "id": "Halo THE FACES, saya tertarik dengan proyek THE FACES Waterfall di Bali. Mohon kirimkan detail investasinya."}, "sanur": {"en": "Hello THE FACES, I am interested in the THE FACES Sanur spa partnership. Please send me the details.", "es": "Hola THE FACES, me interesa la colaboración en el spa THE FACES Sanur. Por favor, enviadme la información.", "ru": "Здравствуйте, THE FACES! Меня интересует партнёрство в спа THE FACES Sanur. Пришлите, пожалуйста, подробности.", "uk": "Вітаю, THE FACES! Мене цікавить партнерство у спа THE FACES Sanur. Надішліть, будь ласка, деталі.", "fr": "Bonjour THE FACES, je suis intéressé(e) par le partenariat du spa THE FACES Sanur. Merci de m'envoyer les détails.", "de": "Hallo THE FACES, ich interessiere mich für die Partnerschaft am Spa THE FACES Sanur. Bitte senden Sie mir die Details.", "it": "Buongiorno THE FACES, sono interessato/a alla partnership nella spa THE FACES Sanur. Potete inviarmi i dettagli?", "ar": "مرحباً THE FACES، أنا مهتم بالشراكة في سبا THE FACES Sanur. أرجو إرسال التفاصيل.", "zh": "您好 THE FACES，我对 THE FACES Sanur 水疗中心的合作感兴趣，请发送详细资料。", "ja": "THE FACES 様、THE FACES Sanur スパのパートナーシップに関心があります。詳細をお送りください。", "th": "สวัสดี THE FACES ฉันสนใจการเป็นพันธมิตรในสปา THE FACES Sanur กรุณาส่งรายละเอียดให้ด้วย", "id": "Halo THE FACES, saya tertarik dengan kemitraan spa THE FACES Sanur. Mohon kirimkan detailnya."}, "invest": {"en": "Hello THE FACES, I would like to discuss investment opportunities in your spa projects in Bali.", "es": "Hola THE FACES, me gustaría hablar de las oportunidades de inversión en vuestros proyectos de spa en Bali.", "ru": "Здравствуйте, THE FACES! Хочу обсудить инвестиционные возможности в ваших спа-проектах на Бали.", "uk": "Вітаю, THE FACES! Хочу обговорити інвестиційні можливості у ваших спа-проєктах на Балі.", "fr": "Bonjour THE FACES, je souhaite discuter des opportunités d'investissement dans vos projets de spa à Bali.", "de": "Hallo THE FACES, ich möchte über Investitionsmöglichkeiten in Ihren Spa-Projekten auf Bali sprechen.", "it": "Buongiorno THE FACES, vorrei parlare delle opportunità di investimento nei vostri progetti spa a Bali.", "ar": "مرحباً THE FACES، أود مناقشة فرص الاستثمار في مشاريع السبا لديكم في بالي.", "zh": "您好 THE FACES，我想了解贵公司巴厘岛水疗项目的投资机会。", "ja": "THE FACES 様、バリ島のスパプロジェクトへの投資機会についてご相談したいです。", "th": "สวัสดี THE FACES ฉันต้องการพูดคุยเรื่องโอกาสการลงทุนในโครงการสปาของคุณในบาหลี", "id": "Halo THE FACES, saya ingin membahas peluang investasi di proyek spa Anda di Bali."}, "meeting": {"en": "Hello THE FACES, I would like to book an investor meeting with the founders.", "es": "Hola THE FACES, me gustaría reservar una reunión de inversores con los fundadores.", "ru": "Здравствуйте, THE FACES! Хочу записаться на встречу инвестора с основателями.", "uk": "Вітаю, THE FACES! Хочу записатися на зустріч інвестора із засновниками.", "fr": "Bonjour THE FACES, je souhaite réserver un rendez-vous investisseur avec les fondateurs.", "de": "Hallo THE FACES, ich möchte ein Investorengespräch mit den Gründern vereinbaren.", "it": "Buongiorno THE FACES, vorrei prenotare un incontro per investitori con i fondatori.", "ar": "مرحباً THE FACES، أود حجز اجتماع للمستثمرين مع المؤسسين.", "zh": "您好 THE FACES，我想预约与创始人的投资者会议。", "ja": "THE FACES 様、創業者との投資家ミーティングを予約したいです。", "th": "สวัสดี THE FACES ฉันต้องการนัดประชุมนักลงทุนกับผู้ก่อตั้ง", "id": "Halo THE FACES, saya ingin menjadwalkan pertemuan investor dengan para pendiri."}, "hotels": {"en": "Hello THE FACES, I would like to discuss a spa partnership for our hotel.", "es": "Hola THE FACES, me gustaría hablar de una colaboración de spa para nuestro hotel.", "ru": "Здравствуйте, THE FACES! Хочу обсудить партнёрство по спа для нашего отеля.", "uk": "Вітаю, THE FACES! Хочу обговорити партнерство щодо спа для нашого готелю.", "fr": "Bonjour THE FACES, je souhaite discuter d'un partenariat spa pour notre hôtel.", "de": "Hallo THE FACES, ich möchte über eine Spa-Partnerschaft für unser Hotel sprechen.", "it": "Buongiorno THE FACES, vorrei parlare di una partnership spa per il nostro hotel.", "ar": "مرحباً THE FACES، أود مناقشة شراكة سبا لفندقنا.", "zh": "您好 THE FACES，我想洽谈我们酒店的水疗合作。", "ja": "THE FACES 様、当ホテルのスパ提携についてご相談したいです。", "th": "สวัสดี THE FACES ฉันต้องการพูดคุยเรื่องความร่วมมือด้านสปาสำหรับโรงแรมของเรา", "id": "Halo THE FACES, saya ingin membahas kemitraan spa untuk hotel kami."}, "partners": {"en": "Hello THE FACES, I am interested in a spa partnership with THE FACES in Bali. Please send me the details.", "es": "Hola THE FACES, me interesa una colaboración de spa con THE FACES en Bali. Por favor, enviadme la información.", "ru": "Здравствуйте, THE FACES! Меня интересует партнёрство в спа-бизнесе с THE FACES на Бали. Пришлите, пожалуйста, подробности.", "uk": "Вітаю, THE FACES! Мене цікавить партнерство у спа-бізнесі з THE FACES на Балі. Надішліть, будь ласка, деталі.", "fr": "Bonjour THE FACES, je suis intéressé(e) par un partenariat spa avec THE FACES à Bali. Merci de m'envoyer les détails.", "de": "Hallo THE FACES, ich interessiere mich für eine Spa-Partnerschaft mit THE FACES auf Bali. Bitte senden Sie mir die Details.", "it": "Buongiorno THE FACES, sono interessato/a a una partnership spa con THE FACES a Bali. Potete inviarmi i dettagli?", "ar": "مرحباً THE FACES، أنا مهتم بشراكة سبا مع THE FACES في بالي. أرجو إرسال التفاصيل.", "zh": "您好 THE FACES，我对与 THE FACES 在巴厘岛的水疗合作感兴趣，请发送详细资料。", "ja": "THE FACES 様、バリ島での THE FACES とのスパ提携に関心があります。詳細をお送りください。", "th": "สวัสดี THE FACES ฉันสนใจความร่วมมือด้านสปากับ THE FACES ในบาหลี กรุณาส่งรายละเอียดให้ด้วย", "id": "Halo THE FACES, saya tertarik dengan kemitraan spa bersama THE FACES di Bali. Mohon kirimkan detailnya."}, "visit": {"en": "Hello THE FACES, I would like to arrange a partner visit in Bali.", "es": "Hola THE FACES, me gustaría organizar una visita de socio en Bali.", "ru": "Здравствуйте, THE FACES! Хочу организовать партнёрский визит на Бали.", "uk": "Вітаю, THE FACES! Хочу організувати партнерський візит на Балі.", "fr": "Bonjour THE FACES, je souhaite organiser une visite partenaire à Bali.", "de": "Hallo THE FACES, ich möchte einen Partnerbesuch auf Bali vereinbaren.", "it": "Buongiorno THE FACES, vorrei organizzare una visita da partner a Bali.", "ar": "مرحباً THE FACES، أود ترتيب زيارة شريك في بالي.", "zh": "您好 THE FACES，我想安排一次巴厘岛合作伙伴考察。", "ja": "THE FACES 様、バリ島でのパートナー視察を手配したいです。", "th": "สวัสดี THE FACES ฉันต้องการนัดเยี่ยมชมในฐานะพันธมิตรที่บาหลี", "id": "Halo THE FACES, saya ingin mengatur kunjungan mitra di Bali."}, "founders": {"en": "Hello Anna and Evgenii, I would like to talk about investing with THE FACES.", "es": "Hola Anna y Evgenii, me gustaría hablar sobre invertir con THE FACES.", "ru": "Здравствуйте, Анна и Евгений! Хочу обсудить инвестиции в THE FACES.", "uk": "Вітаю, Анно та Євгене! Хочу обговорити інвестиції в THE FACES.", "fr": "Bonjour Anna et Evgenii, je souhaite parler d'un investissement avec THE FACES.", "de": "Hallo Anna und Evgenii, ich möchte über eine Investition bei THE FACES sprechen.", "it": "Buongiorno Anna ed Evgenii, vorrei parlare di un investimento con THE FACES.", "ar": "مرحباً آنا وإيفغيني، أود التحدث عن الاستثمار مع THE FACES.", "zh": "Anna、Evgenii 您好，我想谈谈投资 THE FACES 的事宜。", "ja": "Anna 様、Evgenii 様、THE FACES への投資についてお話ししたいです。", "th": "สวัสดีคุณ Anna และคุณ Evgenii ฉันต้องการพูดคุยเรื่องการลงทุนกับ THE FACES", "id": "Halo Anna dan Evgenii, saya ingin berbicara tentang investasi bersama THE FACES."}},MAP={"own-49-of-operating-spa-in-ubud-bali": "ubud49", "invest-in-an-operating-spa-in-ubud-bali": "ubud", "the-faces-invest-waterfall-bali": "waterfall", "partnership-offer-sanur-bali-2026": "sanur", "invest-in-a-spa-in-sanur-bali-the-faces-450k-50-50": "sanur", "invest-in-a-spa-in-bali-3-projects-the-faces-invest": "invest", "global-wellness-investment": "invest", "premium-wellness-investment-opportunities": "invest", "wellness-investment-opportunities-the-faces": "invest", "own-a-premium-spa": "invest", "from-bali-to-the-world": "invest", "book-an-investor-meeting": "meeting", "hotel-spa-management-wellness-development-the-faces": "hotels", "spa-partnership-bali": "partners", "partner-trip-bali-3-days": "visit", "anna-and-evgenii-dubinini-founders": "founders"},SL=(location.pathname.replace(/\/+$/,"").split("/").pop()||""),P=MAP[SL]||"",M=ALL[P]||ALL.invest,BOOK=["6282266999965", "6281337709190"],OLD=/(?:62|0)?82323223433/g;
+var KEYS=["tfh_lang","tff_lang","tfi-lang","wt_lang","tfl_lang","tfw-lang","tf_lang","tf_hotels_lang","tf1_lang"],H0=document.documentElement.lang||"";
+function cd(v){v=String(v||"").toLowerCase().split(/[-_]/)[0];if(v==="in")v="id";if(v==="be")v="ru";return M[v]?v:""}
+function lg(){var i,v,e,best=null,bl=0,h=document.documentElement.lang||"";if(h!==H0&&(v=cd(h)))return v;
+var s=document.querySelectorAll("select");for(i=0;i<s.length;i++){e=s[i];if(e.id==="tff-lang")continue;if(/lang|lng/i.test((e.id||"")+" "+(e.className||"")+" "+(e.name||"")+" "+(e.getAttribute("aria-label")||""))&&(v=cd(e.value)))return v}
+e=document.querySelector(".tf-active[data-l],.tf-active[data-lang],[data-lang][aria-pressed=true],[data-l][aria-pressed=true],[data-lang][aria-selected=true],[data-lang].active,[data-l].active,[data-lang].on,[data-l].on,[data-lang].is-active,[data-lang][aria-current]");
+if(e&&(v=cd(e.getAttribute("data-lang")||e.getAttribute("data-l"))))return v;
+var r=document.querySelectorAll("body [lang],body [data-lang]");for(i=0;i<r.length;i++){e=r[i];if(/^(A|BUTTON|OPTION|LI|SPAN|INPUT|LABEL|IMG|P|H\d)$/.test(e.tagName)||e.closest("[role=dialog],[aria-modal]")||/^(tff|tfc)/.test(e.id||"")||e.querySelector("#tff-lang"))continue;v=cd(e.getAttribute("data-lang")||e.getAttribute("lang"));if(v&&e.getElementsByTagName("*").length>bl){bl=e.getElementsByTagName("*").length;best=v}}if(best)return best;
+for(i=0;i<KEYS.length;i++){try{if(v=cd(localStorage.getItem(KEYS[i])))return v}catch(x){}}return "en"}
+function num(h){var m=String(h).match(/(?:wa\.me\/|phone=)(\d+)/);return m?m[1]:""}
+function isWa(h){return /(^|\/\/)(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//.test(h)||/^whatsapp:/.test(h)}
+var TG="thefaces2025";function from(){var q={},x=location.search.slice(1).split("&"),i,k;for(i=0;i<x.length;i++){k=x[i].split("=");if(k[0])q[k[0]]=decodeURIComponent((k[1]||"").replace(/\+/g," "))}var w=location.host+location.pathname,c=[q.utm_source,q.utm_medium,q.utm_campaign].filter(Boolean).join(" / ");if(c)w+=" · "+c;else if(q.gclid)w+=" · google ads";else if(q.fbclid)w+=" · meta";else{try{var r=document.referrer&&new URL(document.referrer).host;if(r&&r!==location.host)w+=" · "+r}catch(e){}}return w}function msg(){return (M[lg()]||M.en)+"\n— "+from()}function url(t){return "https://wa.me/"+N+"?text="+encodeURIComponent(t)}function tgu(t){return "https://t.me/"+TG+"?text="+encodeURIComponent(t)}function fixed(e){for(;e&&e!==document.body;e=e.parentElement){var p=getComputedStyle(e).position;if(p==="fixed"||p==="sticky")return true}return false}function tg(){if(!P)return;var a,i,o,c,t,old=document.querySelectorAll("a[data-tf-tg]");for(i=0;i<old.length;i++)old[i].parentNode.removeChild(old[i]);a=document.querySelectorAll("a[data-tf-tgd]");for(i=0;i<a.length;i++)a[i].removeAttribute("data-tf-tgd");a=document.querySelectorAll("a[data-tf-wa]");for(i=0;i<a.length;i++){o=a[i];if(o.getAttribute("data-tf-tgd")||!own(o)||!/whatsapp/i.test(o.textContent||"")||fixed(o)||(o.parentNode&&o.parentNode.querySelector("a[href*='t.me/']:not([data-tf-tg])")))continue;o.setAttribute("data-tf-tgd","1");c=o.cloneNode(true);[].slice.call(c.attributes).forEach(function(at){if(/^(id|data-|onclick|aria-describedby)/.test(at.name))c.removeAttribute(at.name)});[].slice.call(c.querySelectorAll("svg,img,i,[data-t],[data-i],[data-k]")).forEach(function(n){if(/^(svg|img|i)$/i.test(n.tagName))n.remove();else{[].slice.call(n.attributes).forEach(function(at){if(/^data-/.test(at.name))n.removeAttribute(at.name)})}});t=c.textContent||"";var w=document.createTreeWalker(c,4,null,false),n,first=1;while(n=w.nextNode()){if(/\+?\s?62[\s\d\-.]{8,}/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\+?\s?62[\s\d\-.]{8,}\d/,"@"+TG);n.nodeValue=n.nodeValue.replace(/whatsapp/ig,"Telegram")}c.setAttribute("data-tf-tg","1");c.setAttribute("target","_blank");c.setAttribute("rel","noopener");c.setAttribute("href",tgu(msg()));if(!/telegram/i.test(c.textContent))c.textContent="Telegram";o.parentNode.insertBefore(c,o.nextSibling)}var g=document.querySelectorAll("a[data-tf-tg],a[href*='t.me/"+TG+"']");for(i=0;i<g.length;i++)g[i].setAttribute("href",tgu(msg()))}
+function fixNum(h){return String(h).replace(OLD,N)}
+function own(a){return !(a.closest&&a.closest("form"))&&!/send|submit/i.test(a.id||"")}
+function apply(){var t=msg(),a=document.querySelectorAll("a[href]"),i,h,n;for(i=0;i<a.length;i++){h=a[i].getAttribute("href")||"";if(!isWa(h))continue;n=num(h);
+if(BOOK.indexOf(n)>-1)continue;if(n&&n!==N)h=fixNum(h);if(P&&own(a[i])&&(!n||n===N||num(h)===N)){a[i].setAttribute("href",url(t));a[i].setAttribute("data-tf-wa",P||"x")}else if(h!==a[i].getAttribute("href"))a[i].setAttribute("href",h)}}
+function txt(){var w=document.createTreeWalker(document.body,4,null,false),n,r=/\+?\s?62[\s\-.]?823[\s\-.]?2322[\s\-.]?3433/g;while(n=w.nextNode()){if(r.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(r,"+62 821 4708 7927")}r.lastIndex=0}}
+var wo=window.open;window.open=function(u){try{if(u&&isWa(String(u))){var s=fixNum(u);if(P&&!/[?&]text=/.test(s))s=url(msg());arguments[0]=s}}catch(x){}return wo.apply(window,arguments)};
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;if(a.getAttribute("data-tf-tg")||(P&&(a.getAttribute("href")||"").indexOf("t.me/"+TG)>-1)){a.setAttribute("href",tgu(msg()));return}var h=a.getAttribute("href")||"";if(!isWa(h))return;var n=num(h);if(BOOK.indexOf(n)>-1)return;
+if(a.getAttribute("data-tf-tg")){a.setAttribute("href",tgu(msg()));return}if(P&&a.getAttribute("data-tf-wa")&&own(a))a.setAttribute("href",url(msg()));else if(n&&n!==N)a.setAttribute("href",fixNum(h))},true);
+var q=0;function later(){clearTimeout(q);q=setTimeout(function(){apply();tg();txt()},60)}
+function go(){apply();tg();txt();try{new MutationObserver(later).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["lang","data-lang"]})}catch(x){}
+document.addEventListener("change",later,true);document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("[data-lang],[data-l],.lang,[class*=lang]"))later()},true);setTimeout(function(){apply();tg()},1500)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>
