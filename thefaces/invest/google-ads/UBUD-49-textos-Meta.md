@@ -155,7 +155,7 @@ $300 000 за 49% спа на Бали
 ## Configuración del anuncio
 | Campo | Valor |
 |---|---|
-| Botón | «Más información» si lleva a la web (thefacespeace.com/own-49-of-operating-spa-in-ubud-bali/). «Enviar mensaje de WhatsApp» si lleva al +62 821 4708 7927 |
+| Botón | «Más información», que lleva a la web (thefacespeace.com/own-49-of-operating-spa-in-ubud-bali/). «Enviar mensaje de WhatsApp» (+62 821 4708 7927) solo fuera de EE. UU.: allí Meta prohíbe los anuncios de inversión que invitan a escribir por mensajería |
 | URL de la web | Añade `?utm_source=meta&utm_medium=paid&utm_campaign=ubud49_en` (o `_ru`) para ver en Analytics de dónde llegan los formularios |
 | Idioma del público | Inglés en el conjunto EN y ruso en el conjunto RU (Público → Idiomas) |
 | Categoría especial | Declara «Productos y servicios financieros» al crear la campaña. Si no lo haces, Meta puede rechazar o bloquear los anuncios |
@@ -163,5 +163,7 @@ $300 000 за 49% спа на Бали
 ## Cumplimiento
 - Todos los textos llevan «no es oferta pública» y «el beneficio varía, el capital puede perderse».
 - Ningún texto da importes de ganancias, porcentajes de rentabilidad ni promesas como «ingresos pasivos» o «garantizado». Las cifras van solo en la presentación privada.
-- Antes de anunciar en Indonesia, consultad con el abogado (normativa de la OJK sobre ofertas en medios de comunicación). Hasta entonces, excluid Indonesia del público.
+- **Países que hay que excluir del público** (detalle en `legal/INFORME-legal.md`, punto 1.2): Indonesia, Estados Unidos, Reino Unido, Canadá, Hong Kong, Singapur, Japón, Arabia Saudí, Catar, Tailandia, India y Australia. Excluid también Emiratos hasta que lo confirme un abogado de EAU.
+- En EE. UU., Meta solo admite anuncios de inversión de brókeres o asesores con licencia verificados, y prohíbe los que invitan a escribir por WhatsApp o Messenger.
 - Si Meta pide verificar el anunciante como servicio financiero en algún país, excluid ese país o consultad con el abogado.
+- No anunciéis la inversión dentro de Rusia (Yandex, VK, canales de Telegram rusos) sin un abogado ruso.

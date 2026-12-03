@@ -84,6 +84,45 @@ rep(" var row='';", """ if(CONFIG.telegram){
 
  var row='';""")
 
+# privacy notice under the request form (Forminator 703 itself is not touched)
+rep("'<ul class=\"tfc-trust\"><li></li><li></li><li></li></ul>'+\n",
+    "'<ul class=\"tfc-trust\"><li></li><li></li><li></li></ul>'+\n'<p class=\"tfc-pn\"></p>'+\n")
+rep("#tfc-modal .tfc-cal{", """#tfc-modal .tfc-pn{
+ margin:12px 0 0;
+ font-size:11.5px;
+ line-height:1.45;
+ color:#5f6368;
+ text-align:center
+}
+
+#tfc-modal .tfc-pn a{
+ color:inherit;
+ text-decoration:underline
+}
+
+#tfc-modal .tfc-cal{""")
+PN = {
+    'en': "We use your details only to reply to your request and never sell them. The form is protected by Google reCAPTCHA. Details: {p}.",
+    'es': "Usamos sus datos solo para responder a su solicitud y nunca los vendemos. El formulario está protegido por Google reCAPTCHA. Más información: {p}.",
+    'ru': "Мы используем ваши данные только для ответа на запрос и никогда их не продаём. Форма защищена Google reCAPTCHA. Подробнее — в {p}.",
+    'uk': "Ми використовуємо ваші дані лише для відповіді на запит і ніколи їх не продаємо. Форму захищено Google reCAPTCHA. Докладніше — у тексті {p}.",
+    'fr': "Nous utilisons vos données uniquement pour répondre à votre demande et ne les vendons jamais. Le formulaire est protégé par Google reCAPTCHA. Plus d’informations : {p}.",
+    'ja': "ご入力いただいた情報はお問い合わせへの回答にのみ使用し、販売することはありません。本フォームはGoogle reCAPTCHAで保護されています。詳細：{p}",
+    'zh': "我们仅将您的信息用于回复您的请求，绝不出售。本表单受 Google reCAPTCHA 保护。详情请见：{p}。",
+    'th': "เราใช้ข้อมูลของคุณเพื่อตอบกลับคำขอเท่านั้นและจะไม่ขายข้อมูล แบบฟอร์มนี้ได้รับการปกป้องโดย Google reCAPTCHA รายละเอียด: {p}",
+    'id': "Kami hanya menggunakan data Anda untuk menjawab permintaan Anda dan tidak pernah menjualnya. Formulir ini dilindungi oleh Google reCAPTCHA. Selengkapnya: {p}.",
+    'vi': "Chúng tôi chỉ dùng thông tin của bạn để trả lời yêu cầu và không bao giờ bán. Biểu mẫu được bảo vệ bởi Google reCAPTCHA. Chi tiết: {p}.",
+}
+import json
+rep(" var cal=modal.querySelector('.tfc-cal');\n", """ var PN=""" + json.dumps(PN, ensure_ascii=False) + """;
+ modal.querySelector('.tfc-pn').innerHTML=esc(PN[lang()]||PN.en).replace(
+  '{p}',
+  '<a href="'+CONFIG.privacyUrl+'" target="_blank" rel="noopener">'+esc(t[13])+'</a>'
+ );
+
+ var cal=modal.querySelector('.tfc-cal');
+""")
+
 out = s.rstrip('\n') + '\n\n' + wa_fix.sitewide_snippet().strip() + '\n'
 assert '82323223433' not in out.replace('(?:62|0)?82323223433', '') and '+34 644 744 557' in out
 open(os.path.join(d, 'WPCODE-contact-bar-whatsapp-telegram.html'), 'w', encoding='utf-8').write(out)

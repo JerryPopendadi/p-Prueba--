@@ -1,0 +1,29 @@
+<!-- Meta Pixel THE FACES PEACE (1498073385536700) · loads only after cookie consent -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+  /* fbevents.js is NOT downloaded here: see load() below */
+  f.__tfPixelLoad=function(){if(f.__tfPixelLoaded)return;f.__tfPixelLoaded=1;t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+(function(){
+  function granted(){try{return localStorage.getItem('tf_consent')==='granted'}catch(e){return false}}
+  /* Events wait in the queue. Nothing reaches Meta until the visitor accepts cookies. */
+  fbq('init','1498073385536700');
+  fbq('track','PageView');
+  if(granted()){window.__tfPixelLoad()}
+  var lastLead=0;
+  function lead(){var now=Date.now();if(now-lastLead<5000)return;lastLead=now;
+    fbq('track','Lead',{content_name:'partnership_request',content_category:'partners'},{eventID:'lead-'+now});}
+  function hook(){if(window.jQuery){window.jQuery(document).on('forminator:form:submit:success',lead);return true}return false}
+  if(!hook()){document.addEventListener('DOMContentLoaded',function(){if(!hook()){window.addEventListener('load',hook)}})}
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href')||'';
+    if(/calendar\.app\.google|calendly\.com/i.test(h)){fbq('track','Schedule',{content_name:'founders_call'})}
+    else if(/wa\.me|whatsapp\.com/i.test(h)){fbq('track','Contact',{content_name:'whatsapp'})}
+    else if(/^tel:/i.test(h)){fbq('track','Contact',{content_name:'phone'})}
+    else if(/^mailto:/i.test(h)){fbq('track','Contact',{content_name:'email'})}
+  },true);
+  /* The cookie banner saves the choice in localStorage "tf_consent": Accept loads the pixel and sends the queued events. */
+  var _set=null;try{_set=Storage.prototype.setItem}catch(e){}
+  if(_set){Storage.prototype.setItem=function(k,v){_set.apply(this,arguments);if(k==='tf_consent'){if(v==='granted'){window.__tfPixelLoad()}else{fbq('consent','revoke')}}}}
+})();
+</script>
+<!-- End Meta Pixel -->
