@@ -2,14 +2,14 @@
 /**
  * Plugin Name: THE FACES · Treatments shop page
  * Description: Luxury spa-menu page to find and prepay THE FACES treatments, with the THE FACES header and footer, descriptions in 9 languages, search, category and salon filters, motion and optional video per treatment. Page /prepay-treatments/ (shortcode [thefaces_shop]). /tienda/ redirects here.
- * Version:     1.3.0
+ * Version:     1.3.1
  * Author:      THE FACES
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TF_SHOP_VER', '1.3.0' );
+define( 'TF_SHOP_VER', '1.3.1' );
 define( 'TF_SHOP_URL', plugin_dir_url( __FILE__ ) );
 define( 'TF_SHOP_DIR', plugin_dir_path( __FILE__ ) );
 require_once TF_SHOP_DIR . 'includes/product-page.php';
@@ -627,6 +627,13 @@ add_filter( 'wpseo_sitemap_exclude_taxonomy', function ( $excluded, $tax ) {
 
 function tf_shop_sitemap_exclude_ids( $ids ) {
 	$ids = is_array( $ids ) ? $ids : array();
+	// The WooCommerce shop page (/tienda/) always 301-redirects to /prepay-treatments/, so it never belongs in the sitemap.
+	if ( function_exists( 'wc_get_page_id' ) ) {
+		$shop = (int) wc_get_page_id( 'shop' );
+		if ( $shop > 0 ) {
+			$ids[] = $shop;
+		}
+	}
 	if ( ! tf_shop_is_public() ) {
 		$page = get_page_by_path( 'prepay-treatments' );
 		if ( $page ) {
