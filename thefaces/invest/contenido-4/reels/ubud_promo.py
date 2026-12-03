@@ -108,7 +108,7 @@ def html_end(lang):
                    '<span class="lab" style="font-size:62px;white-space:nowrap">%s</span>'
                    '<div style="margin:40px auto 0;display:inline-block;background:#F6F1E8;color:#14241B;font-weight:600;font-size:34px;letter-spacing:.06em;text-transform:uppercase;padding:30px 44px;border-radius:999px;max-width:860px;line-height:1.3">%s</div>'
                    '<div style="font-size:42px;font-weight:300;margin-top:56px">thefacespeace.com</div>'
-                   '<div style="font-size:36px;font-weight:300;margin-top:18px;opacity:.9">WhatsApp +62 851 9022 8802</div>'
+                   '<div style="font-size:36px;font-weight:300;margin-top:18px;opacity:.9">WhatsApp +62 821 4708 7927</div>'
                    '<div style="font-size:26px;font-weight:300;margin:70px auto 0;max-width:820px;line-height:1.5;opacity:.72">%s</div>'
                    '</div></div>') % (LOGO, lab, cta, legal)
 

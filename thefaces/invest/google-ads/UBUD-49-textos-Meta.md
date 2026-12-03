@@ -155,7 +155,7 @@ $300 000 за 49% спа на Бали
 ## Configuración del anuncio
 | Campo | Valor |
 |---|---|
-| Botón | «Más información» si lleva a la web (thefacespeace.com/own-49-of-operating-spa-in-ubud-bali/). «Enviar mensaje de WhatsApp» si lleva al +62 851 9022 8802 |
+| Botón | «Más información» si lleva a la web (thefacespeace.com/own-49-of-operating-spa-in-ubud-bali/). «Enviar mensaje de WhatsApp» si lleva al +62 821 4708 7927 |
 | URL de la web | Añade `?utm_source=meta&utm_medium=paid&utm_campaign=ubud49_en` (o `_ru`) para ver en Analytics de dónde llegan los formularios |
 | Idioma del público | Inglés en el conjunto EN y ruso en el conjunto RU (Público → Idiomas) |
 | Categoría especial | Declara «Productos y servicios financieros» al crear la campaña. Si no lo haces, Meta puede rechazar o bloquear los anuncios |

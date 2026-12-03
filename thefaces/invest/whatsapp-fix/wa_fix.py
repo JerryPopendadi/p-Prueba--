@@ -48,18 +48,18 @@ var r=document.querySelectorAll("body [lang],body [data-lang]");for(i=0;i<r.leng
 for(i=0;i<KEYS.length;i++){try{if(v=cd(localStorage.getItem(KEYS[i])))return v}catch(x){}}return "en"}
 function num(h){var m=String(h).match(/(?:wa\.me\/|phone=)(\d+)/);return m?m[1]:""}
 function isWa(h){return /(^|\/\/)(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//.test(h)||/^whatsapp:/.test(h)}
-function url(t){return "https://wa.me/"+N+"?text="+encodeURIComponent(t)}
+var TG="thefaces2025";function from(){var q={},x=location.search.slice(1).split("&"),i,k;for(i=0;i<x.length;i++){k=x[i].split("=");if(k[0])q[k[0]]=decodeURIComponent((k[1]||"").replace(/\+/g," "))}var w=location.host+location.pathname,c=[q.utm_source,q.utm_medium,q.utm_campaign].filter(Boolean).join(" / ");if(c)w+=" · "+c;else if(q.gclid)w+=" · google ads";else if(q.fbclid)w+=" · meta";else{try{var r=document.referrer&&new URL(document.referrer).host;if(r&&r!==location.host)w+=" · "+r}catch(e){}}return w}function msg(){return (M[lg()]||M.en)+"\n— "+from()}function url(t){return "https://wa.me/"+N+"?text="+encodeURIComponent(t)}function tgu(t){return "https://t.me/"+TG+"?text="+encodeURIComponent(t)}function fixed(e){for(;e&&e!==document.body;e=e.parentElement){var p=getComputedStyle(e).position;if(p==="fixed"||p==="sticky")return true}return false}function tg(){var a,i,o,c,t,old=document.querySelectorAll("a[data-tf-tg]");for(i=0;i<old.length;i++)old[i].parentNode.removeChild(old[i]);a=document.querySelectorAll("a[data-tf-tgd]");for(i=0;i<a.length;i++)a[i].removeAttribute("data-tf-tgd");a=document.querySelectorAll("a[data-tf-wa]");for(i=0;i<a.length;i++){o=a[i];if(o.getAttribute("data-tf-tgd")||!own(o)||!/whatsapp/i.test(o.textContent||"")||fixed(o))continue;o.setAttribute("data-tf-tgd","1");c=o.cloneNode(true);[].slice.call(c.attributes).forEach(function(at){if(/^(id|data-|onclick|aria-describedby)/.test(at.name))c.removeAttribute(at.name)});[].slice.call(c.querySelectorAll("svg,img,i,[data-t],[data-i],[data-k]")).forEach(function(n){if(/^(svg|img|i)$/i.test(n.tagName))n.remove();else{[].slice.call(n.attributes).forEach(function(at){if(/^data-/.test(at.name))n.removeAttribute(at.name)})}});t=c.textContent||"";var w=document.createTreeWalker(c,4,null,false),n,first=1;while(n=w.nextNode()){if(/\+?\s?62[\s\d\-.]{8,}/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\+?\s?62[\s\d\-.]{8,}\d/,"@"+TG);n.nodeValue=n.nodeValue.replace(/whatsapp/ig,"Telegram")}c.setAttribute("data-tf-tg","1");c.setAttribute("target","_blank");c.setAttribute("rel","noopener");c.setAttribute("href",tgu(msg()));if(!/telegram/i.test(c.textContent))c.textContent="Telegram";o.parentNode.insertBefore(c,o.nextSibling)}var g=document.querySelectorAll("a[data-tf-tg]");for(i=0;i<g.length;i++)g[i].setAttribute("href",tgu(msg()))}
 function fixNum(h){return String(h).replace(OLD,N)}
 function own(a){return !(a.closest&&a.closest("form"))&&!/send|submit/i.test(a.id||"")}
-function apply(){var t=M[lg()]||M.en,a=document.querySelectorAll("a[href]"),i,h,n;for(i=0;i<a.length;i++){h=a[i].getAttribute("href")||"";if(!isWa(h))continue;n=num(h);
-if(BOOK.indexOf(n)>-1)continue;if(n&&n!==N)h=fixNum(h);if(own(a[i])&&(!n||n===N||num(h)===N)){a[i].setAttribute("href",url(t));a[i].setAttribute("data-tf-wa",P)}else if(h!==a[i].getAttribute("href"))a[i].setAttribute("href",h)}}
+function apply(){var t=msg(),a=document.querySelectorAll("a[href]"),i,h,n;for(i=0;i<a.length;i++){h=a[i].getAttribute("href")||"";if(!isWa(h))continue;n=num(h);
+if(BOOK.indexOf(n)>-1)continue;if(n&&n!==N)h=fixNum(h);if(own(a[i])&&(!n||n===N||num(h)===N)){a[i].setAttribute("href",url(t));a[i].setAttribute("data-tf-wa",P||"x")}else if(h!==a[i].getAttribute("href"))a[i].setAttribute("href",h)}}
 function txt(){var w=document.createTreeWalker(document.body,4,null,false),n,r=/\+?\s?62[\s\-.]?8(?:23[\s\-.]?2322[\s\-.]?3433|51[\s\-.]?9022[\s\-.]?8802)/g;while(n=w.nextNode()){if(r.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(r,"+62 821 4708 7927")}r.lastIndex=0}}
-var wo=window.open;window.open=function(u){try{if(u&&isWa(String(u))){var s=fixNum(u);if(!/[?&]text=/.test(s))s=url(M[lg()]||M.en);arguments[0]=s}}catch(x){}return wo.apply(window,arguments)};
-document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(!isWa(h))return;var n=num(h);if(BOOK.indexOf(n)>-1)return;
-if(a.getAttribute("data-tf-wa")&&own(a))a.setAttribute("href",url(M[lg()]||M.en));else if(n&&n!==N)a.setAttribute("href",fixNum(h))},true);
-var q=0;function later(){clearTimeout(q);q=setTimeout(function(){apply();txt()},60)}
-function go(){apply();txt();try{new MutationObserver(later).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["lang","data-lang"]})}catch(x){}
-document.addEventListener("change",later,true);document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("[data-lang],[data-l],.lang,[class*=lang]"))later()},true);setTimeout(apply,1500)}
+var wo=window.open;window.open=function(u){try{if(u&&isWa(String(u))){var s=fixNum(u);if(!/[?&]text=/.test(s))s=url(msg());arguments[0]=s}}catch(x){}return wo.apply(window,arguments)};
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;if(a.getAttribute("data-tf-tg")){a.setAttribute("href",tgu(msg()));return}var h=a.getAttribute("href")||"";if(!isWa(h))return;var n=num(h);if(BOOK.indexOf(n)>-1)return;
+if(a.getAttribute("data-tf-tg")){a.setAttribute("href",tgu(msg()));return}if(a.getAttribute("data-tf-wa")&&own(a))a.setAttribute("href",url(msg()));else if(n&&n!==N)a.setAttribute("href",fixNum(h))},true);
+var q=0;function later(){clearTimeout(q);q=setTimeout(function(){apply();tg();txt()},60)}
+function go(){apply();tg();txt();try{new MutationObserver(later).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["lang","data-lang"]})}catch(x){}
+document.addEventListener("change",later,true);document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("[data-lang],[data-l],.lang,[class*=lang]"))later()},true);setTimeout(function(){apply();tg()},1500)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>'''
 
 
@@ -107,3 +107,23 @@ if __name__ == '__main__':
     h, rep = fix_html(open(src, encoding='utf-8').read(), project)
     open(out, 'w', encoding='utf-8').write(h)
     print(out, rep)
+
+
+def sitewide_snippet():
+    """One footer snippet for WPCode (HTML snippet, site-wide footer): runtime version of the fix,
+    picks the project from the URL slug. Use it when the page sources cannot be edited one by one."""
+    msgs = {k: v for k, v in MSG.items()}
+    js = (RUNTIME.replace('var N="__NEW__",P="__PROJECT__",M=__MSG__,',
+                          'var N="__NEW__",ALL=__ALL__,MAP=__MAP__,SL=(location.pathname.replace(/\\/+$/,"").split("/").pop()||""),P=MAP[SL]||"",M=ALL[P]||ALL.invest,')
+          .replace('__NEW__', NEW).replace('__ALL__', json.dumps(msgs, ensure_ascii=False))
+          .replace('__MAP__', json.dumps(PROJECT_BY_SLUG)).replace('__BOOK__', json.dumps(BOOKING)))
+    # outside the investor pages only the number is fixed: the links keep their own text
+    js = js.replace('if(own(a[i])&&(!n||n===N||num(h)===N)){', 'if(P&&own(a[i])&&(!n||n===N||num(h)===N)){')
+    js = js.replace('if(a.getAttribute("data-tf-wa")&&own(a))', 'if(P&&a.getAttribute("data-tf-wa")&&own(a))')
+    js = js.replace('if(!/[?&]text=/.test(s))s=url(', 'if(P&&!/[?&]text=/.test(s))s=url(')
+    js = js.replace('function tg(){var a=', 'function tg(){if(!P)return;var a=')
+    js = js.replace('id="tf-wa-fix"', 'id="tf-wa-fix-sitewide"')
+    # site-wide: only the old investor number is replaced (+62 851 9022 8802 stays on the privacy policy)
+    js = js.replace('OLD=/(?:62|0)?8(?:2323223433|5190228802)/g', 'OLD=/(?:62|0)?82323223433/g')
+    js = js.replace('r=/\\+?\\s?62[\\s\\-.]?8(?:23[\\s\\-.]?2322[\\s\\-.]?3433|51[\\s\\-.]?9022[\\s\\-.]?8802)/g', 'r=/\\+?\\s?62[\\s\\-.]?823[\\s\\-.]?2322[\\s\\-.]?3433/g')
+    return js
