@@ -1,0 +1,67 @@
+# Auditoría de WhatsApp · thefacespeace.com · 3 de diciembre de 2026
+
+Número correcto para inversiones y colaboraciones: **+62 821 4708 7927**. Número antiguo: +62 823 2322 3433. Telegram: **@thefaces2025**.
+
+## Alcance
+- Se han revisado las 95 URL del sitemap: páginas, entradas, productos, categorías, etiquetas, autor y encabezado de Elementor.
+- Se ha buscado en el HTML publicado y también dentro de los scripts codificados en base64.
+- Se han buscado todas las formas de escribir el número: con espacios, con guiones y solo dígitos.
+
+## Páginas con el número antiguo (17)
+| Página | Dónde estaba el número antiguo | Mensaje que se añade |
+|---|---|---|
+| /invest-in-an-operating-spa-in-ubud-bali/ | Enlace y texto «WhatsApp +62 823…» | Inversión en THE FACES Ubud |
+| /the-faces-invest-waterfall-bali/ | TF_CONFIG en base64 y texto visible | Proyecto Waterfall |
+| /partnership-offer-sanur-bali-2026/ | CONFIG.whatsapp, window.CONTACT, texto | Colaboración en Sanur |
+| /invest-in-a-spa-in-sanur-bali-the-faces-450k-50-50/ | CONFIG.whatsapp y texto | Colaboración en Sanur |
+| /invest-in-a-spa-in-bali-3-projects-the-faces-invest/ | Enlace, texto y JSON-LD «telephone» | Oportunidades de inversión |
+| /global-wellness-investment/ | Enlaces data-wa y CONFIG en base64 | Oportunidades de inversión |
+| /book-an-investor-meeting/ | Enlaces data-wa y CONFIG en base64 | Reunión con inversores |
+| /hotel-spa-management-wellness-development-the-faces/ | Botón flotante, formulario y CONFIG en base64 | Colaboración con hoteles |
+| /spa-partnership-bali/ | Enlace del formulario y barra móvil | Colaboración de spa |
+| /partner-trip-bali-3-days/ | Botón con texto fijo en inglés | Visita de socio |
+| /premium-wellness-investment-opportunities/ | Botón y texto | Oportunidades de inversión |
+| /from-bali-to-the-world/ | CONFIG.whatsapp y texto | Oportunidades de inversión |
+| /wellness-investment-opportunities-the-faces/ | Dos CONFIG y texto | Oportunidades de inversión |
+| /own-a-premium-spa/ | Dos CONFIG y texto | Oportunidades de inversión |
+| /anna-and-evgenii-dubinini-founders/ | Botón y texto | Mensaje a los fundadores |
+
+Además:
+- **/own-49-of-operating-spa-in-ubud-bali/** ya tenía el número correcto. Se le añade el mensaje sobre la participación del 49% por 300.000 USD.
+- El encabezado, el pie de página y el botón flotante de toda la web ya usaban +62 821 4708 7927.
+
+## Qué hace la corrección
+- **Número:** cambia +62 823 2322 3433 por +62 821 4708 7927 en todos los enlaces, en el texto visible y en los enlaces que se crean por JavaScript al hacer clic. Esto incluye los botones en pestaña nueva (window.open) y los scripts en base64 de los archivos de origen.
+- **Mensaje automático:** cada enlace a +62 821 4708 7927 de las páginas de inversión lleva un mensaje según el proyecto y el idioma elegido en la página. Hay 12 idiomas: EN, ES, RU, UK, FR, DE, IT, AR, ZH, JA, TH e ID. Al final se añade de dónde viene la persona: la página, más la campaña UTM, Google Ads, Meta o la web de origen.
+- **Telegram:** junto a cada botón de WhatsApp con texto aparece «Telegram @thefaces2025», con el mismo estilo de la página y el mismo mensaje automático. No se duplican los botones flotantes ni las barras fijas del móvil.
+- **Lo que no se toca:**
+  - Los enlaces que construye un formulario, porque llevan los datos que ha escrito la persona.
+  - Los teléfonos de reservas: +62 822 6699 9965 y +62 813 3770 9190.
+  - El diseño, los formularios, el consentimiento de cookies, las campañas y las condiciones comerciales.
+- **Analítica:** no se crea ningún evento nuevo de GA, GTM ni Meta, así que no hay conversiones duplicadas. Los botones de Telegram no llevan los atributos `data-wa`, así que tampoco se cuentan como clics de WhatsApp.
+
+## Pruebas realizadas (en ordenador y en móvil)
+Con copias de las 17 páginas publicadas más la corrección se ha comprobado:
+- Ninguna conserva el número antiguo, ni en los enlaces ni en el texto.
+- Todos los enlaces de inversión van a 6282147087927.
+- Al cambiar a ruso, el mensaje de WhatsApp y de Telegram, y el texto del botón de Telegram, también cambian a ruso.
+- El clic abre `wa.me/6282147087927?text=…`.
+- La página de los 3 proyectos sigue enviando las reservas al +62 822 6699 9965.
+- La política de privacidad conserva su contacto legal.
+
+## Archivos
+- `WPCODE-whatsapp-fix-sitewide.html`: el fragmento para WPCode que lo corrige todo en la web en vivo.
+- `wa_fix.py` y `messages.json`: el script que limpia el código de cada página y los mensajes por proyecto e idioma.
+- Archivos de origen en `thefaces/invest/`: todos usan ya +62 821 4708 7927.
+
+## Pendiente
+1. **Publicar en la web en vivo.** El acceso automático a WordPress está bloqueado. La pantalla de acceso tiene una verificación anti-robots (Jetpack Protect) y no puedo resolverla automáticamente. Hay dos opciones:
+   - **A, rápida:** pegar el fragmento en WPCode (instrucciones en el chat). Corrige todo de inmediato.
+   - **B, completa:** guardar una contraseña de aplicación como Network secret del entorno. Así se puede limpiar también el código de origen de cada página.
+2. **Número español +34 644 744 557** en /meeting-presentation/ y /potential-collaboration-opportunity-the-faces-x-kronos-sathorn/, y como «Tel» en el pie de página de toda la web. ¿Se cambia por +62 821 4708 7927?
+3. **/privacy-policy/** muestra +62 851 9022 8802 como contacto legal. ¿Se mantiene?
+4. **Email mal escrito** en /premium-wellness-investment-opportunities/: `info@thefacespace.com` en lugar de `info@thefacespeace.com`. Los correos se pierden.
+5. **Español por defecto:** algunas páginas (por ejemplo /invest-in-an-operating-spa-in-ubud-bali/) salen en español aunque el visitante no lo sea. Ocurre porque el idioma del WordPress es español y esas páginas lo toman como preferencia.
+6. **Formulario de 5 páginas:** el selector de idioma del formulario («Request a call») no deja cambiar de idioma y siempre lo muestra en español. Ocurre en Sanur ×2, Own a premium spa, From Bali to the world y Wellness investment opportunities. El fallo ya existía.
+7. **Fuera de la web:** el vídeo promocional de Ubud y la presentación para inversores todavía muestran +62 851 9022 8802. Los textos para Meta ya están corregidos.
+8. **Seguridad:** la contraseña de Auditoria_Admin quedó escrita en el chat. Hay que cambiarla o borrar ese usuario.
