@@ -1,7 +1,7 @@
 """Rich treatment descriptions: adds them to the shop page data (i18n.json) and builds the product CSV v5."""
-import csv, io, json, sys, contextlib, html as H
-sys.path.insert(0, '/home/user/p-Prueba--/thefaces/src')
-sys.path.insert(0, '/home/user/p-Prueba--/thefaces/woocommerce')
+import csv, io, json, os, sys, contextlib, html as H
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 with contextlib.redirect_stdout(io.StringIO()):
     import build
     import improve_csv as ic
@@ -17,8 +17,8 @@ for _l in ['es', 'de', 'fr', 'uk', 'id', 'th', 'ja']:
             R[_k][_l] = dict(lead=_tpl[0] + ('' if _l == 'ja' else ' ') + _note, benefits=_tpl[1], ideal=_tpl[2], includes=[])
 
 LANGS = build.LANGS
-I18N = '/home/user/p-Prueba--/thefaces/wordpress-plugin/thefaces-shop/assets/i18n.json'
-OUT = '/home/user/p-Prueba--/thefaces/woocommerce/thefaces-woocommerce-productos-v5.csv'
+I18N = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'wordpress-plugin', 'thefaces-shop', 'assets', 'i18n.json')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thefaces-woocommerce-productos-v5.csv')
 
 # Labels in all 9 languages (EN/RU from products_rich).
 LAB = dict(LABELS)

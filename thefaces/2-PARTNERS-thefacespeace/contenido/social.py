@@ -3,7 +3,7 @@ Run: python3 social.py  (needs the images in IMG and Playwright)."""
 import json, os, subprocess, html
 D = os.path.dirname(os.path.abspath(__file__))
 IMG = '/tmp/claude-0/-home-user-p-Prueba--/da6eeaca-3a38-54c2-b2cc-cd456339a57d/scratchpad/deck/use/'
-SITE = '/home/user/p-Prueba--/thefaces/wordpress-plugin/thefaces-spa/assets/media/'
+SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '1-SPA-thefacesbali', 'wordpress-plugin', 'thefaces-spa', 'assets', 'media') + os.sep
 BLOG = 'https://thefacespeace.com/'
 def utm(slug, src, n):
     return f'{BLOG}{slug}/?utm_source={src}&utm_medium=social&utm_campaign=blog_{n:02d}'

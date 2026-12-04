@@ -1,4 +1,4 @@
-# Rich product descriptions (EN + RU) built on the THE FACES catalog. Keys = menu ids (thefaces/src/menu.py).
+# Rich product descriptions (EN + RU) built on the THE FACES catalog. Keys = menu ids (thefaces/1-SPA-thefacesbali/src/menu.py).
 # Each: lead, benefits (list), ideal, includes (optional list). Five Elements programs are built from the site data.
 
 def P(lead_en, ben_en, ideal_en, lead_ru, ben_ru, ideal_ru, inc_en=None, inc_ru=None):

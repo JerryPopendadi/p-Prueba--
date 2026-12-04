@@ -2,10 +2,10 @@
 Run from anywhere: python3 make_ubud.py && python3 ../build_pages.py && python3 ../whatsapp-fix/pegar_ubud49.py"""
 import os as _os
 import re, json, sys, html
-sys.path.insert(0, '/home/user/p-Prueba--/thefaces/invest')
+sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
 from ubud_i18n import T, ORDER
 
-D = '/home/user/p-Prueba--/thefaces/invest/'
+D = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..') + _os.sep
 s = open(D + 'the-faces-partners-landing.src.html', encoding='utf-8').read()
 E = html.escape
 U = 'https://thefacespeace.com/wp-content/uploads/2026/11/'

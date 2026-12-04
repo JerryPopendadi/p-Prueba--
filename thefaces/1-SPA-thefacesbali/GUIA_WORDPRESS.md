@@ -1,7 +1,7 @@
 # THE FACES · Plugin de WordPress «THE FACES Spa»
 
-Archivo para instalar: **`thefaces-spa.zip`** (carpeta `thefaces/wordpress-plugin/thefaces-spa`).
-Es la misma web que la previsualización (`thefaces/preview/index.html`), en 9 idiomas (English, Español, Français, Deutsch, Русский, Українська, 日本語, ไทย, Bahasa Indonesia), con SEO, ahora como plugin.
+Archivo para instalar: **`thefaces-spa.zip`** (carpeta `thefaces/1-SPA-thefacesbali/wordpress-plugin/thefaces-spa`).
+Es la misma web que la previsualización (`thefaces/1-SPA-thefacesbali/preview/index.html`), en 9 idiomas (English, Español, Français, Deutsch, Русский, Українська, 日本語, ไทย, Bahasa Indonesia), con SEO, ahora como plugin.
 
 Probado en WordPress 6.6 con el tema Twenty Twenty-Four: portada, menú y salones en inglés, español y ruso, sin errores de PHP ni de JavaScript; títulos, descripciones, idioma de la página, enlaces entre idiomas (hreflang) y Google Tag Manager correctos; imágenes y vídeo cargando desde el propio plugin; sin desbordes en móvil.
 
@@ -147,7 +147,7 @@ Cinco páginas pensadas para búsquedas de turistas, en los 9 idiomas: **masaje 
   - En ruso se muestran tal cual; en los demás idiomas, traducidos y marcados «Traducido del ruso».
   - Solo se muestra el nombre de pila con la inicial del apellido.
 - **Botones:** «Ver todas las reseñas» y «★ Dejar una reseña» abren el perfil de Google (https://share.google/BTJjVaqg9cQkmz7Gd). En GA4 se miden con el evento `review_click` (`read` / `write`).
-- **Para actualizar la nota o cambiar reseñas:** edita `thefaces/src/content_reviews.py` (rating, count, items) y vuelve a generar el plugin.
+- **Para actualizar la nota o cambiar reseñas:** edita `thefaces/1-SPA-thefacesbali/src/content_reviews.py` (rating, count, items) y vuelve a generar el plugin.
 - **Datos estructurados:** no se añaden estrellas en los datos para Google, porque Google no muestra estrellas de reseñas que una empresa publica sobre sí misma en su propia web. Las estrellas en Google salen de la ficha de Google Maps.
 - **Ubud:** cuando tengáis sus reseñas, se añaden igual en su página.
 
@@ -224,7 +224,7 @@ Ninguna web es invulnerable. Con estas capas se cubren los ataques automáticos 
   - Русский: `uaOdDmGgYvE`.
 - **Qué versión se ve primero:** en ruso y ucraniano sale primero la rusa; en los demás idiomas, la inglesa. Con los botones «English / Русский» se cambia.
 - **Velocidad y privacidad:** YouTube solo se carga al pulsar play, con youtube-nocookie y sin cookies hasta entonces. En GA4 se mide con el evento `video_play`.
-- **Para cambiar los vídeos:** edita `FO_VIDEO` en `thefaces/src/build.py`.
+- **Para cambiar los vídeos:** edita `FO_VIDEO` en `thefaces/1-SPA-thefacesbali/src/build.py`.
 
 ## 3. Secciones sueltas
 Para usar una sección dentro de otra página (por ejemplo el blog o una landing de anuncios):
@@ -243,11 +243,11 @@ Analítica: evento `booking_click` (con el botón de origen) y `menu_category` e
 El bloque «Journal» muestra 3 artículos de ejemplo. Para el blog real, usa las **Entradas** de WordPress en la página `/journal/` (o la página de entradas del tema) y añade `[thefaces block="header"]` y `[thefaces block="footer"]` si quieres la misma cabecera y pie.
 
 ## 6. Cambiar precios o textos
-Textos, precios y diseño están en `thefaces/src/` (ver `GUIA_TILDA.md`, punto 4). Después:
+Textos, precios y diseño están en `thefaces/1-SPA-thefacesbali/src/` (ver `GUIA_TILDA.md`, punto 4). Después:
 ```
-python3 thefaces/src/build.py
+python3 thefaces/1-SPA-thefacesbali/src/build.py
 ```
-y vuelve a subir el plugin (o sustituye sus carpetas `blocks/`, `data/` y `assets/`). La versión de Tilda sigue en `thefaces/tilda/` por si la necesitáis.
+y vuelve a subir el plugin (o sustituye sus carpetas `blocks/`, `data/` y `assets/`). La versión de Tilda sigue en `thefaces/1-SPA-thefacesbali/tilda/` por si la necesitáis.
 
 ## 7. Datos pendientes
 Los mismos que en `GUIA_TILDA.md`, punto 8: tercer local de Altegio (Peliatan) sin servicios, erratas en Altegio, horarios, enlaces exactos de Google Maps y fotos propias para los cinco sentidos.

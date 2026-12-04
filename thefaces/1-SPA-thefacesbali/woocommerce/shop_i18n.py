@@ -1,7 +1,7 @@
 """Descriptions of every product (by parent SKU) in the 9 site languages, for the shop page."""
-import csv, io, json, sys, contextlib, re
-sys.path.insert(0, '/home/user/p-Prueba--/thefaces/src')
-sys.path.insert(0, '/home/user/p-Prueba--/thefaces/woocommerce')
+import csv, io, json, os, sys, contextlib, re
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 with contextlib.redirect_stdout(io.StringIO()):
     import build
     import improve_csv as ic
@@ -29,7 +29,7 @@ from shop_i18n_extra import X
 for k, v in X.items():
     if k in out:
         out[k] = dict(zip(LANGS, v))
-json.dump({'langs': LANGS, 'desc': out}, open('/home/user/p-Prueba--/thefaces/wordpress-plugin/thefaces-shop/assets/i18n.json', 'w'), ensure_ascii=False)
+json.dump({'langs': LANGS, 'desc': out}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'wordpress-plugin', 'thefaces-shop', 'assets', 'i18n.json'), 'w'), ensure_ascii=False)
 full = sum(1 for v in out.values() if len(v) == len(LANGS))
 print(LANGS, len(out), 'products,', full, 'in all languages; missing:', missing)
 print([k for k, v in out.items() if len(v) < len(LANGS)])

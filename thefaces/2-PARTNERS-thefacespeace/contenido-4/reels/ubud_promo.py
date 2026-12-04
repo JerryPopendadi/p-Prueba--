@@ -3,8 +3,8 @@ python3 ubud_promo.py -> out-ubud/THE-FACES-Ubud-49-promo-{EN,ES,RU}-9x16.mp4  (
 Voice-over: put ElevenLabs files in voz/voz-EN.mp3, voz-ES.mp3, voz-RU.mp3; without them the track is silent."""
 import os, subprocess, json
 D = os.path.dirname(os.path.abspath(__file__))
-M = '/home/user/p-Prueba--/thefaces/invest/ubud-media/'
-I = '/home/user/p-Prueba--/thefaces/invest/deck-ubud/img/'
+M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'ubud-media') + os.sep
+I = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'deck-ubud', 'img') + os.sep
 OUT = os.path.join(D, 'out-ubud'); OV = os.path.join(D, '_ov-promo')
 os.makedirs(OUT, exist_ok=True); os.makedirs(OV, exist_ok=True)
 LOGO = os.path.join(D, 'logo-white.png')

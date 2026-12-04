@@ -2,7 +2,7 @@
 Formats: 9:16 1080x1920 (Reels, Stories, Shorts), 4:5 1080x1350 (Meta feed). EN + RU."""
 import os, subprocess, json, html, sys
 D = os.path.dirname(os.path.abspath(__file__))
-MEDIA = '/home/user/p-Prueba--/thefaces/invest/ubud-media/'
+MEDIA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'ubud-media') + os.sep
 OUT = os.path.join(D, 'out-ubud'); OV = os.path.join(D, '_ov-ubud')
 os.makedirs(OUT, exist_ok=True); os.makedirs(OV, exist_ok=True)
 

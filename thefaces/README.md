@@ -1,10 +1,13 @@
-# THE FACES · nueva web del spa (plugin de WordPress y bloques para Tilda, 9 idiomas)
+# THE FACES · índice
 
-- `GUIA_WORDPRESS.md` — instalar el plugin de WordPress «THE FACES Spa» (`wordpress-plugin/thefaces-spa`) y crear las páginas.
-- `GUIA_TILDA.md` — guía paso a paso: qué pegar, dónde y en qué orden.
-- `SEO_ESTRUCTURA.md` — mapa del sitio: 9 páginas × 9 idiomas, bloques de cada página, títulos y descripciones.
-- `tilda/` — `00-site-head.html` (una vez) + carpeta por idioma (`en ru es de th id ja`) con 15 bloques T123, intros de página, cabeceras/pies por página y código HEAD con hreflang.
-- `preview/index.html` — previsualización navegable de todas las páginas e idiomas.
-- `src/` — textos, precios y diseño; `python3 thefaces/src/build.py` lo regenera todo.
-- `assets/` — fotos, logos, vídeo de portada, imágenes de los 5 sentidos, foto de los fundadores, imagen para redes.
-- `capturas/` — capturas de la primera versión.
+El trabajo está separado en tres carpetas. Cada una tiene su propio `CONTEXTO.md` o `LEEME.md`, con lo hecho, lo pendiente y las reglas.
+
+| Carpeta | Qué contiene | Web |
+|---|---|---|
+| [`1-SPA-thefacesbali/`](1-SPA-thefacesbali/CONTEXTO.md) | La web del spa para clientes: plugin de WordPress, tienda de tratamientos, SEO, píxel, imágenes, informe | thefacesbali.com |
+| [`2-PARTNERS-thefacespeace/`](2-PARTNERS-thefacespeace/CONTEXTO.md) | La web de socios: páginas de Elementor, Forminator y conversiones, Google Ads, Meta, contenido, legal, WhatsApp | thefacespeace.com |
+| [`3-VIDEOS-marca/`](3-VIDEOS-marca/LEEME.md) | Cuatro vídeos de marca (quiénes somos, gestión, compra un spa, THE FACES en tu ciudad) en ES/EN/RU, con textos para ElevenLabs | Redes y anuncios |
+
+El resto del repositorio (SeñalVal: `index.html`, `css/`, `js/`, `tools/`…) es otro proyecto y no tiene que ver con THE FACES.
+
+> **Ojo: este repositorio es público.** Todo lo que hay aquí, incluidos los PDF para inversores, lo puede ver cualquiera que tenga el enlace. Nunca se guardan aquí contraseñas, enlaces a hojas de leads ni datos de clientes.

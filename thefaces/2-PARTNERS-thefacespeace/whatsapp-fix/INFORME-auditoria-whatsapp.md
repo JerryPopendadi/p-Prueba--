@@ -104,7 +104,7 @@ Queda por decidir:
 - `PEGAR-the-faces-ubud-venta.html`: la página Ubud 49% completa, lista para pegar en su widget HTML. Lleva WhatsApp y Telegram con mensaje automático. Se genera con `build_pages.py` y después `whatsapp-fix/pegar_ubud49.py`.
 - `WPCODE-whatsapp-fix-sitewide.html`: el fragmento para WPCode que lo corrige todo en la web en vivo.
 - `wa_fix.py` y `messages.json`: el script que limpia el código de cada página y los mensajes por proyecto e idioma.
-- Archivos de origen en `thefaces/invest/`: todos usan ya +62 821 4708 7927.
+- Archivos de origen en `thefaces/2-PARTNERS-thefacespeace/`: todos usan ya +62 821 4708 7927.
 
 ## Pendiente
 1. **Publicar en la web en vivo.** El acceso automático a WordPress está bloqueado. La pantalla de acceso tiene una verificación anti-robots (Jetpack Protect) y no puedo resolverla automáticamente. Hay dos opciones:
@@ -116,4 +116,4 @@ Queda por decidir:
 5. **Español por defecto:** algunas páginas (por ejemplo /invest-in-an-operating-spa-in-ubud-bali/) salen en español aunque el visitante no lo sea. Ocurre porque el idioma del WordPress es español y esas páginas lo toman como preferencia.
 6. **Formulario de 5 páginas:** el selector de idioma del formulario («Request a call») no deja cambiar de idioma y siempre lo muestra en español. Ocurre en Sanur ×2, Own a premium spa, From Bali to the world y Wellness investment opportunities. El fallo ya existía.
 7. **Fuera de la web:** el vídeo promocional de Ubud y la presentación para inversores todavía muestran +62 851 9022 8802. Los textos para Meta ya están corregidos.
-8. **Seguridad:** la contraseña de Auditoria_Admin quedó escrita en el chat. Hay que cambiarla o borrar ese usuario.
+8. **Seguridad:** la contraseña del usuario de auditoría de WordPress quedó escrita en el chat. Hay que cambiarla o borrar ese usuario.

@@ -2,14 +2,14 @@
 """THE FACES website generator.
 
 Writes:
-  thefaces/tilda/00-site-head.html                  -> Tilda: Site settings > More > HTML code for HEAD (once)
-  thefaces/tilda/<lang>/NN-<block>.html             -> one T123 block per section and language
-  thefaces/tilda/<lang>/pages/<page>-intro.html     -> H1 + breadcrumbs block for inner pages
-  thefaces/tilda/<lang>/head/<page>.html            -> per-page HEAD code (hreflang, Open Graph)
-  thefaces/preview/<lang>/<page>/index.html          -> full preview of every page in every language
-  thefaces/SEO_ESTRUCTURA.md                         -> page map with titles and descriptions
+  thefaces/1-SPA-thefacesbali/tilda/00-site-head.html                  -> Tilda: Site settings > More > HTML code for HEAD (once)
+  thefaces/1-SPA-thefacesbali/tilda/<lang>/NN-<block>.html             -> one T123 block per section and language
+  thefaces/1-SPA-thefacesbali/tilda/<lang>/pages/<page>-intro.html     -> H1 + breadcrumbs block for inner pages
+  thefaces/1-SPA-thefacesbali/tilda/<lang>/head/<page>.html            -> per-page HEAD code (hreflang, Open Graph)
+  thefaces/1-SPA-thefacesbali/preview/<lang>/<page>/index.html          -> full preview of every page in every language
+  thefaces/1-SPA-thefacesbali/SEO_ESTRUCTURA.md                         -> page map with titles and descriptions
 
-Usage: python3 thefaces/src/build.py [--assets-base URL] [--site https://thefacesworld.com]
+Usage: python3 thefaces/1-SPA-thefacesbali/src/build.py [--assets-base URL] [--site https://thefacesworld.com]
 Images in the Tilda blocks use --assets-base (or src/assets_base.txt). Files listed in
 src/assets_map.json ({"founders.webp": "https://static.tildacdn.com/..."}) override single images.
 """
@@ -1356,7 +1356,7 @@ def _plugin_index_files(plug):
 
 
 def build_wordpress(css, js, autolang):
-    """WordPress plugin: thefaces/wordpress-plugin/thefaces-spa (blocks + data + assets + PHP)."""
+    """WordPress plugin: thefaces/1-SPA-thefacesbali/wordpress-plugin/thefaces-spa (blocks + data + assets + PHP)."""
     import shutil
     plug = ROOT / "wordpress-plugin" / "thefaces-spa"
     for sub in ("blocks", "data", "assets"):

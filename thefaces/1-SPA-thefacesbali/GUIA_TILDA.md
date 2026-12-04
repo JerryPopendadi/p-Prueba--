@@ -1,7 +1,7 @@
 # THE FACES · Web del spa en Tilda, por bloques y en 7 idiomas
 
-Previsualización completa: abre `thefaces/preview/index.html` (elige idioma) — son las 9 páginas × 7 idiomas, igual que quedarán en Tilda.
-Bloques para pegar: carpeta `thefaces/tilda/`. Mapa del sitio, títulos y descripciones SEO: `thefaces/SEO_ESTRUCTURA.md`.
+Previsualización completa: abre `thefaces/1-SPA-thefacesbali/preview/index.html` (elige idioma) — son las 9 páginas × 7 idiomas, igual que quedarán en Tilda.
+Bloques para pegar: carpeta `thefaces/1-SPA-thefacesbali/tilda/`. Mapa del sitio, títulos y descripciones SEO: `thefaces/1-SPA-thefacesbali/SEO_ESTRUCTURA.md`.
 
 ---
 
@@ -95,8 +95,8 @@ En `SEO_ESTRUCTURA.md` tienes, por idioma y página, el **Title** y la **Descrip
 ---
 
 ## 3. Imágenes y vídeo (importante)
-Los bloques cargan fotos y vídeo desde un CDN público (jsDelivr) que lee la carpeta `thefaces/assets` de este repositorio, fijado a una versión concreta. **Si el repositorio es privado, no se verán.** Dos opciones:
-- **A (recomendada para producción):** sube las imágenes a Tilda (cualquier bloque de imagen → copiar enlace), apunta cada URL en `src/assets_map.json` así: `{"founders.webp": "https://static.tildacdn.com/…/founders.webp"}` y ejecuta `python3 thefaces/src/build.py`. Todos los bloques se regeneran con las URLs de Tilda.
+Los bloques cargan fotos y vídeo desde un CDN público (jsDelivr) que lee la carpeta `thefaces/1-SPA-thefacesbali/assets` de este repositorio, fijado a una versión concreta. **Si el repositorio es privado, no se verán.** Dos opciones:
+- **A (recomendada para producción):** sube las imágenes a Tilda (cualquier bloque de imagen → copiar enlace), apunta cada URL en `src/assets_map.json` así: `{"founders.webp": "https://static.tildacdn.com/…/founders.webp"}` y ejecuta `python3 thefaces/1-SPA-thefacesbali/src/build.py`. Todos los bloques se regeneran con las URLs de Tilda.
 - **B:** pon otra dirección base en `src/assets_base.txt` (tu propio hosting o CDN) y vuelve a generar.
 
 **Fotos que conviene sustituir por material propio en alta calidad:** las 6 de los sentidos son fotogramas del vídeo de thefacespeace.com (sirven para la maqueta, pero son de baja resolución). Ideal: vista (velas/luz en sala), oído (cuencos tibetanos), olfato (flores y aceites), tacto (manos en un masaje facial), gusto (té de hierbas servido tras el ritual), intuición (la imagen de las manos ya es buena).
@@ -104,7 +104,7 @@ Los bloques cargan fotos y vídeo desde un CDN público (jsDelivr) que lee la ca
 ---
 
 ## 4. Cambiar textos o precios
-Todo sale de `thefaces/src/`:
+Todo sale de `thefaces/1-SPA-thefacesbali/src/`:
 | Archivo | Qué contiene |
 |---|---|
 | `menu.py` | Servicios, duración, **precios**, certificados, salones, teléfonos, enlaces Altegio y redes |
@@ -113,7 +113,7 @@ Todo sale de `thefaces/src/`:
 | `content_seo.py` | Páginas, bloques de cada página, títulos y descripciones SEO |
 | `site.css` / `site.js` | Diseño y comportamiento |
 
-Después: `python3 thefaces/src/build.py` → vuelve a pegar en Tilda los bloques que cambiaron (si cambias precios: el bloque 07 y, si afecta, 05, 06 y 11).
+Después: `python3 thefaces/1-SPA-thefacesbali/src/build.py` → vuelve a pegar en Tilda los bloques que cambiaron (si cambias precios: el bloque 07 y, si afecta, 05, 06 y 11).
 
 ---
 

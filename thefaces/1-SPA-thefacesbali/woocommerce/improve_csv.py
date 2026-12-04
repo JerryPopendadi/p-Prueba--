@@ -1,12 +1,12 @@
 """Improve the WooCommerce product CSV: missing treatments, real descriptions, images, categories, Yoast meta."""
-import csv, io, re, sys, contextlib
-sys.path.insert(0, '/home/user/p-Prueba--/thefaces/src')
+import csv, io, os, re, sys, contextlib
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
 with contextlib.redirect_stdout(io.StringIO()):
     import build  # noqa: assembles DESC / ELEMENTS like the site
 from menu import MENU
 
 SRC = '/root/.claude/uploads/da6eeaca-3a38-54c2-b2cc-cd456339a57d/76067666-thefaces-woocommerce-productos.csv'
-OUT = '/home/user/p-Prueba--/thefaces/woocommerce/thefaces-woocommerce-productos-v4.csv'
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thefaces-woocommerce-productos-v4.csv')
 MEDIA = 'https://thefacesbali.com/wp-content/plugins/thefaces-spa/assets/media/'
 IMG = {'face': 'g01-face.webp', 'air': 'g12-proc-s.webp', 'head': 'g10-proc-s.webp', 'skin': 'g02-face-s.webp',
        'prog': 'g09-proc-s.webp', 'pack': 'g11-proc-s.webp', 'men': 'g05-interior-s.webp', 'two': 'g08-interior.webp',

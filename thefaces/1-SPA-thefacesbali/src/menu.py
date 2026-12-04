@@ -1,5 +1,5 @@
 # THE FACES menu, copied from Altegio (n831884.alteg.io) on 14 Nov 2026: The FACES Ubud (780725) and The FACES Sanur (762669).
-# Change prices here, then run: python3 thefaces/src/build.py
+# Change prices here, then run: python3 thefaces/1-SPA-thefacesbali/src/build.py
 # (category, id, name, minutes, price IDR, only_in_salons, differences_by_salon)
 # differences_by_salon: {"sanur": (minutes, price)} when Sanur differs from Ubud. minutes 0 = not set in Altegio.
 # Treatment names stay in English in every language (as in Altegio).

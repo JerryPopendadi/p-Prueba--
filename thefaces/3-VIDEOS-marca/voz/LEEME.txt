@@ -1,0 +1,2 @@
+Guarda aqui las voces de ElevenLabs: V1-ES.mp3, V1-EN.mp3, V1-RU.mp3 ... V4-RU.mp3.
+Luego ejecuta: python3 videos_marca.py
