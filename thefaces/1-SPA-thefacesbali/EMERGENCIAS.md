@@ -80,12 +80,33 @@ Los botones de la web llevan **directamente a Altegio**: la web no guarda nada a
    - el botón «Book» de Ubud y el de Sanur;
    - el cambio de idioma.
 
+## Copias de seguridad y cómo recuperar
+
+Hay dos cosas distintas que copiar:
+
+**A. Los archivos del spa** (plugins, precios, textos, imágenes, guías). Están en GitHub con **puntos de recuperación fijos** (etiquetas `spa-copia-AAAA-MM-DD`). Un punto fijo no cambia aunque luego se modifique todo lo demás.
+
+| Punto de recuperación | Qué contiene |
+|---|---|
+| `spa-copia-2026-12-04` | Todo `1-SPA-thefacesbali/` con el plugin THE FACES Spa 1.7.2, thefaces-shop 1.3.1 y el resto de plugins |
+
+- **Para recuperar:** pide en el chat del SPA «recupera la copia spa-copia-2026-12-04» (todo o solo un archivo o plugin).
+- **Para descargarla tú misma:** `https://github.com/jerrypopendadi/p-prueba--/archive/refs/tags/spa-copia-2026-12-04.zip`.
+- Antes de cada cambio grande se hace un punto nuevo. Pídelo cuando quieras: «haz copia del spa».
+
+**B. La web en vivo** (páginas de WordPress, ajustes, Medios subidos, productos y pedidos de WooCommerce). **Esto no está en GitHub** y solo se copia desde el hosting:
+
+1. **Panel del hosting → Copias de seguridad:** activa la copia **diaria automática** y descarga ahora una completa (archivos + base de datos).
+2. Si el hosting no las ofrece: instala **UpdraftPlus** (gratis) en WordPress → Ajustes → UpdraftPlus → programa copia **diaria** de la base de datos y **semanal** de archivos, con destino **Google Drive**. Pulsa «Hacer copia ahora».
+3. **Para recuperar:** hosting → Copias → Restaurar la fecha anterior al problema. Con UpdraftPlus: Ajustes → UpdraftPlus → Copias existentes → Restaurar.
+
 ## Revisión de cada mes (10 minutos)
 
 - **Search Console:** clics, páginas indexadas y errores nuevos.
 - **Reseñas de Google** de los dos salones: contestarlas.
 - **Reservas:** un clic en cada botón «Book» de la web.
 - **Plugins:** pendientes de actualizar.
+- **Copia de seguridad:** comprobar que la copia automática del hosting (o UpdraftPlus) tiene fecha reciente.
 
 ## Accesos que hay que tener a mano (sin contraseñas aquí)
 
