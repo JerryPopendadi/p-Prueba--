@@ -2,6 +2,8 @@
 
 Este documento sirve para empezar cualquier conversación nueva sobre la web de socios sin repetir nada. Resume qué se ha hecho, dónde está cada archivo, cómo está la web hoy, qué falta y las reglas que hay que respetar.
 
+> **Si algo falla:** `EMERGENCIAS.md`. **Si escribe un inversor:** `KIT-INVERSION.md`.
+
 > El repositorio es **público**, y los PDF y documentos de esta carpeta también se pueden ver.
 >
 > Por eso aquí no hay contraseñas, correos personales, el enlace a la hoja de leads, datos de leads ni identificadores de cuentas publicitarias o de Business Manager. Si hacen falta, se piden en el chat o se guardan como secreto del entorno, nunca en un archivo.

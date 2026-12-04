@@ -2,6 +2,8 @@
 
 Este documento sirve para empezar cualquier conversación nueva sobre la web del spa sin tener que repetir nada. Resume qué se ha hecho, dónde está cada archivo, cómo está la web hoy, qué falta y las reglas que hay que respetar.
 
+> **Si algo falla:** `EMERGENCIAS.md`.
+
 > El repositorio es **público**. Aquí no hay contraseñas, correos personales, enlaces a hojas de leads ni identificadores de cuentas publicitarias. Si hacen falta, se piden en el chat o se guardan como secreto del entorno, nunca en un archivo.
 
 ---
