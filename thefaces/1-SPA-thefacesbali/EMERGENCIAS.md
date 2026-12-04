@@ -84,14 +84,14 @@ Los botones de la web llevan **directamente a Altegio**: la web no guarda nada a
 
 Hay dos cosas distintas que copiar:
 
-**A. Los archivos del spa** (plugins, precios, textos, imágenes, guías). Están en GitHub con **puntos de recuperación fijos** (etiquetas `spa-copia-AAAA-MM-DD`). Un punto fijo no cambia aunque luego se modifique todo lo demás.
+**A. Los archivos del spa** (plugins, precios, textos, imágenes, guías). Están en GitHub con **puntos de recuperación fijos**: cada uno es un código de commit que no cambia aunque luego se modifique todo lo demás.
 
 | Punto de recuperación | Qué contiene |
 |---|---|
-| `spa-copia-2026-12-04` | Todo `1-SPA-thefacesbali/` con el plugin THE FACES Spa 1.7.2, thefaces-shop 1.3.1 y el resto de plugins |
+| 4 dic 2026 · `4906fea809e0` | Todo `1-SPA-thefacesbali/` con el plugin THE FACES Spa 1.7.2, thefaces-shop 1.3.1 y el resto de plugins |
 
-- **Para recuperar:** pide en el chat del SPA «recupera la copia spa-copia-2026-12-04» (todo o solo un archivo o plugin).
-- **Para descargarla tú misma:** `https://github.com/jerrypopendadi/p-prueba--/archive/refs/tags/spa-copia-2026-12-04.zip`.
+- **Para recuperar:** pide en el chat del SPA «recupera la copia del spa del 4 de diciembre de 2026» (todo o solo un archivo o plugin).
+- **Para descargarla tú misma:** `https://github.com/jerrypopendadi/p-prueba--/archive/4906fea809e0cd5c39142e839311cff6cf6f98a1.zip`.
 - Antes de cada cambio grande se hace un punto nuevo. Pídelo cuando quieras: «haz copia del spa».
 
 **B. La web en vivo** (páginas de WordPress, ajustes, Medios subidos, productos y pedidos de WooCommerce). **Esto no está en GitHub** y solo se copia desde el hosting:
