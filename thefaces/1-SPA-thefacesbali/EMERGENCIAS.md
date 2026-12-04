@@ -32,9 +32,9 @@ Los botones de la web llevan **directamente a Altegio**: la web no guarda nada a
 
 ## 3. Faltan imágenes
 
-- Muchas imágenes de la web se cargan desde GitHub a través de jsDelivr.
-- **Nunca borres el repositorio ni lo hagas privado** sin antes pasar esas imágenes a Medios de WordPress. Las imágenes ya están preparadas en `THE-FACES-imagenes-web/`.
-- Si faltan imágenes de repente y no se ha tocado nada, suele ser una caída temporal de jsDelivr. Espera una hora y vuelve a mirar.
+- Las imágenes y los vídeos de la web van **dentro del plugin THE FACES Spa** (`wp-content/plugins/thefaces-spa/assets/media`), no en GitHub.
+- Si faltan de golpe: comprueba que el plugin está activo y que su carpeta no se ha renombrado. Si se subió una versión incompleta, vuelve a subir el `.zip` completo (Plugins → Añadir nuevo → Subir → Reemplazar).
+- Si falta solo una imagen de una entrada o de un producto, es de Medios de WordPress: vuelve a subirla (las imágenes con nombre SEO están en `THE-FACES-imagenes-web/`).
 
 ## 4. Un precio o un tratamiento está mal
 

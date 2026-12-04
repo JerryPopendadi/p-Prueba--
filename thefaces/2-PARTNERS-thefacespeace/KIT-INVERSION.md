@@ -167,4 +167,4 @@ Información orientativa; no es una oferta pública.
 - **THE FACES PARTNERS**, no «invest», en textos públicos y anuncios.
 - Las cifras de facturación y beneficio, **solo en privado y con NDA**.
 - No enviar presentaciones a países donde no anunciamos sin hablar antes con el abogado. Ver `legal/INFORME-legal.md` §1.2 y §8.
-- Las cuentas y los datos de los leads **no se guardan en este repositorio** (es público).
+- Las cuentas y los datos de los leads **no se guardan en este repositorio**.

@@ -4,9 +4,7 @@ Este documento sirve para empezar cualquier conversación nueva sobre la web de 
 
 > **Si algo falla:** `EMERGENCIAS.md`. **Si escribe un inversor:** `KIT-INVERSION.md`.
 
-> El repositorio es **público**, y los PDF y documentos de esta carpeta también se pueden ver.
->
-> Por eso aquí no hay contraseñas, correos personales, el enlace a la hoja de leads, datos de leads ni identificadores de cuentas publicitarias o de Business Manager. Si hacen falta, se piden en el chat o se guardan como secreto del entorno, nunca en un archivo.
+> El repositorio va en **privado**. Aun así, aquí no hay contraseñas, correos personales, el enlace a la hoja de leads, datos de leads ni identificadores de cuentas publicitarias o de Business Manager. Si hacen falta, se piden en el chat o se guardan como secreto del entorno, nunca en un archivo.
 >
 > Tampoco se guardan datos de campañas de la otra cuenta de Google Ads.
 
