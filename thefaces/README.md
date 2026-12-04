@@ -38,4 +38,4 @@ Todo el trabajo de THE FACES está en tres carpetas. Cada cuenta tiene además s
 
 El resto del repositorio (SeñalVal: `index.html`, `css/`, `js/`, `tools/`…) es otro proyecto y no tiene que ver con THE FACES.
 
-> **Ojo: este repositorio es público.** Todo lo que hay aquí, incluidos los PDF para inversores, lo puede ver cualquiera que tenga el enlace. Nunca se guardan aquí contraseñas, enlaces a hojas de leads ni datos de clientes. Para hacerlo privado, antes hay que pasar las imágenes de la web del spa a Medios de WordPress (ver `1-SPA-thefacesbali/EMERGENCIAS.md` §3).
+> **Este repositorio va en privado** (GitHub → Settings → General → Danger Zone → Change visibility → Private). Las webs no cargan nada de aquí; se comprobó en las 271 páginas de las dos webs el 4 de diciembre de 2026. Aun en privado, aquí nunca se guardan contraseñas, enlaces a hojas de leads ni datos de clientes.

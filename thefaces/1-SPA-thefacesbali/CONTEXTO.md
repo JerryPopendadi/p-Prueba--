@@ -4,7 +4,7 @@ Este documento sirve para empezar cualquier conversación nueva sobre la web del
 
 > **Si algo falla:** `EMERGENCIAS.md`.
 
-> El repositorio es **público**. Aquí no hay contraseñas, correos personales, enlaces a hojas de leads ni identificadores de cuentas publicitarias. Si hacen falta, se piden en el chat o se guardan como secreto del entorno, nunca en un archivo.
+> El repositorio va en **privado**. Aun así, aquí no hay contraseñas, correos personales, enlaces a hojas de leads ni identificadores de cuentas publicitarias. Si hacen falta, se piden en el chat o se guardan como secreto del entorno, nunca en un archivo.
 
 ---
 
@@ -88,7 +88,7 @@ Este documento sirve para empezar cualquier conversación nueva sobre la web del
 | `src/` | Fuente de toda la web: `build.py` + `content_*.py` + `menu.py` (precios y salones) + `site.css` / `site.js` |
 | `wordpress-plugin/` | Plugins listos (`.zip`) y su código |
 | `woocommerce/` | CSV de productos y scripts que los generan |
-| `assets/` | Fotos, logos, vídeos y renders. **La web en vivo carga muchas imágenes desde aquí vía jsDelivr, fijadas a un commit concreto: no borrar ni cambiar ese commit.** |
+| `assets/` | Fotos, logos, vídeos y renders. El plugin lleva su propia copia (`wordpress-plugin/thefaces-spa/assets/media`), así que la web no carga nada de GitHub. Solo los bloques antiguos de Tilda (`tilda/`) apuntaban a GitHub vía jsDelivr, y ya no se usan. |
 | `THE-FACES-imagenes-web/` | Imágenes con nombre SEO para subir a Medios de WordPress |
 | `informes/` | Informe PDF en ruso |
 | `preview/`, `capturas/` | Previsualización local y capturas |
@@ -127,5 +127,4 @@ Este documento sirve para empezar cualquier conversación nueva sobre la web del
 - **Contraseñas:** no pedirlas ni escribirlas en el chat. Los accesos van por OAuth o por secretos del entorno.
 - La dirección privada del fundador en los certificados sigue **difuminada**.
 - La usuaria es mujer: en ruso, formas en femenino cuando habla ella.
-- Comprobar las imágenes jsDelivr antes de mover o borrar nada de `assets/`.
 - Los comandos se lanzan desde esta carpeta: `python3 src/build.py` regenera `wordpress-plugin/thefaces-spa`, `preview` y `tilda`. Revisar el diff antes de subir: la regeneración puede cambiar formato en archivos que no se querían tocar.
