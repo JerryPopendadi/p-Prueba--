@@ -1,0 +1,39 @@
+<!-- THE FACES · CRM · Botón «Обновить» y fechas de sincronización (PLANTILLA).
+     Se coloca en la cabecera actual del CRM. Usa las clases y colores que ya tiene la página;
+     solo se añade lo mínimo. renderCRM es la función que ya pinta la tabla: se cambia por la real. -->
+<div class="crm-sync-bar" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+  <button type="button" id="crmRefreshBtn" class="btn">Обновить</button>
+  <span id="crmSyncInfo" style="font-size:12px;opacity:.75"></span>
+</div>
+<script>
+(function () {
+  var SRC_NAMES = { sheets: 'Google Таблица', gmail: 'Gmail' };
+  function fmt(iso) {
+    if (!iso) return 'ещё не было';
+    var d = new Date(iso);
+    return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+  function showSources(list) {
+    var el = document.getElementById('crmSyncInfo');
+    el.textContent = (list || []).map(function (s) {
+      return (SRC_NAMES[s.source] || s.source) + ': ' + fmt(s.lastOk) + (s.error ? ' (ошибка: ' + s.error + ')' : '');
+    }).join(' · ');
+  }
+  function done(snap) {
+    var b = document.getElementById('crmRefreshBtn');
+    b.disabled = false; b.textContent = 'Обновить';
+    if (typeof window.renderCRM === 'function') window.renderCRM(snap);
+    showSources(snap.sources);
+  }
+  function fail(err) {
+    var b = document.getElementById('crmRefreshBtn');
+    b.disabled = false; b.textContent = 'Обновить';
+    document.getElementById('crmSyncInfo').textContent = 'Не удалось обновить: ' + (err && err.message ? err.message : err);
+  }
+  document.getElementById('crmRefreshBtn').addEventListener('click', function () {
+    this.disabled = true; this.textContent = 'Обновляю…';
+    google.script.run.withSuccessHandler(done).withFailureHandler(fail).CRM_forceRefresh();
+  });
+  google.script.run.withSuccessHandler(showSources).CRM_sourceStatus();
+})();
+</script>
