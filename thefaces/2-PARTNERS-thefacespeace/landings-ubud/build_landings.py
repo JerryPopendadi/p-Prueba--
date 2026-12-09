@@ -23,9 +23,11 @@ LANG_NAMES = {'en': 'English', 'es': 'Español', 'ru': 'Русский', 'uk': '
 CUR = 'en'
 TR = {}
 SEEN = []
+PATCH = {}
 
 
 def load_tr():
+    PATCH.update(json.load(open(os.path.join(D, 'i18n', 'patch.json'), encoding='utf-8')))
     src = json.load(open(os.path.join(D, 'i18n', 'strings.json'), encoding='utf-8'))
     for l in LANGS[1:]:
         if l == 'ru':
@@ -38,6 +40,8 @@ def load_tr():
 
 
 def tt(en, ru):
+    if en in PATCH:
+        return en if CUR == 'en' else PATCH[en].get(CUR, en)
     if en not in SEEN:
         SEEN.append(en)
     if CUR == 'en':
@@ -95,11 +99,14 @@ def foot(sticky_en, sticky_ru, target):
     return ('<footer class="foot"><div class="c"><img src="%s/img/logo-white.png" alt="THE FACES">'
             '<p>THE FACES PARTNERS · Ubud, Bali · info@thefacespeace.com · WhatsApp +62 821 4708 7927 · Telegram @thefaces2025</p>%s'
             '<p class="tiny">%s</p></div></footer>'
-            '<div class="sticky"><a class="btn" href="#%s" data-cta="sticky">%s</a></div>') % (
+            '<div class="sticky"><a class="btn wa" href="https://wa.me/6282147087927" data-wa data-cta="sticky_whatsapp" target="_blank" rel="noopener">%s<span>WhatsApp</span></a>'
+            '<a class="btn tg" href="https://t.me/thefaces2025" data-cta="sticky_telegram" target="_blank" rel="noopener">%s<span>Telegram</span></a><a class="btn" href="#%s" data-cta="sticky">%s</a></div>'
+            '<div class="float"><a href="https://wa.me/6282147087927" data-wa data-cta="float_whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">%s</a>'
+            '<a href="https://t.me/thefaces2025" data-cta="float_telegram" target="_blank" rel="noopener" aria-label="Telegram" class="t">%s</a></div>') % (
         A, DISCLAIMER,
         t('Market references are seller listings reviewed on 9 December 2026; IDR converted at an assumed 16,000 IDR/USD. Photos and video: THE FACES Ubud.',
           'Рыночные ориентиры — объявления продавцов, просмотренные 9 декабря 2026 г.; пересчёт по допущению 16 000 IDR/USD. Фото и видео: THE FACES Ubud.'),
-        target, t(sticky_en, sticky_ru))
+        WA_SVG, TG_SVG, target, tt('Request', ''), WA_SVG.replace('"16"', '"26"'), TG_SVG.replace('"16"', '"24"'))
 
 
 def kpis(items, light=False):
@@ -214,8 +221,8 @@ def ctrl(name, en, ru, value, kind='input', options=None, rng=None):
 def simulator(depth, sid):
     ctrls = ''.join([
         ctrl('right', 'Partner’s economic right', 'Экономическое право партнёра', '', 'select',
-             [opt('49', '49% (shares)', '49% (доля в капитале)', True), opt('50', '50% (sensitivity, subject to contract)', '50% (чувствительность, по договору)')]),
-        ctrl('ratio', 'Share of profit distributed, %', 'Доля прибыли к выплате, %', 80, rng=('0', '100', '5')),
+             [opt('50', '50% (profit share, published)', '', True), opt('49', '49% (cautious: equity share)', '')]),
+        ctrl('ratio', 'Share of profit distributed, %', 'Доля прибыли к выплате, %', 100, rng=('0', '100', '5')),
         ctrl('margin', 'Distributable margin on revenue, %', 'Распределяемая маржа от выручки, %', 22, rng=('5', '45', '1')),
         ctrl('fx', 'Exchange rate, IDR per USD', 'Курс, IDR за 1 USD', 16000),
         ctrl('price', 'Entry price tested', 'Тестируемая цена входа', '', 'select',
@@ -226,13 +233,12 @@ def simulator(depth, sid):
                     'Маржа должна уже учитывать зарплаты, аренду, расходные материалы, маркетинг, коммунальные платежи, налоги бизнеса, обслуживание долга и резервы.', 'p', 'tiny')
     if depth == 'short':
         ctrl_block = '<details class="more" style="margin:0;border:0;padding:0"><summary>%s</summary><div class="ctrls" style="margin-top:14px">%s</div>%s</details>' % (
-            t('Edit the assumptions · economic right 49% · <span data-out="ratio">80%</span> distributed · margin <span data-out="margin">22%</span> · 16,000 IDR/USD',
-              'Изменить допущения · право 49% · к выплате <span data-out="ratio">80%</span> · маржа <span data-out="margin">22%</span> · 16 000 IDR/USD'), ctrls, margin_note)
+            tt('Edit the assumptions · profit share <span data-out="right">50%</span> · <span data-out="ratio">100%</span> distributed · margin <span data-out="margin">22%</span> · 16,000 IDR/USD', ''), ctrls, margin_note)
     else:
         ctrl_block = '<div class="ctrls">%s</div>%s' % (ctrls, margin_note)
 
     scen = ''
-    for p, en, ru in [(6000, 'Scenario A · slower', 'Сценарий A · слабее'), (8000, 'Scenario B · middle', 'Сценарий B · средний'), (10000, 'Scenario C · stronger', 'Сценарий C · сильнее')]:
+    for p, en, ru in [(15000, 'Scenario A · slower', 'Сценарий A · слабее'), (25000, 'Scenario B · presentation example', ''), (30000, 'Scenario C · stronger', 'Сценарий C · сильнее')]:
         scen += ('<div class="card" data-scen><h4>%s</h4><label class="small" style="display:block">%s'
                  '<input data-in="profit" type="number" inputmode="decimal" value="%d" step="any"></label>'
                  '<div class="small" style="margin-top:14px">%s</div><div class="big" data-out="m"></div>'
@@ -240,11 +246,11 @@ def simulator(depth, sid):
                  '<div class="row"><span>%s</span><b data-out="a"></b></div>'
                  '<div class="row"><span>%s</span><b data-out="pb"></b></div>'
                  '<div class="row"><span>%s</span><b data-out="s50"></b></div></div>') % (
-            t(en, ru), t('Salon’s monthly distributable profit, USD (assumption)', 'Распределяемая прибыль салона в месяц, USD (допущение)'), p,
+            t(en, ru), t('Spa net profit per month, USD (assumption)', ''), p,
             t('Partner payout per month', 'Выплата партнёру в месяц'),
             t('of profit to the partner', 'прибыли — партнёру'), t('rest: reserves and other owners', 'остальное: резервы и др. владельцы'),
             t('Per year', 'В год'), t('Simple payback', 'Простая окупаемость'),
-            t('Sensitivity: 50% right, 100% distributed', 'Чувствительность: 50% и 100% к выплате'))
+            t('Cautious case: 49% right, 80% distributed', ''))
     pane1 = ('<div class="pane" id="%s-p1" role="tabpanel">%s<div class="scen">%s</div>'
              '<p class="tiny" style="margin-top:14px">%s</p></div>') % (
         sid, t('Example inputs, not reported results. Replace them with figures from the accounts reviewed under NDA.',
@@ -254,7 +260,7 @@ def simulator(depth, sid):
 
     rows = ''.join(('<tr class="tg%s" data-target><td data-h="USD"><input data-in="target" type="number" inputmode="decimal" value="%d" step="any"></td>'
                     '<td class="n" data-h="USD" data-out="dist"></td><td class="n" data-h="USD" data-out="revusd"></td><td class="n" data-h="IDR" data-out="revidr"></td></tr>')
-                   % (' sel' if v == 8000 else '', v) for v in (6000, 8000, 10000))
+                   % (' sel' if v == 12500 else '', v) for v in (7500, 10000, 12500))
     pane2 = ('<div class="pane" id="%s-p2" role="tabpanel" hidden>%s<div class="simgrid"><div><div class="tw"><table class="stack"><thead><tr>'
              '<th>%s</th><th class="n">%s</th><th class="n">%s</th><th class="n">%s</th></tr></thead><tbody>%s</tbody></table></div>'
              '<p class="tiny" style="margin-top:12px">%s</p></div>'
@@ -273,21 +279,21 @@ def simulator(depth, sid):
     pane3 = ''
     if depth == 'full':
         tabs.append(('p3', '12 months and stress test', '12 месяцев и стресс-тест'))
-        mixed = [6000, 6000, 8000, 8000, 8000, 8000, 8000, 8000, 8000, 10000, 10000, 10000]
+        mixed = [7500, 7500, 12500, 12500, 12500, 12500, 12500, 12500, 15000, 15000, 15000, 15000]
         ne = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
         nr = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек']
         mrows = ''.join(('<tr data-month><td data-h="">%s</td><td class="n" data-h="USD"><input type="number" inputmode="decimal" value="%d" step="any"></td>'
                          '<td class="n" data-h="USD" data-out="dist"></td><td class="n" data-h="IDR" data-out="revidr"></td></tr>') % (t(e, r), v)
                         for e, r, v in zip(ne, nr, mixed))
         pane3 = ('<div class="pane" id="%s-p3" role="tabpanel" hidden>'
-                 '<div class="presets"><button type="button" data-preset="mixed" class="on">%s</button><button type="button" data-preset="p6">USD 6,000 × 12</button>'
-                 '<button type="button" data-preset="p8">USD 8,000 × 12</button><button type="button" data-preset="p10">USD 10,000 × 12</button><button type="button" data-preset="stress">%s</button></div>'
+                 '<div class="presets"><button type="button" data-preset="mixed" class="on">%s</button><button type="button" data-preset="p6">USD 7,500 × 12</button>'
+                 '<button type="button" data-preset="p8">USD 12,500 × 12</button><button type="button" data-preset="p10">USD 15,000 × 12</button><button type="button" data-preset="stress">%s</button></div>'
                  '<div class="note" data-stress hidden>%s</div>'
                  '<div class="totals" style="margin:0 0 16px"><div class="card">%s<div class="big" data-out="ytotal"></div></div>'
                  '<div class="card">%s<div class="big" data-out="ypb"></div><div class="small">%s <b data-out="price"></b></div></div>'
                  '<div class="card">%s<div class="big" style="font-size:22px" data-out="yrev"></div></div></div>'
                  '<div class="simgrid"><div class="chart"><h4>%s</h4><p class="sub">%s</p><svg data-chart="months" role="img" aria-label="Monthly payouts"></svg>'
-                 '<div class="legend"><span><i style="background:#405B4A"></i>USD 6,000</span><span><i style="background:#263A30"></i>USD 8,000</span><span><i style="background:#B29A70"></i>USD 10,000</span></div></div>'
+                 '<div class="legend"><span><i style="background:#405B4A"></i>USD 7,500</span><span><i style="background:#263A30"></i>USD 12,500</span><span><i style="background:#B29A70"></i>USD 15,000</span></div></div>'
                  '<div class="tw"><table class="stack"><thead><tr><th>%s</th><th class="n">%s</th><th class="n">%s</th><th class="n">%s</th></tr></thead><tbody>%s</tbody></table></div></div>'
                  '<p class="tiny" style="margin-top:12px">%s</p></div>') % (
             sid, t('Mixed example', 'Смешанный пример'), t('Stress: loss, zero payout', 'Стресс: убыток, выплата ноль'),
@@ -297,8 +303,7 @@ def simulator(depth, sid):
             eb('Average monthly revenue needed', 'Средняя нужная выручка в месяц'),
             t('Partner payout by month', 'Выплата партнёру по месяцам'), t('Editable · illustrative order', 'Можно менять · порядок условный'),
             t('Month', 'Месяц'), t('Partner payout', 'Выплата партнёру'), t('Profit needed', 'Нужная прибыль'), t('Revenue needed', 'Нужная выручка'), mrows,
-            t('Mixed example: 2 months at USD 6,000, 7 at USD 8,000 and 3 at USD 10,000 = USD 98,000 simulated per year. The order of the months means nothing. All values are editable.',
-              'Смешанный пример: 2 месяца по 6 000 USD, 7 по 8 000 и 3 по 10 000 = 98 000 USD смоделированной выплаты за год. Порядок месяцев ничего не значит. Все значения можно изменить.'))
+            t('Mixed example: 2 months at USD 7,500, 6 at USD 12,500 and 4 at USD 15,000 = USD 150,000 simulated per year, an average of USD 12,500 a month as in the presentation example. The order of the months means nothing. All values are editable.', ''))
     tabbar = ''.join('<button type="button" role="tab" aria-selected="%s" aria-controls="%s-%s"><b>%d</b>%s</button>' % ('true' if i == 0 else 'false', sid, p, i + 1, t(en, ru))
                      for i, (p, en, ru) in enumerate(tabs))
     return '<div class="sim rv" data-sim id="%s"><div class="tabs" role="tablist">%s</div><div class="pane" style="padding-bottom:0">%s</div>%s%s%s</div>' % (
@@ -401,12 +406,43 @@ def form(pid, title_en, title_ru, sub_en, sub_ru, btn_en, btn_ru):
             '<a class="btn" data-send="mail" href="#">E-mail</a><a class="btn o" data-send="wa" href="#" target="_blank" rel="noopener">WhatsApp</a>'
             '<button type="button" class="btn o" data-send="copy">%s</button></div></div>'
             '<div class="thanks" aria-live="polite"><p class="st small" style="margin:0"></p><div class="acts"><a class="btn" href="#" data-call>%s</a></div></div>'
-            '<div class="trust">%s%s%s</div></div>') % (
+            '<div class="trust">%s%s%s</div><div class="chatline"><p class="small" style="margin:14px 0 10px">%s</p><div class="acts" style="margin:0">%s</div></div></div>') % (
         pid, t(title_en, title_ru), t(sub_en, sub_ru), t('Investment horizon', 'Горизонт инвестиций'),
         opt('0-3', 'Within 3 months', 'В течение 3 месяцев') + opt('3-6', '3–6 months', '3–6 месяцев', True) + opt('6-12', '6–12 months', '6–12 месяцев') + opt('explore', 'Just exploring', 'Пока изучаю'),
         t('Question (optional)', 'Вопрос (необязательно)'), tt('What would you like to know first?', 'Что вы хотели бы узнать в первую очередь?'),
         t('Name', 'Имя'), t(btn_en, btn_ru), t('Copy message', 'Скопировать'), t('Book your call', 'Записаться на звонок'),
-        t('Personal reply, usually < 24 h', 'Личный ответ, обычно < 24 ч'), t('No intermediaries', 'Без посредников'), t('Figures only under NDA', 'Цифры — только по NDA'))
+        t('Personal reply, usually < 24 h', 'Личный ответ, обычно < 24 ч'), t('No intermediaries', 'Без посредников'), t('Figures only under NDA', 'Цифры — только по NDA'),
+        tt('Prefer to chat? We answer on WhatsApp and Telegram.', ''), chat_btns())
+
+
+WA_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
+TG_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.9-1.5c-1-.3-1.1-1 .2-1.5l19.1-7.4c.9-.3 1.6.2 1.3 1.6z"/></svg>'
+
+
+def chat_btns():
+    return ('<a class="btn wa" href="https://wa.me/6282147087927" data-wa data-cta="whatsapp" target="_blank" rel="noopener">%s<span>%s</span></a>'
+            '<a class="btn tg" href="https://t.me/thefaces2025" data-cta="telegram" target="_blank" rel="noopener">%s<span>%s</span></a>') % (
+        WA_SVG, tt('Write on WhatsApp', ''), TG_SVG, tt('Message on Telegram', ''))
+
+
+def illus():
+    cases = [('lo', 'Lower case', 'USD 7,500', 'USD 15,000', 'USD 90,000', tt('≈ 3.3 years', '')),
+             ('mid', 'Presentation example', 'USD 12,500', 'USD 25,000', 'USD 150,000', tt('≈ 2 years', '')),
+             ('hi', 'Higher case', 'USD 15,000', 'USD 30,000', 'USD 180,000', tt('≈ 1.7 years', ''))]
+    cards = ''
+    for k, lab, m, prof, yr, pb in cases:
+        cards += ('<div class="case %s"><h4>%s</h4><b>%s</b><span class="per">%s</span>'
+                  '<dl><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl></div>') % (
+            k, tt(lab, ''), m, tt('you receive per month', ''), tt('Spa net profit / month', ''), prof,
+            tt('Per year', 'В год'), yr, tt('USD 300,000 recovered in', ''), pb)
+    return ('<section class="illus"><div class="c"><span class="eb">%s</span><p class="ill-sub">%s</p><div class="cases">%s</div>'
+            '<div class="worst">%s</div>'
+            '<div class="ill-foot"><p class="tiny">%s</p><div class="acts" style="margin:0"><a class="btn l" href="#model" data-cta="illus">%s <span class="ar">→</span></a>%s</div></div></div></section>') % (
+        tt('Illustrative calculation · THE FACES partner presentation', ''),
+        tt('Three simple cases at a 50% profit share and the USD 300,000 entry price.', ''), cards,
+        tt('Worst case: a month with a loss means USD 0 for the partner that month, and reserves or extra capital may be needed.', ''),
+        tt('Illustrative calculation from THE FACES partner presentation, not a forecast. Profit varies from month to month and is not guaranteed; capital can be lost. The real figures are in the accounts, shared under an NDA.', ''),
+        tt('Try it in the simulator', ''), chat_btns())
 
 
 def call_btn(cls='btn o'):
@@ -437,11 +473,12 @@ def lifestyle():
         t('A stake in a Bali spa that’s <span class="gold">already open.</span>', 'Доля в спа на Бали, который <span class="gold">уже работает.</span>', 'h1'),
         t('See how THE FACES Ubud operates today, what the proposed stake includes and how a share of profit would be calculated.',
           'Посмотрите, как THE FACES Ubud работает сегодня, что входит в предлагаемую долю и как рассчитывалась бы доля прибыли.', 'p', 'lead'),
-        t('Explore the Ubud opportunity', 'Узнать о возможности в Убуде'), call_btn('btn ow'),
+        t('Explore the Ubud opportunity', 'Узнать о возможности в Убуде'), call_btn('btn ow') + chat_btns(),
         t('Open and operating', 'Открыт и работает'), t('Visit before you decide', 'Можно приехать до решения'), t('Run day to day by THE FACES', 'Ежедневно управляет THE FACES'),
         video_tour('16-second tour · THE FACES Ubud', 'Тур за 16 секунд · THE FACES Ubud'), kpis(KPI_BASE))
     h += snav([('today', 'Today', 'Сегодня'), ('skip', 'What you skip', 'Что не нужно'), ('keep', 'Your decisions', 'Ваши решения'),
                ('model', 'Model', 'Модель'), ('founders', 'Founders', 'Основатели'), ('faq', 'FAQ', 'Вопросы'), ('contact', 'Visit or call', 'Визит / звонок')])
+    h += illus()
     h += ('<section class="sec" id="today"><div class="c"><div class="g2"><div class="rv">%s%s%s%s</div>'
           '<div class="ph-grid rv">%s%s%s</div></div><div style="margin-top:46px">%s</div>%s</div></section>') % (
         eb('01 · Today', '01 · Сегодня'), t('An operating spa, not a plan.', 'Работающий спа, а не проект.', 'h2'),
@@ -483,7 +520,7 @@ def lifestyle():
         t('You can book a treatment, meet the team and see the spa in operation before any decision. If you are not in Bali yet, we start with a 30-minute call with the founders.',
           'До любого решения можно прийти на процедуру, познакомиться с командой и увидеть спа в работе. Если вы ещё не на Бали, начнём с 30-минутного звонка с основателями.', 'p'),
         t('A visit as a guest, or a live video walk-through', 'Визит в роли гостя или видеопрогулка онлайн', 'li') + t('The full terms and accounts after an NDA', 'Полные условия и отчётность после NDA', 'li'),
-        call_btn('btn ow'),
+        call_btn('btn ow') + chat_btns(),
         form(pid, 'Plan a visit or a call', 'Визит или звонок', 'Tell us when you are in Bali, or ask for a call first.', 'Напишите, когда будете на Бали, или попросите сначала звонок.', 'Send my request', 'Отправить запрос'))
     h += foot('Explore the opportunity', 'Узнать подробнее', 'today')
     page(pid, ten, tru, 'See how THE FACES Ubud operates today and how a proposed stake works.', 'Как THE FACES Ubud работает сегодня и как устроена предлагаемая доля.', wrap(pid, ten, tru, h))
@@ -503,13 +540,14 @@ def investor():
         t('Review the proposed USD 300,000 entry price, the implied equity value and the operating profit needed to support it.',
           'Изучите предлагаемую цену входа 300 000 USD, подразумеваемую стоимость капитала и операционную прибыль, которая нужна, чтобы её обосновать.', 'p', 'lead'),
         '<a class="btn l" href="#pack" data-cta="hero">%s <span class="ar">→</span></a>' % t('Request the financial pack', 'Запросить финансовый пакет'),
-        '<a class="btn ow" href="#test" data-cta="hero_test">%s</a>' % t('See the price test', 'Проверка цены'),
+        ('<a class="btn ow" href="#test" data-cta="hero_test">%s</a>' % t('See the price test', 'Проверка цены')) + chat_btns(),
         t('proposed entry price', 'предлагаемая цена входа'), t('up to 49%', 'до 49%'), t('of the shares', 'акций'),
         t('up to 50%', 'до 50%'), t('of profit, per final terms', 'прибыли, по итоговым условиям'),
         t('implied 100% equity value at the asking price', 'подразумеваемая стоимость 100% по запрашиваемой цене'),
         t('Published terms; implied value = 300,000 ÷ 49%, not an independent valuation.', 'Опубликованные условия; подразумеваемая стоимость = 300 000 ÷ 49%, не независимая оценка.'))
     h += snav([('scope', 'Price & rights', 'Цена и права'), ('test', 'Market', 'Рынок'), ('model', 'Cash flow', 'Денежный поток'),
                ('asset', 'The asset', 'Объект'), ('pack', 'Documents', 'Документы'), ('faq', 'FAQ', 'Вопросы')])
+    h += illus()
     h += ('<section class="sec" id="scope"><div class="c">%s%s<div class="g2" style="align-items:start;margin-top:26px"><div>%s</div><div>%s<div class="g4 keep" style="margin-top:22px">%s</div>%s</div></div></div></section>') % (
         eb('01 · Price, scope and rights', '01 · Цена, объём и права'), t('What USD 300,000 buys, as published.', 'Что покупают 300 000 USD — по опубликованным данным.', 'h2'),
         terms_table(), implied(), ''.join('<div class="stat"><b>%s</b>%s</div>' % (v, t(en, ru)) for v, en, ru in KPI_BASE[2:] + [('Kedewatan', 'Ubud, Bali', 'Убуд, Бали')]), facts_note())
@@ -557,9 +595,10 @@ def operating():
         t('Team', 'Команда'), t('runs the spa every day', 'управляет спа каждый день', 'p', 'small'), t('Monthly report', 'Ежемесячный отчёт'), t('sales, costs, profit', 'продажи, расходы, прибыль', 'p', 'small'),
         t('Partner', 'Партнёр'), t('reviews, votes, receives', 'изучает, голосует, получает', 'p', 'small'),
         '<a class="btn l" href="#contact" data-cta="hero">%s <span class="ar">→</span></a>' % t('Discuss the investor role', 'Обсудить роль партнёра'),
-        '<a class="btn ow" href="#gov" data-cta="hero_gov">%s</a>' % t('See the governance questions', 'Вопросы управления'), kpis(KPI_BASE))
+        ('<a class="btn ow" href="#gov" data-cta="hero_gov">%s</a>' % t('See the governance questions', 'Вопросы управления')) + chat_btns(), kpis(KPI_BASE))
     h += snav([('team', 'Team', 'Команда'), ('gov', 'Who decides', 'Кто решает'), ('report', 'Reporting', 'Отчётность'), ('model', 'Payouts', 'Выплаты'),
                ('faq', 'FAQ', 'Вопросы'), ('contact', 'Private call', 'Звонок')])
+    h += illus()
     ops = [('Treatments, guests and service standards', 'Процедуры, гости и стандарты сервиса'), ('Hiring, training and scheduling', 'Найм, обучение и графики'),
            ('Purchasing and stock', 'Закупки и склад'), ('Marketing and bookings', 'Маркетинг и бронирования'), ('Bookkeeping and monthly reporting', 'Бухгалтерия и ежемесячная отчётность')]
     h += ('<section class="sec" id="team"><div class="c"><div class="g2"><div class="rv">%s%s%s<ul class="ticks">%s</ul></div><div class="ph-grid rv">%s%s%s</div></div>%s</div></section>') % (
@@ -604,7 +643,7 @@ def operating():
     h += ('<section class="sec dark" id="contact"><div class="c g2" style="align-items:start"><div class="rv">%s%s%s<div class="acts">%s</div></div>%s</div><div class="c">%s</div></section>') % (
         eb('05 · Private call', '05 · Личный звонок'), t('Discuss the investor role with the founders.', 'Обсудите роль партнёра с основателями.', 'h2'),
         t('30 minutes with Anna and Evgenii Dubinin: how the spa is run, what would be in the agreement and what is still open.',
-          '30 минут с Анной и Евгением Дубиниными: как управляется спа, что войдёт в соглашение и что ещё открыто.', 'p'), call_btn('btn ow'),
+          '30 минут с Анной и Евгением Дубиниными: как управляется спа, что войдёт в соглашение и что ещё открыто.', 'p'), call_btn('btn ow') + chat_btns(),
         form(pid, 'Discuss the investor role', 'Обсудить роль партнёра', 'Tell us which governance points matter most to you.', 'Напишите, какие вопросы управления для вас важнее всего.', 'Send my request', 'Отправить запрос'), steps())
     h += foot('Discuss the investor role', 'Обсудить роль партнёра', 'contact')
     page(pid, ten, tru, 'Which responsibilities stay with the team and which rights belong in the partnership agreement.', 'Какие обязанности остаются за командой, а какие права должны быть в партнёрском соглашении.', wrap(pid, ten, tru, h))
@@ -632,11 +671,12 @@ def family():
         t('Review what the stake includes, how decisions and payouts could work, and what to clarify before your family commits capital.',
           'Посмотрите, что входит в долю, как могли бы работать решения и выплаты и что прояснить, прежде чем ваша семья вложит капитал.', 'p', 'lead'),
         '<a class="btn" href="#contact" data-cta="hero">%s <span class="ar">→</span></a>' % t('Arrange a private family briefing', 'Назначить семейную встречу'),
-        '<a class="btn o" href="#compare" data-cta="hero_compare">%s</a>' % t('Compare what your capital buys', 'Сравнить варианты'),
+        ('<a class="btn o" href="#compare" data-cta="hero_compare">%s</a>' % t('Compare what your capital buys', 'Сравнить варианты')) + chat_btns(),
         '<div class="ph-grid" style="margin-top:34px;grid-template-columns:1fr 1fr">%s%s</div>' % (img('tea-room.jpg', 'Tea room', 'Tea ritual room', 'Чайная комната', lazy=False), img('lounge-gold.jpg', 'Lounge', 'Lounge', 'Лаунж', lazy=False)),
         sheet)
     h += snav([('rights', 'Rights', 'Права'), ('compare', 'Compare', 'Сравнение'), ('model', 'A year', 'Год'), ('see', 'See it', 'Посмотреть'),
                ('faq', 'FAQ', 'Вопросы'), ('contact', 'Briefing', 'Встреча')])
+    h += illus()
     h += ('<section class="sec alt" id="rights"><div class="c"><div class="rv">%s%s</div><div class="g2" style="align-items:start;margin-top:22px">'
           '<div class="card rv"><h3>%s</h3><ul class="ticks">%s</ul></div><div class="card rv"><h3>%s</h3><ul class="ticks">%s</ul></div></div>%s</div></section>') % (
         eb('01 · Rights and obligations', '01 · Права и обязанности'), t('What a minority stake gives, and what it asks.', 'Что даёт миноритарная доля и чего она требует.', 'h2'),
@@ -692,7 +732,7 @@ def family():
     h += ('<section class="sec dark" id="contact"><div class="c g2" style="align-items:start"><div class="rv">%s%s%s<ul class="ticks" style="margin-top:18px">%s</ul><div class="acts">%s</div></div>%s</div></section>') % (
         eb('05 · Private family briefing', '05 · Семейная встреча'), t('Put the questions on the table, together.', 'Задайте эти вопросы вместе.', 'h2'),
         t('A private briefing with the founders, by video or at the spa in Ubud. Bring the questions below.', 'Личная встреча с основателями — по видео или в спа в Убуде. Возьмите с собой эти вопросы.', 'p'),
-        ''.join(t(a, b, 'li') for a, b in qs), call_btn('btn ow'),
+        ''.join(t(a, b, 'li') for a, b in qs), call_btn('btn ow') + chat_btns(),
         form(pid, 'Arrange a private family briefing', 'Назначить семейную встречу', 'Tell us who will join and when suits you.', 'Напишите, кто будет участвовать и когда вам удобно.', 'Send my request', 'Отправить запрос'))
     h += foot('Arrange a family briefing', 'Назначить встречу', 'contact')
     page(pid, ten, tru, 'What the stake includes, how decisions and payouts could work, and what to clarify before your family commits capital.', 'Что входит в долю, как могли бы работать решения и выплаты и что прояснить до вложения семейного капитала.', wrap(pid, ten, tru, h))

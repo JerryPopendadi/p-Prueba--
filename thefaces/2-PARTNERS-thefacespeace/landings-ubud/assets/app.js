@@ -59,7 +59,7 @@
   function num(el) { if (!el) return 0; var v = parseFloat(String(el.value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) ? v : 0; }
   var T = {
     noCalc: { en: 'No calculation', es: 'Sin cálculo', ru: 'Без расчёта', uk: 'Без розрахунку', ar: 'لا يوجد حساب', zh: '无法计算', ja: '計算不可', th: 'ไม่มีการคำนวณ', fr: 'Pas de calcul', de: 'Keine Berechnung' },
-    years: { en: ' years', es: ' años', ru: ' лет', uk: ' р.', ar: ' سنوات', zh: ' 年', ja: '年', th: ' ปี', fr: ' ans', de: ' Jahre' },
+    years: { en: ' years', es: ' años', ru: ' г.', uk: ' р.', ar: ' سنوات', zh: ' 年', ja: '年', th: ' ปี', fr: ' ans', de: ' Jahre' },
     perMonth: { en: '/ month', es: '/ mes', ru: '/ мес.', uk: '/ міс.', ar: '/ شهر', zh: '/ 月', ja: '/ 月', th: '/ เดือน', fr: '/ mois', de: '/ Monat' },
     rev: { en: 'Revenue', es: 'Ventas', ru: 'Выручка', uk: 'Виручка', ar: 'الإيرادات', zh: '营业额', ja: '売上', th: 'ยอดขาย', fr: 'CA', de: 'Umsatz' },
     costs: { en: 'Costs', es: 'Costes', ru: 'Расходы', uk: 'Витрати', ar: 'التكاليف', zh: '成本', ja: '費用', th: 'ต้นทุน', fr: 'Coûts', de: 'Kosten' },
@@ -113,13 +113,13 @@
   }
   function months(svg, vals, stress) {
     var W = 640, H = 260, top = 24, bot = 34, left = 6, n = vals.length, gw = (W - left) / n, bw = gw * 0.62;
-    var max = Math.max(10000, Math.max.apply(null, vals)) * 1.1, sc = (H - top - bot) / max, s = '';
+    var max = Math.max(15000, Math.max.apply(null, vals)) * 1.1, sc = (H - top - bot) / max, s = '';
     var avg = vals.reduce(function (a, b) { return a + b; }, 0) / n;
     [0.25, 0.5, 0.75, 1].forEach(function (f) { var y = H - bot - max * f * sc; s += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#ecebe6"/>'; });
     var mn = T.months[lang] ? T.months[lang].split('') : ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
     vals.forEach(function (v, i) {
       var h = Math.max(stress ? 2 : 1, v * sc), x = left + i * gw + (gw - bw) / 2, y = H - bot - h;
-      s += '<rect class="b" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + (stress ? C.risk : v >= 10000 ? C.gold : v >= 8000 ? C.forest : C.forest2) + '"/>';
+      s += '<rect class="b" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + (stress ? C.risk : v >= 15000 ? C.gold : v >= 12500 ? C.forest : C.forest2) + '"/>';
       s += '<text x="' + (x + bw / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="' + C.muted + '">' + mn[i] + '</text>';
     });
     var ay = H - bot - avg * sc;
@@ -135,6 +135,7 @@
     var g = function (n) { return sim.querySelector('[data-in="' + n + '"]'); };
     var right = num(g('right')) / 100, ratio = num(g('ratio')) / 100, margin = num(g('margin')) / 100, fx = num(g('fx')), price = num(g('price'));
     $$('[data-out="ratio"]', sim).forEach(function (e) { e.textContent = Math.round(ratio * 100) + '%'; });
+    $$('[data-out="right"]', sim).forEach(function (e) { e.textContent = Math.round(right * 100) + '%'; });
     $$('[data-out="margin"]', sim).forEach(function (e) { e.textContent = Math.round(margin * 100) + '%'; });
     $$('[data-scen]', sim).forEach(function (c) {
       var p = num(c.querySelector('[data-in="profit"]'));
@@ -142,7 +143,7 @@
       c.querySelector('[data-out="m"]').textContent = usd(m);
       c.querySelector('[data-out="a"]').textContent = usd(a);
       c.querySelector('[data-out="pb"]').textContent = payback(price, a);
-      c.querySelector('[data-out="s50"]').textContent = usd(payout(p, 1, 0.5));
+      c.querySelector('[data-out="s50"]').textContent = usd(payout(p, 0.8, 0.49));
       var bar = c.querySelector('.bar i'); if (bar) bar.style.width = (p > 0 ? Math.min(100, m / p * 100) : 0) + '%';
       var bl = c.querySelector('[data-out="share"]'); if (bl) bl.textContent = (p > 0 ? Math.round(m / p * 100) : 0) + '%';
     });
@@ -177,7 +178,7 @@
   }
   function calcAll() { $$('[data-sim]').forEach(calc); }
 
-  var PRESETS = { mixed: [6000, 6000, 8000, 8000, 8000, 8000, 8000, 8000, 8000, 10000, 10000, 10000], p6: Array(12).fill(6000), p8: Array(12).fill(8000), p10: Array(12).fill(10000), stress: Array(12).fill(0) };
+  var PRESETS = { mixed: [7500, 7500, 12500, 12500, 12500, 12500, 12500, 12500, 15000, 15000, 15000, 15000], p6: Array(12).fill(7500), p8: Array(12).fill(12500), p10: Array(12).fill(15000), stress: Array(12).fill(0) };
   $$('[data-sim]').forEach(function (sim) {
     var used = false;
     function use() { if (!used) { used = true; track('simulator_use'); } }
@@ -214,6 +215,8 @@
 
   /* ---------- CTAs and call ---------- */
   function waLink(text) { return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(text); }
+  var WAMSG = {"en": "Hello THE FACES, I am interested in the 49% stake in THE FACES Ubud for USD 300,000. Please send me the financial and investment pack.", "es": "Hola THE FACES, me interesa la participación del 49% en THE FACES Ubud por 300.000 USD. Por favor, enviadme el dossier financiero y de inversión.", "ru": "Здравствуйте, THE FACES! Меня интересует доля 49% в THE FACES Ubud за 300 000 USD. Пришлите, пожалуйста, финансовую презентацию.", "uk": "Вітаю, THE FACES! Мене цікавить частка 49% у THE FACES Ubud за 300 000 USD. Надішліть, будь ласка, фінансову презентацію.", "ar": "مرحباً THE FACES، أنا مهتم بحصة 49٪ في THE FACES Ubud مقابل 300,000 دولار أمريكي. أرجو إرسال الملف المالي والاستثماري.", "zh": "您好 THE FACES，我对以 300,000 美元收购 THE FACES Ubud 49% 股份感兴趣，请发送财务与投资资料。", "ja": "THE FACES 様、THE FACES Ubud の49%持分（300,000 USD）に関心があります。財務・投資資料をお送りください。", "th": "สวัสดี THE FACES ฉันสนใจหุ้น 49% ใน THE FACES Ubud ราคา 300,000 USD กรุณาส่งข้อมูลการเงินและการลงทุนให้ด้วย", "fr": "Bonjour THE FACES, je suis intéressé(e) par la participation de 49 % dans THE FACES Ubud pour 300 000 USD. Merci de m'envoyer le dossier financier.", "de": "Hallo THE FACES, ich interessiere mich für die 49-%-Beteiligung an THE FACES Ubud für 300.000 USD. Bitte senden Sie mir das Finanz- und Investorenpaket."};
+  $$('[data-wa]').forEach(function (a) { a.href = waLink((WAMSG[lang] || WAMSG.en) + ' [' + page + (utm.utm_content ? ' · ' + utm.utm_content : '') + ']'); });
   $$('[data-cta]').forEach(function (a) { a.addEventListener('click', function () { track('cta_click', { cta: a.getAttribute('data-cta') }); }); });
   $$('[data-call]').forEach(function (a) {
     a.addEventListener('click', function (e) {
