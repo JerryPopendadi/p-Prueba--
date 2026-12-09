@@ -166,3 +166,98 @@ Monthly reports. Seats from two hundred and fifty thousand dollars.
 - A3 dice «desde USD 250.000» (precio de entrada de The White Temple). Si solo se anuncia Ubud, cambia la frase a «USD 300,000» en `ads.py`.
 - **Derechos de imagen:** confirma que las personas que salen en los vídeos (huéspedes y modelos) firmaron autorización para anuncios.
 - Los vídeos de origen son de 720p. Si tenéis los originales en 4K o 1080p, los anuncios saldrán más nítidos: ponlos en `src/` con el mismo nombre.
+
+## Instagram: textos para publicar (Reels y feed)
+
+Va uno por vídeo. Copia el texto entero, con el aviso final incluido. En el primer comentario puedes repetir el enlace de WhatsApp.
+
+### A1 · Silent partner
+
+**EN**
+```
+What if you owned part of a spa that already works? 🌿
+
+THE FACES Ubud has been open for three years: real guests, a full team, rituals people come back for.
+You don't run it. We do, every single day. Every month you receive a report with the real numbers.
+
+Up to 49% is open to partners.
+👉 Book a 30-minute call with the founders: link in bio or WhatsApp +62 821 4708 7927
+
+Information only · not a public offer · profit varies and capital can be lost.
+
+#THEFACESPARTNERS #THEFACESUbud #Ubud #Bali #BaliBusiness #SpaBusiness #WellnessBusiness #BusinessInBali #SilentPartner #BaliLife
+```
+
+**RU**
+```
+Что, если стать совладельцем спа, который уже работает? 🌿
+
+THE FACES Ubud работает три года: реальные гости, сильная команда, ритуалы, ради которых возвращаются.
+Управлять не нужно — этим каждый день занимаемся мы. Каждый месяц вы получаете отчёт с реальными цифрами.
+
+Партнёрам открыто до 49%.
+👉 Запишитесь на 30-минутный звонок с основателями: ссылка в профиле или WhatsApp +62 821 4708 7927
+
+Только для информации · не публичная оферта · прибыль меняется, капитал может быть потерян.
+
+#THEFACESPARTNERS #THEFACESUbud #Убуд #Бали #БизнесНаБали #СпаБизнес #ВеллнесБизнес #ПартнёрствоНаБали #ЖизньНаБали
+```
+
+### A2 · A place you can visit
+
+**EN**
+```
+Most assets live on paper. This one you can walk into. ✨
+
+A Bali spa brand run by its founders since 2013.
+Partner shares through an Indonesian company (PT PMA) your lawyer can verify. Lease, licences and accounts can be reviewed before you sign.
+
+A real place your family can visit, see and be proud of.
+👉 Meet the founders: link in bio · WhatsApp +62 821 4708 7927 · Telegram @thefaces2025
+
+Information only · not a public offer · profit varies and capital can be lost.
+
+#THEFACESPARTNERS #THEFACESUbud #Bali #Ubud #FamilyBusiness #BaliBusiness #SpaBusiness #BusinessInBali #WellnessBali
+```
+
+**RU**
+```
+Большинство активов существует только на бумаге. В этот можно просто зайти. ✨
+
+Спа-бренд на Бали, которым с 2013 года управляют сами основатели.
+Доля партнёра — через индонезийскую компанию PT PMA, ваш юрист может это проверить. Аренду, лицензии и отчётность можно изучить до подписания.
+
+Настоящее место, куда ваша семья может приехать и которым можно гордиться.
+👉 Познакомьтесь с основателями: ссылка в профиле · WhatsApp +62 821 4708 7927 · Telegram @thefaces2025
+
+Только для информации · не публичная оферта · прибыль меняется, капитал может быть потерян.
+
+#THEFACESPARTNERS #THEFACESUbud #Бали #Убуд #СемейныйБизнес #БизнесНаБали #СпаБизнес #ВеллнесБали
+```
+
+### A3 · Versión corta (Stories / Reels)
+
+**EN**
+```
+A working spa in Bali. A partner seat. We run it. 🌴
+Monthly reports. Seats from USD 250,000.
+👉 Link in bio · WhatsApp +62 821 4708 7927
+
+Information only · not a public offer · capital can be lost.
+#THEFACESPARTNERS #Bali #Ubud #SpaBusiness #BaliBusiness
+```
+
+**RU**
+```
+Работающий спа на Бали. Место партнёра. Управляем мы. 🌴
+Ежемесячные отчёты. Доля — от 250 000 USD.
+👉 Ссылка в профиле · WhatsApp +62 821 4708 7927
+
+Только для информации · не публичная оферта · капитал может быть потерян.
+#THEFACESPARTNERS #Бали #Убуд #СпаБизнес #БизнесНаБали
+```
+
+**Notas**
+- Música: si el vídeo ya la lleva, no añadas otra de Instagram. Si quieres una canción de la biblioteca de Instagram, pide la versión sin música.
+- Portada del Reel: el primer fotograma con el titular, o elige uno del salón del té.
+- En estos textos no aparecen «invest», «ROI», «garantizado» ni «franquicia», ni cifras de beneficio.
