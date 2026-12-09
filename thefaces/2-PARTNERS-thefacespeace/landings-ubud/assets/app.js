@@ -37,36 +37,51 @@
     dl.push(o);
   }
 
-  /* ---------- language ---------- */
-  try { lang = localStorage.getItem('tf_lang') || 'en'; } catch (e) {}
-  if (qs.get('lang') === 'ru' || qs.get('lang') === 'en') lang = qs.get('lang');
-  function setLang(l) {
-    lang = l;
-    document.documentElement.lang = l;
-    try { localStorage.setItem('tf_lang', l); } catch (e) {}
-    $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
-    $$('[data-ph-en]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + l); });
-    $$('option[data-en]').forEach(function (o) { o.textContent = o.getAttribute('data-' + l); });
-    var t = root.getAttribute('data-title-' + l);
-    if (t) document.title = t;
-    calcAll();
-  }
-  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.l); }); });
+  /* ---------- language: one page per language; the selector navigates ---------- */
+  lang = root.getAttribute('data-lang') || 'en';
+  var sel = $('select[data-langsel]');
+  function go(url) { location.href = url + (location.search ? location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '') : '') + location.hash; }
+  if (sel) sel.addEventListener('change', function () { try { sessionStorage.setItem('tf_lang_set', '1'); } catch (e) {} go(sel.value); });
+  (function auto() {   // first visit without an explicit language: follow the device language once
+    try { if (sessionStorage.getItem('tf_lang_set') || lang !== 'en' || qs.get('lang') || !sel) return; sessionStorage.setItem('tf_lang_set', '1'); } catch (e) { return; }
+    var dev = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    var o = sel.querySelector('option[data-l="' + dev + '"]');
+    if (dev !== 'en' && o) location.replace(o.value + location.search + location.hash);
+  })();
 
-  /* ---------- numbers ---------- */
-  function nf(d) { return new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : 'en-US', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); }
-  function usd(v) { return lang === 'ru' ? nf().format(Math.round(v)) + ' USD' : 'USD ' + nf().format(Math.round(v)); }
-  function usdK(v) { var a = Math.abs(v), s = v < 0 ? '−' : ''; return a >= 1000 ? s + (lang === 'ru' ? nf(1).format(a / 1000).replace(/,0$/, '') + ' тыс.' : '$' + nf(1).format(a / 1000).replace(/\.0$/, '') + 'k') : s + (lang === 'ru' ? nf().format(a) : '$' + nf().format(a)); }
-  function idrM(v) { return lang === 'ru' ? nf(1).format(v) + ' млн IDR' : 'IDR ' + nf(1).format(v) + ' M'; }
+  /* ---------- numbers and messages (10 languages) ---------- */
+  var LOC = { en: 'en-US', es: 'es-ES', ru: 'ru-RU', uk: 'uk-UA', ar: 'ar-AE-u-nu-latn', zh: 'zh-CN', ja: 'ja-JP', th: 'th-TH', fr: 'fr-FR', de: 'de-DE' };
+  var PRE = { en: 1, zh: 1, ja: 1, th: 1 };   // 'USD 1,000' vs '1 000 USD'
+  function nf(d) { return new Intl.NumberFormat(LOC[lang] || 'en-US', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0, useGrouping: 'always' }); }
+  function usd(v) { return PRE[lang] ? 'USD ' + nf().format(Math.round(v)) : nf().format(Math.round(v)) + ' USD'; }
+  function usdK(v) { var a = Math.abs(v), s = v < 0 ? '−' : ''; var n = a >= 1000 ? nf(1).format(a / 1000).replace(/[.,]0$/, '') + 'k' : nf().format(a); return s + (PRE[lang] ? '$' + n : n + ' $'); }
+  function idrM(v) { return lang === 'ru' ? nf(1).format(v) + ' млн IDR' : lang === 'uk' ? nf(1).format(v) + ' млн IDR' : 'IDR ' + nf(1).format(v) + ' M'; }
   function num(el) { if (!el) return 0; var v = parseFloat(String(el.value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) ? v : 0; }
   var T = {
-    noCalc: { en: 'No calculation', ru: 'Без расчёта' }, years: { en: ' years', ru: ' лет' }, perMonth: { en: '/ month', ru: '/ мес.' },
-    rev: { en: 'Revenue', ru: 'Выручка' }, costs: { en: 'Costs', ru: 'Расходы' }, dist: { en: 'Distributable', ru: 'Распределяемая' },
-    keep: { en: 'Reserves', ru: 'Резервы' }, others: { en: 'Other owners', ru: 'Др. владельцы' }, partner: { en: 'Partner', ru: 'Партнёр' },
-    avg: { en: 'average', ru: 'среднее' }, stress: { en: 'Stress: loss → payout 0', ru: 'Стресс: убыток → выплата 0' },
-    partnerShare: { en: 'Partner', ru: 'Партнёру' }, retained: { en: 'Retained / others', ru: 'Резерв / другие' }
+    noCalc: { en: 'No calculation', es: 'Sin cálculo', ru: 'Без расчёта', uk: 'Без розрахунку', ar: 'لا يوجد حساب', zh: '无法计算', ja: '計算不可', th: 'ไม่มีการคำนวณ', fr: 'Pas de calcul', de: 'Keine Berechnung' },
+    years: { en: ' years', es: ' años', ru: ' лет', uk: ' р.', ar: ' سنوات', zh: ' 年', ja: '年', th: ' ปี', fr: ' ans', de: ' Jahre' },
+    perMonth: { en: '/ month', es: '/ mes', ru: '/ мес.', uk: '/ міс.', ar: '/ شهر', zh: '/ 月', ja: '/ 月', th: '/ เดือน', fr: '/ mois', de: '/ Monat' },
+    rev: { en: 'Revenue', es: 'Ventas', ru: 'Выручка', uk: 'Виручка', ar: 'الإيرادات', zh: '营业额', ja: '売上', th: 'ยอดขาย', fr: 'CA', de: 'Umsatz' },
+    costs: { en: 'Costs', es: 'Costes', ru: 'Расходы', uk: 'Витрати', ar: 'التكاليف', zh: '成本', ja: '費用', th: 'ต้นทุน', fr: 'Coûts', de: 'Kosten' },
+    dist: { en: 'Distributable', es: 'Repartible', ru: 'Распределяемая', uk: 'Розподільний', ar: 'قابل للتوزيع', zh: '可分配', ja: '分配可能', th: 'จ่ายได้', fr: 'Distribuable', de: 'Ausschüttbar' },
+    keep: { en: 'Reserves', es: 'Reservas', ru: 'Резервы', uk: 'Резерви', ar: 'احتياطيات', zh: '储备', ja: '留保', th: 'เงินสำรอง', fr: 'Réserves', de: 'Rücklagen' },
+    others: { en: 'Other owners', es: 'Otros socios', ru: 'Др. владельцы', uk: 'Ін. власники', ar: 'مالكون آخرون', zh: '其他股东', ja: '他の株主', th: 'ผู้ถือหุ้นอื่น', fr: 'Autres associés', de: 'Andere Eigner' },
+    partner: { en: 'Partner', es: 'Socio', ru: 'Партнёр', uk: 'Партнер', ar: 'الشريك', zh: '合伙人', ja: 'パートナー', th: 'หุ้นส่วน', fr: 'Associé', de: 'Partner' },
+    avg: { en: 'average', es: 'media', ru: 'среднее', uk: 'середнє', ar: 'المتوسط', zh: '平均', ja: '平均', th: 'เฉลี่ย', fr: 'moyenne', de: 'Durchschnitt' },
+    stress: { en: 'Stress: loss → payout 0', es: 'Estrés: pérdida → pago 0', ru: 'Стресс: убыток → выплата 0', uk: 'Стрес: збиток → виплата 0', ar: 'ضغط: خسارة ← دفعة 0', zh: '压力：亏损 → 付款 0', ja: 'ストレス：赤字 → 支払い0', th: 'วิกฤต: ขาดทุน → จ่าย 0', fr: 'Stress : perte → paiement 0', de: 'Stress: Verlust → Zahlung 0' },
+    months: { en: 'JFMAMJJASOND', es: 'EFMAMJJASOND', ru: 'ЯФМАМИИАСОНД', uk: 'СЛБКТЧЛСВЖЛГ', fr: 'JFMAMJJASOND', de: 'JFMAMJJASOND' },
+    err: { en: 'Please add your name and a valid e-mail.', es: 'Escribe tu nombre y un e-mail válido.', ru: 'Укажите имя и корректный e-mail.', uk: 'Вкажіть ім’я та коректний e-mail.', ar: 'يرجى إدخال الاسم وبريد إلكتروني صحيح.', zh: '请填写姓名和有效的电子邮箱。', ja: 'お名前と有効なメールアドレスを入力してください。', th: 'กรุณากรอกชื่อและอีเมลที่ถูกต้อง', fr: 'Indiquez votre nom et un e-mail valide.', de: 'Bitte Namen und eine gültige E-Mail angeben.' },
+    ready: { en: 'Your message is ready but has not been sent yet. Choose how to send it:', es: 'Tu mensaje está listo, pero aún no se ha enviado. Elige cómo enviarlo:', ru: 'Сообщение готово, но ещё не отправлено. Выберите, как его отправить:', uk: 'Повідомлення готове, але ще не надіслане. Оберіть, як його надіслати:', ar: 'رسالتك جاهزة لكنها لم تُرسل بعد. اختر طريقة الإرسال:', zh: '消息已准备好，但尚未发送。请选择发送方式：', ja: 'メッセージの準備ができましたが、まだ送信されていません。送信方法を選んでください：', th: 'ข้อความพร้อมแล้วแต่ยังไม่ได้ส่ง เลือกวิธีส่ง:', fr: 'Votre message est prêt mais n’a pas encore été envoyé. Choisissez comment l’envoyer :', de: 'Ihre Nachricht ist fertig, aber noch nicht gesendet. Wählen Sie, wie Sie sie senden:' },
+    thanks: { en: 'Thank you. Your request has been received. We reply personally, usually within 24 hours.', es: 'Gracias. Hemos recibido tu solicitud. Respondemos personalmente, normalmente en menos de 24 horas.', ru: 'Спасибо! Запрос получен. Мы ответим лично, обычно в течение 24 часов.', uk: 'Дякуємо! Запит отримано. Ми відповімо особисто, зазвичай протягом 24 годин.', ar: 'شكراً لك. تم استلام طلبك. نرد شخصياً عادة خلال 24 ساعة.', zh: '谢谢！我们已收到您的请求，通常会在 24 小时内亲自回复。', ja: 'ありがとうございます。リクエストを受け付けました。通常24時間以内に担当者がご返信します。', th: 'ขอบคุณ เราได้รับคำขอของคุณแล้ว เจ้าหน้าที่จะตอบกลับ โดยปกติภายใน 24 ชั่วโมง', fr: 'Merci. Votre demande a bien été reçue. Nous répondons personnellement, généralement sous 24 heures.', de: 'Danke. Ihre Anfrage ist eingegangen. Wir antworten persönlich, meist innerhalb von 24 Stunden.' },
+    copied: { en: 'Copied', es: 'Copiado', ru: 'Скопировано', uk: 'Скопійовано', ar: 'تم النسخ', zh: '已复制', ja: 'コピーしました', th: 'คัดลอกแล้ว', fr: 'Copié', de: 'Kopiert' },
+    linkCopied: { en: 'Link copied', es: 'Enlace copiado', ru: 'Ссылка скопирована', uk: 'Посилання скопійовано', ar: 'تم نسخ الرابط', zh: '链接已复制', ja: 'リンクをコピーしました', th: 'คัดลอกลิงก์แล้ว', fr: 'Lien copié', de: 'Link kopiert' },
+    callMsg: { en: 'Hello, I would like to book a private call about THE FACES Ubud.', es: 'Hola, me gustaría reservar una llamada privada sobre THE FACES Ubud.', ru: 'Здравствуйте! Хочу записаться на звонок по THE FACES Ubud.', uk: 'Вітаю! Хочу записатися на дзвінок щодо THE FACES Ubud.', ar: 'مرحباً، أود حجز مكالمة خاصة بشأن THE FACES Ubud.', zh: '您好，我想预约关于 THE FACES Ubud 的私人通话。', ja: 'こんにちは。THE FACES Ubud について個別通話を予約したいです。', th: 'สวัสดีค่ะ/ครับ ต้องการนัดโทรคุยเรื่อง THE FACES Ubud', fr: 'Bonjour, je souhaite réserver un appel privé au sujet de THE FACES Ubud.', de: 'Hallo, ich möchte ein privates Gespräch zu THE FACES Ubud buchen.' },
+    lName: { en: 'Name', es: 'Nombre', ru: 'Имя', uk: 'Ім’я', ar: 'الاسم', zh: '姓名', ja: 'お名前', th: 'ชื่อ', fr: 'Nom', de: 'Name' },
+    lHorizon: { en: 'Horizon', es: 'Horizonte', ru: 'Горизонт', uk: 'Горизонт', ar: 'الأفق', zh: '期限', ja: '時期', th: 'ระยะเวลา', fr: 'Horizon', de: 'Horizont' },
+    lQuestion: { en: 'Question', es: 'Pregunta', ru: 'Вопрос', uk: 'Питання', ar: 'سؤال', zh: '问题', ja: '質問', th: 'คำถาม', fr: 'Question', de: 'Frage' },
+    lSubject: { en: 'Enquiry: THE FACES Ubud — ', es: 'Solicitud: THE FACES Ubud — ', ru: 'Запрос: THE FACES Ubud — ', uk: 'Запит: THE FACES Ubud — ', ar: 'طلب: THE FACES Ubud — ', zh: '咨询：THE FACES Ubud — ', ja: 'お問い合わせ：THE FACES Ubud — ', th: 'สอบถาม: THE FACES Ubud — ', fr: 'Demande : THE FACES Ubud — ', de: 'Anfrage: THE FACES Ubud — ' }
   };
-  function tx(k) { return T[k][lang]; }
+  function tx(k) { return T[k][lang] || T[k].en; }
   function payout(p, ratio, right) { return Math.max(0, p * ratio * right); }
   function payback(price, annual) { return annual > 0 ? nf(1).format(price / annual) + tx('years') : tx('noCalc'); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -101,7 +116,7 @@
     var max = Math.max(10000, Math.max.apply(null, vals)) * 1.1, sc = (H - top - bot) / max, s = '';
     var avg = vals.reduce(function (a, b) { return a + b; }, 0) / n;
     [0.25, 0.5, 0.75, 1].forEach(function (f) { var y = H - bot - max * f * sc; s += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#ecebe6"/>'; });
-    var mn = lang === 'ru' ? ['Я', 'Ф', 'М', 'А', 'М', 'И', 'И', 'А', 'С', 'О', 'Н', 'Д'] : ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    var mn = T.months[lang] ? T.months[lang].split('') : ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
     vals.forEach(function (v, i) {
       var h = Math.max(stress ? 2 : 1, v * sc), x = left + i * gw + (gw - bw) / 2, y = H - bot - h;
       s += '<rect class="b" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + (stress ? C.risk : v >= 10000 ? C.gold : v >= 8000 ? C.forest : C.forest2) + '"/>';
@@ -204,7 +219,7 @@
     a.addEventListener('click', function (e) {
       e.preventDefault();
       track('cta_click', { cta: 'call' });
-      var msg = lang === 'ru' ? 'Здравствуйте! Хочу записаться на звонок по THE FACES Ubud.' : 'Hello, I would like to book a private call about THE FACES Ubud.';
+      var msg = tx('callMsg');
       window.open(CFG.calendarUrl || waLink(msg), '_blank', 'noopener');
     });
   });
@@ -213,17 +228,17 @@
   function horizonText(f) { var hz = f.querySelector('select[name="horizon"]'); return hz ? hz.options[hz.selectedIndex].text : ''; }
   function thanks(f) {
     var th = f.querySelector('.thanks');
-    th.querySelector('.st').textContent = lang === 'ru' ? 'Спасибо! Запрос получен. Мы ответим лично, обычно в течение 24 часов.' : 'Thank you. Your request has been received. We reply personally, usually within 24 hours.';
+    th.querySelector('.st').textContent = tx('thanks');
     th.classList.add('on');
   }
   function prepared(f, text, subject) {
     var box = f.querySelector('.ready');
-    box.querySelector('.st').textContent = lang === 'ru' ? 'Сообщение готово, но ещё не отправлено. Выберите, как его отправить:' : 'Your message is ready but has not been sent yet. Choose how to send it:';
+    box.querySelector('.st').textContent = tx('ready');
     box.querySelector('[data-send="mail"]').href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
     box.querySelector('[data-send="wa"]').href = waLink(text);
     box.querySelector('[data-send="copy"]').onclick = function () {
       var b = this;
-      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { b.textContent = lang === 'ru' ? 'Скопировано' : 'Copied'; }).catch(function () { window.prompt('', text); });
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { b.textContent = tx('copied'); }).catch(function () { window.prompt('', text); });
     };
     box.classList.add('on');
   }
@@ -235,11 +250,11 @@
       e.preventDefault();
       var d = new FormData(own), err = f.querySelector('.err');
       var name = (d.get('name') || '').trim(), mail = (d.get('email') || '').trim();
-      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { err.textContent = lang === 'ru' ? 'Укажите имя и корректный e-mail.' : 'Please add your name and a valid e-mail.'; return; }
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { err.textContent = tx('err'); return; }
       err.textContent = '';
-      var subject = (lang === 'ru' ? 'Запрос: THE FACES Ubud — ' : 'Enquiry: THE FACES Ubud — ') + page;
-      var text = [subject, (lang === 'ru' ? 'Имя: ' : 'Name: ') + name, 'E-mail: ' + mail, (lang === 'ru' ? 'Горизонт: ' : 'Horizon: ') + horizonText(f),
-        (lang === 'ru' ? 'Вопрос: ' : 'Question: ') + ((f.querySelector('[name="question"]').value || '').trim() || '—'),
+      var subject = tx('lSubject') + page + ' (' + lang.toUpperCase() + ')';
+      var text = [subject, tx('lName') + ': ' + name, 'E-mail: ' + mail, tx('lHorizon') + ': ' + horizonText(f),
+        tx('lQuestion') + ': ' + ((f.querySelector('[name="question"]').value || '').trim() || '—'),
         'Page: ' + page + (utm.utm_content ? ' · ad ' + utm.utm_content : '') + (utm.utm_source ? ' · ' + utm.utm_source : '')].join('\n');
       if (CFG.leadEndpoint) {
         fetch(CFG.leadEndpoint, { method: 'POST', body: new URLSearchParams({ name: name, email: mail, horizon: horizonText(f), question: f.querySelector('[name="question"]').value || '', page: page, lang: lang, utm: JSON.stringify(utm) }) })
@@ -299,9 +314,9 @@
   $$('[data-share]').forEach(function (b) {
     b.addEventListener('click', function () {
       track('cta_click', { cta: 'share_sheet' });
-      var url = location.origin + location.pathname + '?lang=' + lang;
+      var url = location.origin + location.pathname + location.search.replace(/[?&]utm_[^&]*/g, '');
       if (navigator.share) navigator.share({ title: document.title, url: url }).catch(function () {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = lang === 'ru' ? 'Ссылка скопирована' : 'Link copied'; });
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = tx('linkCopied'); });
     });
   });
 
@@ -325,5 +340,5 @@
     $$('video[data-auto]').forEach(function (v) { vo.observe(v); });
   } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
-  setLang(lang);
+  calcAll();
 })();

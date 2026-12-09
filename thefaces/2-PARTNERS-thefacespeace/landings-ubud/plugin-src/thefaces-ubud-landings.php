@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: THE FACES · Ubud landings
- * Description: Four landing pages for THE FACES Ubud (EN + RU) at /ubud-lifestyle/, /ubud-investor/, /ubud-operating-partner/ and /ubud-family/. One shared simulator, Forminator 703 for leads. Settings → THE FACES Ubud.
- * Version: 2.0.0
+ * Description: Four landing pages for THE FACES Ubud in 10 languages (?lang=es, ru, uk, ar, zh, ja, th, fr, de) at /ubud-lifestyle/, /ubud-investor/, /ubud-operating-partner/ and /ubud-family/. One shared simulator, Forminator 703 for leads. Settings → THE FACES Ubud.
+ * Version: 2.1.0
  * Author: THE FACES PARTNERS
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -13,17 +13,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TFUL_VERSION', '2.0.0' );
+define( 'TFUL_VERSION', '2.1.0' );
 define( 'TFUL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TFUL_URL', plugin_dir_url( __FILE__ ) );
 
-function tful_pages() {
-	static $pages = null;
-	if ( null === $pages ) {
-		$json  = file_get_contents( TFUL_DIR . 'pages/pages.json' );
-		$pages = $json ? json_decode( $json, true ) : array();
+function tful_meta() {
+	static $m = null;
+	if ( null === $m ) {
+		$json = file_get_contents( TFUL_DIR . 'pages/pages.json' );
+		$m    = $json ? json_decode( $json, true ) : array();
 	}
-	return is_array( $pages ) ? $pages : array();
+	return is_array( $m ) ? $m : array();
+}
+function tful_pages() {
+	$m = tful_meta();
+	return isset( $m['pages'] ) ? $m['pages'] : array();
+}
+function tful_langs() {
+	$m = tful_meta();
+	return isset( $m['langs'] ) ? $m['langs'] : array( 'en' );
+}
+/* language of the current request: ?lang=xx, English by default */
+function tful_lang() {
+	$l = isset( $_GET['lang'] ) ? sanitize_key( wp_unslash( $_GET['lang'] ) ) : 'en'; // phpcs:ignore WordPress.Security.NonceVerification
+	return in_array( $l, tful_langs(), true ) ? $l : 'en';
+}
+function tful_url( $slug, $lang ) {
+	$u = home_url( '/' . $slug . '/' );
+	return 'en' === $lang ? $u : add_query_arg( 'lang', $lang, $u );
+}
+function tful_info( $slug ) {
+	$p = tful_pages()[ $slug ];
+	$l = tful_lang();
+	return isset( $p[ $l ] ) ? $p[ $l ] : $p['en'];
 }
 
 function tful_opts() {
@@ -76,8 +98,7 @@ add_filter( 'pre_get_document_title', function ( $title ) {
 	if ( ! $s ) {
 		return $title;
 	}
-	$p = tful_pages()[ $s ];
-	return $p['title_en'];
+	return tful_info( $s )['title'];
 }, 99 );
 add_filter( 'wp_robots', function ( $robots ) {
 	if ( tful_current() && tful_opts()['noindex'] ) {
@@ -99,21 +120,41 @@ add_filter( 'rank_math/frontend/robots', function ( $r ) {
 foreach ( array( 'wpseo_canonical', 'rank_math/frontend/canonical' ) as $f ) {
 	add_filter( $f, function ( $c ) {
 		$s = tful_current();
-		return $s ? home_url( '/' . $s . '/' ) : $c;
+		return $s ? tful_url( $s, tful_lang() ) : $c;
 	} );
 }
 foreach ( array( 'wpseo_title', 'rank_math/frontend/title' ) as $f ) {
 	add_filter( $f, function ( $t ) {
 		$s = tful_current();
-		return $s ? tful_pages()[ $s ]['title_en'] : $t;
+		return $s ? tful_info( $s )['title'] : $t;
 	} );
 }
 foreach ( array( 'wpseo_metadesc', 'rank_math/frontend/description' ) as $f ) {
 	add_filter( $f, function ( $d ) {
 		$s = tful_current();
-		return $s ? tful_pages()[ $s ]['desc'] : $d;
+		return $s ? tful_info( $s )['desc'] : $d;
 	} );
 }
+
+/* hreflang alternates, description, social preview */
+add_action( 'wp_head', function () {
+	$s = tful_current();
+	if ( ! $s ) {
+		return;
+	}
+	foreach ( tful_langs() as $l ) {
+		echo '<link rel="alternate" hreflang="' . esc_attr( $l ) . '" href="' . esc_url( tful_url( $s, $l ) ) . '">' . "\n";
+	}
+	echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( tful_url( $s, 'en' ) ) . '">' . "\n";
+	if ( ! defined( 'WPSEO_VERSION' ) && ! class_exists( 'RankMath' ) ) {
+		$i = tful_info( $s );
+		echo '<meta name="description" content="' . esc_attr( $i['desc'] ) . '">' . "\n";
+		echo '<link rel="canonical" href="' . esc_url( tful_url( $s, tful_lang() ) ) . '">' . "\n";
+		echo '<meta property="og:title" content="' . esc_attr( $i['title'] ) . '">' . "\n";
+		echo '<meta property="og:description" content="' . esc_attr( $i['desc'] ) . '">' . "\n";
+		echo '<meta property="og:image" content="' . esc_url( TFUL_URL . 'assets/img/tea-room.jpg' ) . '">' . "\n";
+	}
+}, 2 );
 
 /* assets; theme styles are removed on these pages so the design is not altered */
 add_action( 'wp_enqueue_scripts', function () {
@@ -121,6 +162,10 @@ add_action( 'wp_enqueue_scripts', function () {
 		return;
 	}
 	wp_enqueue_style( 'tful-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap&subset=cyrillic', array(), null );
+	$fonts = isset( tful_meta()['fonts'][ tful_lang() ] ) ? tful_meta()['fonts'][ tful_lang() ] : '';
+	if ( $fonts ) {
+		wp_enqueue_style( 'tful-fonts-2', 'https://fonts.googleapis.com/css2?family=' . $fonts . ':wght@300;400;500;600&display=swap', array(), null );
+	}
 	wp_enqueue_style( 'tful', TFUL_URL . 'assets/site.css', array(), TFUL_VERSION );
 	wp_enqueue_script( 'tful', TFUL_URL . 'assets/app.js', array(), TFUL_VERSION, true );
 	$o = tful_opts();
@@ -135,7 +180,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( ! tful_current() ) {
 		return;
 	}
-	$keep = '/^(tful|tful-fonts|forminator|wpcode|admin-bar|dashicons|cookie|cmplz|complianz|borlabs|moove|cky|gdpr)/i';
+	$keep = '/^(tful|forminator|wpcode|admin-bar|dashicons|cookie|cmplz|complianz|borlabs|moove|cky|gdpr)/i';
 	foreach ( (array) wp_styles()->queue as $h ) {
 		if ( ! preg_match( $keep, $h ) ) {
 			wp_dequeue_style( $h );
@@ -150,15 +195,26 @@ add_action( 'template_redirect', function () {
 		return;
 	}
 	$o    = tful_opts();
-	$body = file_get_contents( TFUL_DIR . 'pages/' . $s . '.html' );
-	$body = str_replace( '%%A%%', untrailingslashit( TFUL_URL . 'assets' ), $body );
+	$lang = tful_lang();
+	$file = TFUL_DIR . 'pages/' . $s . '.' . $lang . '.html';
+	if ( ! file_exists( $file ) ) {
+		$lang = 'en';
+		$file = TFUL_DIR . 'pages/' . $s . '.en.html';
+	}
+	$body  = file_get_contents( $file );
+	$names = isset( tful_meta()['names'] ) ? tful_meta()['names'] : array();
+	$opts  = '';
+	foreach ( tful_langs() as $l ) {
+		$opts .= '<option value="' . esc_url( tful_url( $s, $l ) ) . '" data-l="' . esc_attr( $l ) . '"' . selected( $l, $lang, false ) . '>' . esc_html( isset( $names[ $l ] ) ? $names[ $l ] : $l ) . '</option>';
+	}
+	$body = str_replace( array( '%%A%%', '%%LANGSEL%%' ), array( untrailingslashit( TFUL_URL . 'assets' ), $opts ), $body );
 	if ( ! $o['draft_banner'] ) {
 		$body = preg_replace( '#<div class="draft">.*?</div>#s', '', $body, 1 );
 	}
 	status_header( 200 );
 	nocache_headers();
 	?><!doctype html>
-<html <?php language_attributes(); ?>>
+<html lang="<?php echo esc_attr( $lang ); ?>"<?php echo 'ar' === $lang ? ' dir="rtl"' : ''; ?>>
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width,initial-scale=1">

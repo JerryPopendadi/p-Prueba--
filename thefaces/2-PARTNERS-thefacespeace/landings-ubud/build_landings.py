@@ -18,13 +18,41 @@ PLUG = os.path.join(D, '..', 'plugin', 'thefaces-ubud-landings')
 A = '%%A%%'   # asset base, replaced per target
 
 
+LANGS = ['en', 'es', 'ru', 'uk', 'ar', 'zh', 'ja', 'th', 'fr', 'de']
+LANG_NAMES = {'en': 'English', 'es': 'Español', 'ru': 'Русский', 'uk': 'Українська', 'ar': 'العربية', 'zh': '中文', 'ja': '日本語', 'th': 'ไทย', 'fr': 'Français', 'de': 'Deutsch'}
+CUR = 'en'
+TR = {}
+SEEN = []
+
+
+def load_tr():
+    src = json.load(open(os.path.join(D, 'i18n', 'strings.json'), encoding='utf-8'))
+    for l in LANGS[1:]:
+        if l == 'ru':
+            continue
+        f = os.path.join(D, 'i18n', l + '.json')
+        if os.path.exists(f):
+            arr = json.load(open(f, encoding='utf-8'))
+            assert len(arr) == len(src), (l, len(arr), len(src))
+            TR[l] = dict(zip(src, arr))
+
+
+def tt(en, ru):
+    if en not in SEEN:
+        SEEN.append(en)
+    if CUR == 'en':
+        return en
+    if CUR == 'ru':
+        return ru
+    return TR.get(CUR, {}).get(en, en)
+
+
 def t(en, ru, tag='span', cls='', attrs=''):
-    c = (' ' + cls) if cls else ''
-    return '<%s class="l-en%s"%s>%s</%s><%s class="l-ru%s"%s>%s</%s>' % (tag, c, attrs, en, tag, tag, c, attrs, ru, tag)
+    return '<%s%s%s>%s</%s>' % (tag, (' class="%s"' % cls) if cls else '', attrs, tt(en, ru), tag)
 
 
 def opt(value, en, ru, sel=False):
-    return '<option value="%s" data-en="%s" data-ru="%s"%s>%s</option>' % (value, en, ru, ' selected' if sel else '', en)
+    return '<option value="%s"%s>%s</option>' % (value, ' selected' if sel else '', tt(en, ru))
 
 
 def eb(en, ru):
@@ -54,8 +82,7 @@ SRC_OFFICIAL = t('Source: THE FACES Ubud offer page (thefacespeace.com) and salo
 
 def top(cta_en, cta_ru, target):
     return ('<div class="prog"></div><header class="top"><div class="c"><a class="brand" href="#"><img src="%s/img/logo-dark.png" alt="THE FACES"><small>PARTNERS</small></a>'
-            '<div class="topr"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button>'
-            '<button type="button" data-l="ru" aria-pressed="false">RU</button></div>'
+            '<div class="topr"><label class="lang"><span class="sr">Language</span><select data-langsel aria-label="Language">%%%%LANGSEL%%%%</select></label>'
             '<a class="btn" href="#%s" data-cta="top">%s</a></div></div></header>') % (A, target, t(cta_en, cta_ru))
 
 
@@ -316,10 +343,10 @@ def comp_chart():
         w = (W - left - 40) * m / mx
         near = en.startswith('Premium salon') or en.startswith('Spa and')
         col = '#263A30' if near else '#C9C7BE'
-        s += ('<text x="0" y="%d" font-size="12.5" fill="#1C241F"><tspan class="l-en">%s</tspan><tspan class="l-ru">%s</tspan></text>'
+        s += ('<text x="0" y="%d" font-size="12.5" fill="#1C241F">%s</text>'
               '<rect class="b" x="%d" y="%d" width="%.1f" height="22" fill="%s"/>'
               '<text x="%.1f" y="%d" font-size="12.5" font-weight="600" fill="#1C241F">%.1f×%s</text>') % (
-            y + 15, en, ru, left, y, w, col, left + w + 8, y + 16, m, ' *' if proj else '')
+            y + 15, tt(en, ru), left, y, w, col, left + w + 8, y + 16, m, ' *' if proj else '')
     return ('<div class="chart rv"><h4>%s</h4><p class="sub">%s</p><svg viewBox="0 0 %d %d" role="img" aria-label="Price to declared profit">%s</svg>'
             '<div class="legend"><span><i style="background:#263A30"></i>%s</span><span><i style="background:#C9C7BE"></i>%s</span><span>* %s</span></div></div>') % (
         t('Asking price ÷ declared annual profit', 'Цена ÷ заявленная годовая прибыль'),
@@ -365,7 +392,7 @@ def price_test():
 def form(pid, title_en, title_ru, sub_en, sub_ru, btn_en, btn_ru):
     return ('<div class="form rv" data-lead="%s"><h3>%s</h3><p class="small">%s</p>'
             '<label>%s<select name="horizon">%s</select></label>'
-            '<label>%s<textarea name="question" data-ph-en="%s" data-ph-ru="%s"></textarea></label>'
+            '<label>%s<textarea name="question" placeholder="%s"></textarea></label>'
             '<div class="fslot"></div>'
             '<form class="own" novalidate><label>%s<input name="name" autocomplete="name" required></label>'
             '<label>E-mail<input name="email" type="email" autocomplete="email" required></label>'
@@ -377,7 +404,7 @@ def form(pid, title_en, title_ru, sub_en, sub_ru, btn_en, btn_ru):
             '<div class="trust">%s%s%s</div></div>') % (
         pid, t(title_en, title_ru), t(sub_en, sub_ru), t('Investment horizon', 'Горизонт инвестиций'),
         opt('0-3', 'Within 3 months', 'В течение 3 месяцев') + opt('3-6', '3–6 months', '3–6 месяцев', True) + opt('6-12', '6–12 months', '6–12 месяцев') + opt('explore', 'Just exploring', 'Пока изучаю'),
-        t('Question (optional)', 'Вопрос (необязательно)'), 'What would you like to know first?', 'Что вы хотели бы узнать в первую очередь?',
+        t('Question (optional)', 'Вопрос (необязательно)'), tt('What would you like to know first?', 'Что вы хотели бы узнать в первую очередь?'),
         t('Name', 'Имя'), t(btn_en, btn_ru), t('Copy message', 'Скопировать'), t('Book your call', 'Записаться на звонок'),
         t('Personal reply, usually < 24 h', 'Личный ответ, обычно < 24 ч'), t('No intermediaries', 'Без посредников'), t('Figures only under NDA', 'Цифры — только по NDA'))
 
@@ -387,16 +414,16 @@ def call_btn(cls='btn o'):
 
 
 # ---------------------------------------------------------------- pages
-PAGES = []
+PAGES = {}
 
 
-def page(slug, ten, tru, desc, body):
-    PAGES.append({'slug': slug, 'title_en': ten, 'title_ru': tru, 'desc': desc, 'body': body})
+def page(slug, ten, tru, den, dru, body):
+    PAGES.setdefault(slug, {})[CUR] = {'title': tt(ten, tru), 'desc': tt(den, dru), 'body': body}
 
 
 def wrap(slug, ten, tru, inner):
-    return '<div id="tful" data-page="%s" data-title-en="%s" data-title-ru="%s"><div class="draft">%s</div>%s</div>' % (
-        slug, ten.replace('"', '&quot;'), tru.replace('"', '&quot;'), t('Draft for review · not published', 'Черновик для проверки · не опубликовано'), inner)
+    return '<div id="tful" data-page="%s" data-lang="%s"%s><div class="draft">%s</div>%s</div>' % (
+        slug, CUR, ' dir="rtl"' if CUR == 'ar' else '', tt('Draft for review · not published', 'Черновик для проверки · не опубликовано'), inner)
 
 
 def lifestyle():
@@ -459,7 +486,7 @@ def lifestyle():
         call_btn('btn ow'),
         form(pid, 'Plan a visit or a call', 'Визит или звонок', 'Tell us when you are in Bali, or ask for a call first.', 'Напишите, когда будете на Бали, или попросите сначала звонок.', 'Send my request', 'Отправить запрос'))
     h += foot('Explore the opportunity', 'Узнать подробнее', 'today')
-    page(pid, ten, tru, 'See how THE FACES Ubud operates today and how a proposed stake works.', wrap(pid, ten, tru, h))
+    page(pid, ten, tru, 'See how THE FACES Ubud operates today and how a proposed stake works.', 'Как THE FACES Ubud работает сегодня и как устроена предлагаемая доля.', wrap(pid, ten, tru, h))
 
 
 def investor():
@@ -513,7 +540,7 @@ def investor():
         form(pid, 'Request the financial pack', 'Запрос финансового пакета', 'We send the NDA first, then the documents.', 'Сначала мы отправим NDA, затем документы.', 'Request the pack', 'Запросить пакет'), steps())
     h += '<section class="sec" id="faq"><div class="c">%s%s%s</div></section>' % (founders(), '<div style="height:40px"></div>', faq(FAQ_COMMON))
     h += foot('Request the financial pack', 'Запросить пакет', 'pack')
-    page(pid, ten, tru, 'The proposed USD 300,000 entry price, the implied equity value and the profit needed to support it.', wrap(pid, ten, tru, h))
+    page(pid, ten, tru, 'The proposed USD 300,000 entry price, the implied equity value and the profit needed to support it.', 'Предлагаемая цена входа 300 000 USD, подразумеваемая стоимость капитала и прибыль, нужная для её обоснования.', wrap(pid, ten, tru, h))
 
 
 def operating():
@@ -580,7 +607,7 @@ def operating():
           '30 минут с Анной и Евгением Дубиниными: как управляется спа, что войдёт в соглашение и что ещё открыто.', 'p'), call_btn('btn ow'),
         form(pid, 'Discuss the investor role', 'Обсудить роль партнёра', 'Tell us which governance points matter most to you.', 'Напишите, какие вопросы управления для вас важнее всего.', 'Send my request', 'Отправить запрос'), steps())
     h += foot('Discuss the investor role', 'Обсудить роль партнёра', 'contact')
-    page(pid, ten, tru, 'Which responsibilities stay with the team and which rights belong in the partnership agreement.', wrap(pid, ten, tru, h))
+    page(pid, ten, tru, 'Which responsibilities stay with the team and which rights belong in the partnership agreement.', 'Какие обязанности остаются за командой, а какие права должны быть в партнёрском соглашении.', wrap(pid, ten, tru, h))
 
 
 def family():
@@ -668,29 +695,58 @@ def family():
         ''.join(t(a, b, 'li') for a, b in qs), call_btn('btn ow'),
         form(pid, 'Arrange a private family briefing', 'Назначить семейную встречу', 'Tell us who will join and when suits you.', 'Напишите, кто будет участвовать и когда вам удобно.', 'Send my request', 'Отправить запрос'))
     h += foot('Arrange a family briefing', 'Назначить встречу', 'contact')
-    page(pid, ten, tru, 'What the stake includes, how decisions and payouts could work, and what to clarify before your family commits capital.', wrap(pid, ten, tru, h))
+    page(pid, ten, tru, 'What the stake includes, how decisions and payouts could work, and what to clarify before your family commits capital.', 'Что входит в долю, как могли бы работать решения и выплаты и что прояснить до вложения семейного капитала.', wrap(pid, ten, tru, h))
 
 
 # ---------------------------------------------------------------- output
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">')
+EXTRA_FONT = {'ar': 'Noto+Sans+Arabic', 'zh': 'Noto+Sans+SC', 'ja': 'Noto+Sans+JP', 'th': 'Noto+Sans+Thai'}
 
 
-def static_html(p, base):
-    return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<meta name="robots" content="noindex,nofollow"><title>%s</title><meta name="description" content="%s">%s'
-            '<link rel="stylesheet" href="%s/site.css"></head><body class="tful-body">%s<script src="%s/app.js"></script></body></html>') % (
-        p['title_en'], p['desc'], FONTS, base, p['body'].replace(A, base), base)
+def font_links(lang):
+    x = FONTS
+    if lang in EXTRA_FONT:
+        x += '<link href="https://fonts.googleapis.com/css2?family=%s:wght@300;400;500;600&display=swap" rel="stylesheet">' % EXTRA_FONT[lang]
+    return x
+
+
+def langsel(cur, href):
+    return ''.join('<option value="%s" data-l="%s"%s>%s</option>' % (href(l), l, ' selected' if l == cur else '', LANG_NAMES[l]) for l in LANGS)
+
+
+def render_all():
+    global CUR
+    for l in LANGS:
+        CUR = l
+        lifestyle()
+        investor()
+        operating()
+        family()
+    CUR = 'en'
 
 
 def build_static():
-    for p in PAGES:
-        os.makedirs(os.path.join(D, p['slug']), exist_ok=True)
-        open(os.path.join(D, p['slug'], 'index.html'), 'w', encoding='utf-8').write(static_html(p, '../assets'))
-    links = ''.join('<a class="card hov" style="text-decoration:none" href="%s/"><span class="eb">/%s/</span><h3 style="margin:0">%s</h3></a>' % (p['slug'], p['slug'], p['title_en'].split(' · ')[0]) for p in PAGES)
-    idx = {'title_en': 'THE FACES Ubud · landing drafts', 'desc': 'Drafts', 'body': '<div id="tful" data-page="index"><section class="sec"><div class="c"><span class="eb">Drafts</span><h2>THE FACES Ubud · 4 landings</h2><div class="g4">%s</div></div></section></div>' % links}
-    open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(static_html(idx, 'assets'))
+    for slug, by in PAGES.items():
+        for l, p in by.items():
+            d = os.path.join(D, slug) if l == 'en' else os.path.join(D, slug, l)
+            base = '../assets' if l == 'en' else '../../assets'
+            up = '' if l == 'en' else '../'
+            href = lambda x, up=up: (up or './') if x == 'en' else up + x + '/'
+            body = p['body'].replace(A, base).replace('%%LANGSEL%%', langsel(l, href))
+            os.makedirs(d, exist_ok=True)
+            html = ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                    '<meta name="robots" content="noindex,nofollow"><title>%s</title><meta name="description" content="%s">%s'
+                    '<link rel="stylesheet" href="%s/site.css"></head><body class="tful-body">%s<script src="%s/app.js"></script></body></html>') % (
+                l, ' dir="rtl"' if l == 'ar' else '', p['title'], p['desc'].replace('"', '&quot;'), font_links(l), base, body, base)
+            open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
+    links = ''.join('<a class="card hov" style="text-decoration:none" href="%s/"><span class="eb">/%s/</span><h3 style="margin:0">%s</h3><p class="small">%s</p></a>' % (
+        s_, s_, by['en']['title'].split(' · ')[0], ' · '.join('<a href="%s/%s">%s</a>' % (s_, '' if l == 'en' else l + '/', l.upper()) for l in LANGS)) for s_, by in PAGES.items())
+    html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
+            '<title>THE FACES Ubud · landing drafts</title>%s<link rel="stylesheet" href="assets/site.css"></head><body class="tful-body"><div id="tful" data-page="index">'
+            '<section class="sec"><div class="c"><span class="eb">Drafts · 10 languages</span><h2>THE FACES Ubud · 4 landings</h2><div class="g4">%s</div></div></section></div></body></html>') % (FONTS, links)
+    open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(html)
 
 
 def build_plugin():
@@ -698,14 +754,18 @@ def build_plugin():
         shutil.rmtree(PLUG)
     os.makedirs(os.path.join(PLUG, 'pages'))
     shutil.copytree(os.path.join(D, 'assets'), os.path.join(PLUG, 'assets'))
-    meta = {}
-    for p in PAGES:
-        open(os.path.join(PLUG, 'pages', p['slug'] + '.html'), 'w', encoding='utf-8').write(p['body'])
-        meta[p['slug']] = {'title_en': p['title_en'], 'title_ru': p['title_ru'], 'desc': p['desc']}
+    meta = {'langs': LANGS, 'names': LANG_NAMES, 'fonts': EXTRA_FONT, 'pages': {}}
+    for slug, by in PAGES.items():
+        meta['pages'][slug] = {}
+        for l, p in by.items():
+            open(os.path.join(PLUG, 'pages', '%s.%s.html' % (slug, l)), 'w', encoding='utf-8').write(p['body'])
+            meta['pages'][slug][l] = {'title': p['title'], 'desc': p['desc']}
     json.dump(meta, open(os.path.join(PLUG, 'pages', 'pages.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     shutil.copy(os.path.join(D, 'plugin-src', 'thefaces-ubud-landings.php'), PLUG)
     shutil.copy(os.path.join(D, 'plugin-src', 'readme.txt'), PLUG)
     z = os.path.join(PLUG, '..', 'thefaces-ubud-landings.zip')
+    if os.path.exists(z):
+        os.remove(z)
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for r, _, fs in os.walk(PLUG):
             for f in fs:
@@ -715,11 +775,21 @@ def build_plugin():
 
 
 if __name__ == '__main__':
-    lifestyle()
-    investor()
-    operating()
-    family()
+    import sys
+    if 'strings' in sys.argv:   # dump the English source strings for translators
+        global_cur = CUR
+        lifestyle(); investor(); operating(); family()
+        os.makedirs(os.path.join(D, 'i18n'), exist_ok=True)
+        json.dump(SEEN, open(os.path.join(D, 'i18n', 'strings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        print(len(SEEN), 'strings')
+        raise SystemExit
+    load_tr()
+    missing = {l: [x for x in SEEN if x not in TR.get(l, {})] for l in TR}
+    render_all()
     build_static()
     if os.path.exists(os.path.join(D, 'plugin-src', 'thefaces-ubud-landings.php')):
         build_plugin()
+    for l in LANGS:
+        if l not in ('en', 'ru') and l not in TR:
+            print('WARNING: no translation file for', l, '(falls back to English)')
     print('ok')

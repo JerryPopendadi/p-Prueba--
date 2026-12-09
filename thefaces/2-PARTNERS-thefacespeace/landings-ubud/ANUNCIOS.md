@@ -8,7 +8,9 @@ Cada anuncio enlaza **solo** a su landing. Las URL llevan UTM propias: `utm_cont
 | Google Search | `google` | `cpc` |
 | YouTube | `youtube` | `video` |
 
-Plantilla: `https://thefacespeace.com/<ruta>/?utm_source=meta&utm_medium=paid_social&utm_campaign=<landing>&utm_content=<anuncio>&lang=<en|ru>`
+Plantilla: `https://thefacespeace.com/<ruta>/?lang=<idioma>&utm_source=meta&utm_medium=paid_social&utm_campaign=<landing>&utm_content=<anuncio>`
+
+Idiomas: `en` (sin parámetro), `es`, `ru`, `uk`, `ar`, `zh`, `ja`, `th`, `fr`, `de`. Cada anuncio en ruso lleva `lang=ru`. Si haces el anuncio en otro idioma, cambia `lang`.
 
 > **Antes de lanzar.** Estos textos son los del briefing. Algunos dicen *investment* o *investor*, y las reglas de la cuenta (`EMERGENCIAS.md` §7 y §8) recomiendan evitar esas palabras porque Google y Meta las tratan como servicios financieros. Si un anuncio se rechaza, usa la variante sin esa palabra que va debajo de cada tabla. En Meta, la campaña va en la categoría especial «Servicios financieros». No se lanza nada hasta tener la validación financiera, la legal y la del canal de contacto.
 

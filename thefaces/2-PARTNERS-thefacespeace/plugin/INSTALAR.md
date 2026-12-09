@@ -2,7 +2,14 @@
 
 Archivo que se sube: **`thefaces-ubud-landings.zip`**, en esta carpeta.
 
-Crea estas cuatro páginas, en inglés por defecto y con el botón EN/RU:
+Crea estas cuatro páginas en **10 idiomas**: inglés (por defecto), español, ruso, ucraniano, árabe, chino, japonés, tailandés, francés y alemán.
+
+- Cada idioma tiene su propia dirección: `?lang=es`, `?lang=ru`, `?lang=ar`, etc.
+- El selector de arriba cambia de idioma.
+- En la primera visita se abre en el idioma del móvil del visitante.
+- Google ve cada idioma por separado gracias a las etiquetas `hreflang`.
+
+Las cuatro páginas son:
 
 - `thefacespeace.com/ubud-lifestyle/`
 - `thefacespeace.com/ubud-investor/`
@@ -37,7 +44,7 @@ Pulsa **Guardar cambios**.
 
 1. En la misma pantalla de ajustes hay enlaces a las 4 páginas: ábrelas.
 2. Si alguna dice «Página no encontrada», ve a **Ajustes → Enlaces permanentes** y pulsa **Guardar**, sin cambiar nada. Vuelve a abrirla.
-3. Prueba el botón **RU**, mueve el simulador y abre las páginas en el móvil.
+3. Prueba el selector de idioma (sobre todo العربية, que va de derecha a izquierda, y 中文), mueve el simulador y abre las páginas en el móvil.
 4. Abajo, en el formulario, debe aparecer el formulario de Forminator, con los campos de siempre. Si no aparece en unos 10 segundos, las páginas muestran un formulario más sencillo que prepara el mensaje para email o WhatsApp. Eso significa que el fragmento de WPCode no está activo: activa **Print the form**.
 
 ## 4 · Comprobar la conversión (una vez, con Tag Assistant)
