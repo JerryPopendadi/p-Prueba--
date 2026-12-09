@@ -74,13 +74,15 @@ def badge(s):
 
 # ---------------------------------------------------------------- shared blocks
 
-DISCLAIMER = t(
+def DISCLAIMER_F():
+    return t(
     'Information only. Not a public offer and not an offer of securities. Simulator figures are editable assumptions, not forecasts or reported results. '
     'Profit varies, distributions can be zero and capital can be lost. Terms are set only in a signed agreement after due diligence and only where permitted by the applicable law.',
     'Только для информации. Не публичная оферта и не предложение ценных бумаг. Цифры в калькуляторе — редактируемые допущения, а не прогноз и не отчётные данные. '
     'Прибыль меняется, выплаты могут быть нулевыми, капитал может быть потерян. Условия фиксируются только в подписанном соглашении после проверки и только там, где это допускает применимое право.', 'p', 'tiny')
 
-SRC_OFFICIAL = t('Source: THE FACES Ubud offer page (thefacespeace.com) and salon page (thefacesbali.com), as published. Not independently verified.',
+def SRC_OFFICIAL_F():
+    return t('Source: THE FACES Ubud offer page (thefacespeace.com) and salon page (thefacesbali.com), as published. Not independently verified.',
                  'Источник: страница предложения THE FACES Ubud (thefacespeace.com) и страница салона (thefacesbali.com), как опубликовано. Независимо не проверялось.', 'span', 'src')
 
 
@@ -103,7 +105,7 @@ def foot(sticky_en, sticky_ru, target):
             '<a class="btn tg" href="https://t.me/thefaces2025" data-cta="sticky_telegram" target="_blank" rel="noopener">%s<span>Telegram</span></a><a class="btn" href="#%s" data-cta="sticky">%s</a></div>'
             '<div class="float"><a href="https://wa.me/6282147087927" data-wa data-cta="float_whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">%s</a>'
             '<a href="https://t.me/thefaces2025" data-cta="float_telegram" target="_blank" rel="noopener" aria-label="Telegram" class="t">%s</a></div>') % (
-        A, DISCLAIMER,
+        A, DISCLAIMER_F(),
         t('Market references are seller listings reviewed on 9 December 2026; IDR converted at an assumed 16,000 IDR/USD. Photos and video: THE FACES Ubud.',
           'Рыночные ориентиры — объявления продавцов, просмотренные 9 декабря 2026 г.; пересчёт по допущению 16 000 IDR/USD. Фото и видео: THE FACES Ubud.'),
         WA_SVG, TG_SVG, target, tt('Request', ''), WA_SVG.replace('"16"', '"26"'), TG_SVG.replace('"16"', '"24"'))
@@ -113,7 +115,8 @@ def kpis(items, light=False):
     return '<div class="kpis">%s</div>' % ''.join('<div><b>%s</b>%s</div>' % (v, t(en, ru)) for v, en, ru in items)
 
 
-KPI_BASE = [('USD 300,000', 'proposed entry price (published)', 'предлагаемая цена входа'),
+def KPI_BASE_F():
+    return [('USD 300,000', 'proposed entry price (published)', 'предлагаемая цена входа'),
             ('≤ 49%', 'of the shares', 'акций'),
             ('≈ 169 m²', 'two floors, equipped', 'два этажа, с оборудованием'),
             (t('~3 yrs', '~3 года'), 'operating in Ubud', 'работы в Убуде'),
@@ -123,7 +126,7 @@ KPI_BASE = [('USD 300,000', 'proposed entry price (published)', 'предлаг�
 def facts_note():
     return '<p class="tiny" style="margin-top:14px">%s %s</p>' % (
         t('The ~3 years refer to this Ubud location; 2013 refers to the founders’ track record in Bali.',
-          '«~3 года» — возраст салона в Убуде; 2013 — опыт основателей на Бали.'), SRC_OFFICIAL)
+          '«~3 года» — возраст салона в Убуде; 2013 — опыт основателей на Бали.'), SRC_OFFICIAL_F())
 
 
 def gallery(items):
@@ -131,9 +134,27 @@ def gallery(items):
 
 
 GAL = [('tea-room.jpg', 'Tea and ritual room', 'Tea ritual room', 'Чайная комната'),
+       ('reel-teas.jpg', 'Guest with five-element teas', 'Five-element teas', 'Чаи пяти стихий'),
+       ('reel-massage.jpg', 'Face treatment', 'Signature treatments', 'Авторские процедуры'),
        ('lounge-gold.jpg', 'Lounge', 'Lounge', 'Лаунж'),
-       ('tea-room-wide.jpg', 'Welcome room', 'Welcome room', 'Зона приёма'),
-       ('massage.jpg', 'Massage', 'Treatments', 'Процедуры')]
+       ('reel-therapist.jpg', 'Therapist at work', 'Trained team', 'Обученная команда'),
+       ('reel-reception.jpg', 'Reception', 'Reception', 'Ресепшн'),
+       ('ritual-water.jpg', 'Flower water ritual', 'Welcome ritual', 'Ритуал встречи'),
+       ('ubud-aerial.jpg', 'Ubud from above', 'Ubud, Bali', 'Убуд, Бали')]
+
+
+def media():
+    ru = CUR in ('ru', 'uk')
+    yt = 'uaOdDmGgYvE' if ru else 'M43ffm_eK9o'
+    fl = 'ru' if ru else 'en'
+    return ('<div class="media rv">'
+            '<figure><button type="button" class="yt" data-yt="%s" aria-label="%s">'
+            '<img src="%s/img/founders.jpg" alt="Anna and Evgenii Dubinin" loading="lazy"><span class="play" aria-hidden="true"></span></button>'
+            '<figcaption>%s</figcaption></figure>'
+            '<figure><video controls playsinline preload="none" poster="%s/img/film-%s.jpg" src="%s/video/film-%s.mp4"></video>'
+            '<figcaption>%s</figcaption></figure></div>') % (
+        yt, tt('Play video', 'Смотреть видео'), A, t('The founders tell the story of THE FACES (YouTube)', 'Основатели рассказывают о THE FACES (YouTube)'),
+        A, fl, A, fl, t('Short film: a spa that already works', 'Короткий фильм: спа, который уже работает'))
 
 
 def video_tour(en, ru):
@@ -195,7 +216,7 @@ def terms_table():
     ]
     tr = ''.join('<tr><td data-h="">%s</td><td class="n" data-h="">%s</td><td class="wide" data-h="">%s<div style="margin-top:6px">%s</div></td></tr>' % (a, b, c, badge(s)) for a, b, c, s in rows)
     return ('<div class="tw rv"><table class="stack"><thead><tr><th>%s</th><th class="n">%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table></div>%s'
-            % (t('Term', 'Условие'), t('Published', 'Опубликовано'), t('Note', 'Комментарий'), tr, SRC_OFFICIAL))
+            % (t('Term', 'Условие'), t('Published', 'Опубликовано'), t('Note', 'Комментарий'), tr, SRC_OFFICIAL_F()))
 
 
 def implied():
@@ -475,7 +496,7 @@ def lifestyle():
           'Посмотрите, как THE FACES Ubud работает сегодня, что входит в предлагаемую долю и как рассчитывалась бы доля прибыли.', 'p', 'lead'),
         t('Explore the Ubud opportunity', 'Узнать о возможности в Убуде'), call_btn('btn ow') + chat_btns(),
         t('Open and operating', 'Открыт и работает'), t('Visit before you decide', 'Можно приехать до решения'), t('Run day to day by THE FACES', 'Ежедневно управляет THE FACES'),
-        video_tour('16-second tour · THE FACES Ubud', 'Тур за 16 секунд · THE FACES Ubud'), kpis(KPI_BASE))
+        video_tour('16-second tour · THE FACES Ubud', 'Тур за 16 секунд · THE FACES Ubud'), kpis(KPI_BASE_F()))
     h += snav([('today', 'Today', 'Сегодня'), ('skip', 'What you skip', 'Что не нужно'), ('keep', 'Your decisions', 'Ваши решения'),
                ('model', 'Model', 'Модель'), ('founders', 'Founders', 'Основатели'), ('faq', 'FAQ', 'Вопросы'), ('contact', 'Visit or call', 'Визит / звонок')])
     h += illus()
@@ -513,7 +534,7 @@ def lifestyle():
         t('Three example months. Change any figure and see how a slower month changes the result. These are assumptions, not reported results.',
           'Три примерных месяца. Измените любую цифру и посмотрите, как более слабый месяц меняет результат. Это допущения, а не отчётные данные.', 'p', 'lead'),
         simulator('short', 'sim-life'), t('A payout is not designed to cover living costs, and a stake does not give residency or a visa.', 'Выплата не рассчитана на покрытие расходов на жизнь, а доля не даёт резидентства или визы.'))
-    h += '<section class="sec" id="founders"><div class="c">%s%s</div></section>' % (founders(), steps())
+    h += '<section class="sec" id="founders"><div class="c">%s%s%s</div></section>' % (founders(), media(), steps())
     h += '<section class="sec alt" id="faq"><div class="c">%s%s%s</div></section>' % (eb('Questions', 'Вопросы'), t('Before you write to us', 'Прежде чем написать', 'h2'), faq(FAQ_COMMON))
     h += ('<section class="sec dark" id="contact"><div class="c g2" style="align-items:start"><div class="rv">%s%s%s<ul class="ticks" style="margin-top:20px">%s</ul><div class="acts">%s</div></div>%s</div></section>') % (
         eb('05 · Visit or call', '05 · Визит или звонок'), t('Come as a guest. Or start with a private call.', 'Приезжайте как гость. Или начните с личного звонка.', 'h2'),
@@ -550,9 +571,10 @@ def investor():
     h += illus()
     h += ('<section class="sec" id="scope"><div class="c">%s%s<div class="g2" style="align-items:start;margin-top:26px"><div>%s</div><div>%s<div class="g4 keep" style="margin-top:22px">%s</div>%s</div></div></div></section>') % (
         eb('01 · Price, scope and rights', '01 · Цена, объём и права'), t('What USD 300,000 buys, as published.', 'Что покупают 300 000 USD — по опубликованным данным.', 'h2'),
-        terms_table(), implied(), ''.join('<div class="stat"><b>%s</b>%s</div>' % (v, t(en, ru)) for v, en, ru in KPI_BASE[2:] + [('Kedewatan', 'Ubud, Bali', 'Убуд, Бали')]), facts_note())
-    h += ('<section class="sec alt" id="test"><div class="c"><div class="rv">%s<h2>Bali market comparison</h2>%s</div><div style="margin-bottom:26px">%s<div style="margin-top:30px">%s</div></div>%s</div></section>') % (
+        terms_table(), implied(), ''.join('<div class="stat"><b>%s</b>%s</div>' % (v, t(en, ru)) for v, en, ru in KPI_BASE_F()[2:] + [('Kedewatan', 'Ubud, Bali', 'Убуд, Бали')]), facts_note())
+    h += ('<section class="sec alt" id="test"><div class="c"><div class="rv">%s%s%s</div><div style="margin-bottom:26px">%s<div style="margin-top:30px">%s</div></div>%s</div></section>') % (
         eb('02 · Market', '02 · Рынок'),
+        t('Bali market comparison', 'Сравнение с рынком Бали', 'h2'),
         t('Similar entry prices can buy very different things: 100% of a newer salon, a business with a second line, or a minority stake in an operating spa whose brand and management stay with the founders.',
           'Похожая цена входа может покупать очень разное: 100% молодого салона, бизнес со вторым направлением или миноритарную долю в работающем спа, где бренд и управление остаются у основателей.', 'p', 'lead'),
         comp_chart(), '<h3 class="rv">%s</h3>%s' % (t('Price test with the two closest listings', 'Проверка цены по двум ближайшим объявлениям'), price_test()), comparison())
@@ -576,7 +598,7 @@ def investor():
         ''.join(t(a, b, 'li') for a, b in docs[:5]), ''.join(t(a, b, 'li') for a, b in docs[5:]),
         t('We have not reviewed these documents ourselves and make no statement about profitability.', 'Мы сами эти документы не проверяли и не делаем заявлений о прибыльности.', 'p', 'note'),
         form(pid, 'Request the financial pack', 'Запрос финансового пакета', 'We send the NDA first, then the documents.', 'Сначала мы отправим NDA, затем документы.', 'Request the pack', 'Запросить пакет'), steps())
-    h += '<section class="sec" id="faq"><div class="c">%s%s%s</div></section>' % (founders(), '<div style="height:40px"></div>', faq(FAQ_COMMON))
+    h += '<section class="sec" id="faq"><div class="c">%s%s%s</div></section>' % (founders() + media(), '<div style="height:40px"></div>', faq(FAQ_COMMON))
     h += foot('Request the financial pack', 'Запросить пакет', 'pack')
     page(pid, ten, tru, 'The proposed USD 300,000 entry price, the implied equity value and the profit needed to support it.', 'Предлагаемая цена входа 300 000 USD, подразумеваемая стоимость капитала и прибыль, нужная для её обоснования.', wrap(pid, ten, tru, h))
 
@@ -595,7 +617,7 @@ def operating():
         t('Team', 'Команда'), t('runs the spa every day', 'управляет спа каждый день', 'p', 'small'), t('Monthly report', 'Ежемесячный отчёт'), t('sales, costs, profit', 'продажи, расходы, прибыль', 'p', 'small'),
         t('Partner', 'Партнёр'), t('reviews, votes, receives', 'изучает, голосует, получает', 'p', 'small'),
         '<a class="btn l" href="#contact" data-cta="hero">%s <span class="ar">→</span></a>' % t('Discuss the investor role', 'Обсудить роль партнёра'),
-        ('<a class="btn ow" href="#gov" data-cta="hero_gov">%s</a>' % t('See the governance questions', 'Вопросы управления')) + chat_btns(), kpis(KPI_BASE))
+        ('<a class="btn ow" href="#gov" data-cta="hero_gov">%s</a>' % t('See the governance questions', 'Вопросы управления')) + chat_btns(), kpis(KPI_BASE_F()))
     h += snav([('team', 'Team', 'Команда'), ('gov', 'Who decides', 'Кто решает'), ('report', 'Reporting', 'Отчётность'), ('model', 'Payouts', 'Выплаты'),
                ('faq', 'FAQ', 'Вопросы'), ('contact', 'Private call', 'Звонок')])
     h += illus()
@@ -605,7 +627,7 @@ def operating():
         eb('01 · Team and daily operations', '01 · Команда и ежедневная работа'), t('The team runs the spa. That is the core of the proposal.', 'Спа управляет команда. Это суть предложения.', 'h2'),
         t('The founders keep the brand and the management. The team in Ubud handles the daily work:', 'Бренд и управление остаются у основателей. Команда в Убуде ведёт ежедневную работу:', 'p'),
         ''.join(t(a, b, 'li') for a, b in ops), img('tea-room-wide.jpg', 'Welcome room', 'Welcome room', 'Зона приёма'),
-        img('face-massage.jpg', 'Face massage', 'Treatments', 'Процедуры'), img('brand-towel.jpg', 'THE FACES', 'Brand standards', 'Стандарты бренда'), founders())
+        img('face-massage.jpg', 'Face massage', 'Treatments', 'Процедуры'), img('brand-towel.jpg', 'THE FACES', 'Brand standards', 'Стандарты бренда'), founders() + media())
     gov = [('Daily operations', 'Ежедневная работа', 'pub', 'Run by THE FACES', 'Ведёт THE FACES'),
            ('Annual budget and large spending', 'Годовой бюджет и крупные расходы', 'agr', 'Who approves, above which amount', 'Кто утверждает и с какой суммы'),
            ('Hiring of key managers', 'Найм ключевых менеджеров', 'agr', 'Information or approval right', 'Право на информацию или на согласие'),
@@ -664,7 +686,7 @@ def family():
         t('You receive', 'Вы получаете'), t('Monthly report; monthly share of profit, subject to performance and the agreement', 'Ежемесячный отчёт; ежемесячная доля прибыли — по результатам и соглашению'),
         t('Track record', 'Опыт'), t('~3 years in Ubud; founders in Bali since 2013', '~3 года в Убуде; основатели на Бали с 2013 г.'),
         t('Before deciding', 'До решения'), t('Visit, NDA, accounts, lease, company documents, your lawyer', 'Визит, NDA, отчётность, аренда, документы компании, ваш юрист'),
-        t('Print or save as PDF', 'Печать или PDF'), t('Share with family', 'Поделиться с семьёй'), SRC_OFFICIAL)
+        t('Print or save as PDF', 'Печать или PDF'), t('Share with family', 'Поделиться с семьёй'), SRC_OFFICIAL_F())
     h += ('<section class="hero light"><div class="c in"><div class="g2" style="align-items:center"><div>%s%s%s<div class="acts">%s%s</div>%s</div>%s</div></div></section>') % (
         eb('THE FACES Ubud · for couples and families', 'THE FACES Ubud · для пар и семей'),
         t('An Ubud business investment you can evaluate together.', 'Бизнес в Убуде, который можно оценить вместе.', 'h1'),
@@ -704,9 +726,10 @@ def family():
                '<div class="row" style="display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:8px;font-size:13px"><span>%s</span><b style="text-align:right">%s</b></div></div>') % (
             f, eb(a, ar), t(b, br), p, t(d, dr), t('Operated by a team for you', 'Управляет команда'), t(op, opr), t('You run it yourself', 'Управляете сами'), t(you, your),
             t('Cash-flow evidence', 'Подтверждение потока'), t(e, er))
-    h += ('<section class="sec" id="compare"><div class="c"><div class="rv">%s<h2>Bali market comparison</h2>%s</div><div class="g3" style="margin-top:22px">%s</div>'
+    h += ('<section class="sec" id="compare"><div class="c"><div class="rv">%s%s%s</div><div class="g3" style="margin-top:22px">%s</div>'
           '<details class="more"><summary>%s</summary><div style="margin-top:16px" class="g2">%s<div></div></div><div style="margin-top:16px">%s</div></details></div></section>') % (
         eb('02 · Three ways to place capital in Bali', '02 · Три способа вложить капитал на Бали'),
+        t('Bali market comparison', 'Сравнение с рынком Бали', 'h2'),
         t('Similar money, different rights. Compare the cost, the cash-flow evidence and the questions to ask.', 'Похожие суммы, разные права. Сравните стоимость, подтверждение денежного потока и вопросы.', 'p', 'lead'),
         ch, t('See all six market references and the price-to-profit chart', 'Все шесть ориентиров и график цена/прибыль'), comp_chart(), comparison())
     h += ('<section class="sec alt" id="model"><div class="c"><div class="rv">%s%s%s</div>%s<div class="g2" style="margin-top:30px;align-items:start">'
@@ -724,7 +747,7 @@ def family():
         eb('04 · See it together', '04 · Посмотрите вместе'), t('A place your family can walk into.', 'Место, куда ваша семья может прийти.', 'h2'),
         t('Book a treatment together, meet the team and see the rooms. Then decide with the accounts in front of you.',
           'Запишитесь на процедуру вместе, познакомьтесь с командой и посмотрите кабинеты. А решение принимайте, держа перед глазами отчётность.', 'p', 'lead'),
-        video_tour('THE FACES Ubud', 'THE FACES Ubud'), gallery(GAL), founders())
+        video_tour('THE FACES Ubud', 'THE FACES Ubud'), gallery(GAL), founders() + media())
     qs = [('Who in our family will hold the stake?', 'Кто в нашей семье будет владельцем доли?'), ('What do we see every month?', 'Что мы будем видеть каждый месяц?'),
           ('What do we vote on?', 'По каким вопросам мы голосуем?'), ('How much is kept as reserves?', 'Сколько остаётся в резерве?'),
           ('What if we need the money back?', 'Что, если нам понадобятся деньги?'), ('What if the spa needs more capital?', 'Что, если спа понадобится капитал?')]

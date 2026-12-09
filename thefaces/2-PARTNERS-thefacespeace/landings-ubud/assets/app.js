@@ -341,6 +341,16 @@
     links.forEach(function (a) { var s = document.getElementById(a.getAttribute('href').slice(1)); if (s) so.observe(s); });
     var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.25 });
     $$('video[data-auto]').forEach(function (v) { vo.observe(v); });
+    $$('.yt[data-yt]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1' + String.fromCharCode(38) + 'rel=0';
+        f.title = btn.getAttribute('aria-label') || 'Video';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture';
+        f.allowFullscreen = true;
+        btn.parentNode.replaceChild(f, btn);
+      });
+    });
   } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
   calcAll();
