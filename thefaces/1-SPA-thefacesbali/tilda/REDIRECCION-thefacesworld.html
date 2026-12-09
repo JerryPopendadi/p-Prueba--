@@ -1,0 +1,39 @@
+<!--
+  THE FACES · Redirección de thefacesworld.com (Tilda) a thefacesbali.com
+  Para cuando no se puede cambiar el dominio de sitio (sin 301 de servidor).
+
+  DÓNDE PEGARLO (una sola vez, vale para todas las páginas):
+  Tilda → proyecto thefacesworld.com → Configuración del sitio → Más
+  → «Código HTML para insertar en HEAD» → pegar TODO este bloque → Guardar
+  → Publicar todas las páginas.
+
+  Qué hace:
+  - Cada página antigua manda al visitante y a Google a su página nueva equivalente.
+  - Conserva utm_*, gclid y fbclid.
+  - Google trata esta redirección inmediata como un traslado: con el tiempo deja de mostrar la antigua.
+  Para deshacerlo: borrar este bloque y volver a publicar.
+-->
+<script>
+(function () {
+  var NEW = 'https://thefacesbali.com';
+  var map = {
+    '': '/',
+    'prices': '/menu/',
+    'certificate': '/certificates/',
+    'page64689419.html': '/head-spa/',
+    'page64689801.html': '/face-massage/',
+    'page64689905.html': '/body-massage/',
+    'page64689967.html': '/five-elements/',
+    'page64690089.html': '/skin-care/'
+  };
+  var path = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  var target = NEW + (map.hasOwnProperty(path) ? map[path] : '/');
+  var keep = [];
+  location.search.replace(/^\?/, '').split('&').forEach(function (kv) {
+    if (/^(utm_[a-z]+|gclid|fbclid)=/i.test(kv)) keep.push(kv);
+  });
+  if (keep.length) target += '?' + keep.join('&');
+  location.replace(target);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://thefacesbali.com/"></noscript>
