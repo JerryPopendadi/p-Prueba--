@@ -1,0 +1,64 @@
+# Instalar las 4 landings de Ubud en thefacespeace.com (unos 10 minutos)
+
+Archivo que se sube: **`thefaces-ubud-landings.zip`**, en esta carpeta.
+
+Crea estas cuatro páginas, en inglés por defecto y con el botón EN/RU:
+
+- `thefacespeace.com/ubud-lifestyle/`
+- `thefacespeace.com/ubud-investor/`
+- `thefacespeace.com/ubud-operating-partner/`
+- `thefacespeace.com/ubud-family/`
+
+No toca ninguna otra página, ni el formulario Forminator 703, ni el tema. Si desactivas el plugin, las cuatro páginas desaparecen y todo lo demás queda igual.
+
+---
+
+## 1 · Subir el plugin
+
+1. Entra en el escritorio de WordPress (`thefacespeace.com/wp-admin`).
+2. Ve a **Plugins → Añadir nuevo → Subir plugin**.
+3. Elige `thefaces-ubud-landings.zip` y pulsa **Instalar ahora**, luego **Activar**.
+
+## 2 · Ajustes (Ajustes → THE FACES Ubud)
+
+| Campo | Qué poner |
+|---|---|
+| **Leads** | «Forminator form» (recomendado). El formulario de las páginas es el 703 de siempre. |
+| **Forminator form ID** | `703` (ya viene puesto). |
+| **Print the form** | **Sin marcar.** El formulario lo carga el fragmento de WPCode «form 703 site-wide». Márcalo solo si ese fragmento está desactivado. |
+| **Booking link** | El enlace de la agenda de llamadas con los fundadores. Si lo dejas vacío, el botón «Book a private call» abre WhatsApp. |
+| **Google Ads conversion** | **Vacío al principio.** Mira el paso 4. |
+| **Hide from Google** | **Marcado**, hasta que el abogado dé el visto bueno. |
+| **Draft banner** | **Marcado** mientras se revisan. Desmárcalo para publicar. |
+
+Pulsa **Guardar cambios**.
+
+## 3 · Comprobar las páginas
+
+1. En la misma pantalla de ajustes hay enlaces a las 4 páginas: ábrelas.
+2. Si alguna dice «Página no encontrada», ve a **Ajustes → Enlaces permanentes** y pulsa **Guardar**, sin cambiar nada. Vuelve a abrirla.
+3. Prueba el botón **RU**, mueve el simulador y abre las páginas en el móvil.
+4. Abajo, en el formulario, debe aparecer el formulario de Forminator, con los campos de siempre. Si no aparece en unos 10 segundos, las páginas muestran un formulario más sencillo que prepara el mensaje para email o WhatsApp. Eso significa que el fragmento de WPCode no está activo: activa **Print the form**.
+
+## 4 · Comprobar la conversión (una vez, con Tag Assistant)
+
+1. Abre [tagassistant.google.com](https://tagassistant.google.com) y conéctalo a `thefacespeace.com/ubud-investor/`.
+2. Envía el formulario con tus datos.
+3. Tienen que aparecer los eventos **`generate_lead`** y **`lead_submit`**.
+4. **Si también aparece la conversión de Google Ads**, no hagas nada más.
+5. **Si no aparece**, pega en **Google Ads conversion** la misma etiqueta que usan las demás páginas (`AW-…/…`) y repite la prueba. Solo se envía cuando Forminator confirma el envío.
+6. Borra el lead de prueba de la hoja.
+
+## 5 · Publicar (después de la validación legal y financiera)
+
+1. Desmarca **Hide from Google** y **Draft banner**.
+2. Pon en los anuncios las URL con UTM de `landings-ubud/ANUNCIOS.md`.
+
+## Cambiar textos o fotos más adelante
+
+Pídeme el cambio en el chat de PARTNERS. Te paso un `.zip` nuevo con el mismo nombre. Lo subes en **Plugins → Añadir nuevo → Subir plugin**, eliges «Reemplazar el actual» y los ajustes se mantienen.
+
+## Si algo va mal
+
+- **Desaparece el diseño o se ve raro:** vacía la caché (plugin de caché o Cloudflare) y prueba en incógnito.
+- **Cualquier otro problema:** **Plugins → THE FACES · Ubud landings → Desactivar**. Las 4 páginas dejan de existir y el resto de la web no cambia.

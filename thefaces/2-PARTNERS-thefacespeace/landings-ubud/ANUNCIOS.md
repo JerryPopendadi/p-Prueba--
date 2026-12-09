@@ -101,7 +101,7 @@ Todos los eventos se envían a `dataLayer`; GTM decide adónde van, así no se d
 | `cta_click` | Clic en cualquier botón con `data-cta` (parámetro `cta`) o en «Book a private call» (`cta=call`) | Interés |
 | `simulator_use` | Primer cambio en el simulador o primer preset, una vez por página | Interés cualificado |
 | `lead_start` | Primer foco en el formulario | Embudo |
-| `lead_submit` | **Solo** cuando el destino aprobado (`leadEndpoint` en `assets/app.js`) responde OK. Ahora está vacío, así que **no se lanza**: el formulario prepara el mensaje para email, WhatsApp o copiar. | Conversión principal |
+| `lead_submit` (+ `generate_lead`) | **Solo** cuando Forminator 703 confirma el envío (plugin en modo «Forminator form»). En la vista previa sin WordPress no se lanza: el formulario prepara el mensaje para email, WhatsApp o copiar. | Conversión principal |
 | `call_booked` | **No se puede lanzar desde la página.** Hay que tomarlo de la confirmación del calendario (página de gracias con la etiqueta o conteo manual en la hoja de leads). | Conversión de negocio |
 
 Qué evaluar: **coste por contacto cualificado** (`lead_submit` con horizonte de 0 a 12 meses) y **coste por llamada agendada** (`call_booked`), además del CPC y el CTR.

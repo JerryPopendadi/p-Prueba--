@@ -1,28 +1,35 @@
-/* THE FACES PARTNERS · Ubud landings · language, simulator, lead form and tracking.
-   Events go to window.dataLayer only (GTM decides where they are sent), so nothing is counted twice.
-   cta_click · simulator_use · lead_start · lead_submit · call_booked  (see TRACKING in the delivery notes) */
+/* THE FACES PARTNERS · Ubud landings v2 · language, simulator + charts, lead form (Forminator 703 or prepared message), tracking, UX.
+   Events go to window.dataLayer: cta_click · simulator_use · lead_start · lead_submit · call_booked (see ANUNCIOS.md).
+   In the WordPress plugin, settings arrive in window.TFUL_CFG. */
 (function () {
   'use strict';
+  document.documentElement.classList.add('tful-js');
   var CFG = {
     email: 'info@thefacespeace.com',
     whatsapp: '6282147087927',
-    // Approved endpoint for leads (e.g. a Forminator / Apps Script URL). Empty = no automatic sending:
-    // the form prepares the message for e-mail, WhatsApp or copy, and lead_submit is NOT fired.
-    leadEndpoint: '',
-    // Booking page for the call with the founders. Empty = the call buttons open WhatsApp instead.
-    calendarUrl: ''
+    leadMode: 'prepare',          // 'forminator' = use Forminator form 703 (WordPress); 'prepare' = message for e-mail / WhatsApp / copy
+    forminatorId: 703,
+    hidden: { lead_id: 'hidden-1', language: 'hidden-2', placement: 'hidden-3', utm_source: 'hidden-4', utm_medium: 'hidden-5', utm_campaign: 'hidden-6', gclid: 'hidden-7', page: 'hidden-8' },
+    adsSendTo: '',                // Google Ads conversion label, only if the site does not already send it
+    calendarUrl: '',
+    leadEndpoint: ''
   };
-  var page = document.body.getAttribute('data-page') || '';
+  var ext = window.TFUL_CFG || {};
+  for (var k0 in ext) if (ext[k0] !== '' && ext[k0] != null) CFG[k0] = ext[k0];
+  var root = document.getElementById('tful');
+  if (!root) return;
+  var page = root.getAttribute('data-page') || '';
   var dl = window.dataLayer = window.dataLayer || [];
+  function $(s, c) { return (c || root).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); }
 
   /* ---------- UTMs ---------- */
   var utm = {};
   try { utm = JSON.parse(sessionStorage.getItem('tf_utm') || '{}'); } catch (e) {}
   var qs = new URLSearchParams(location.search);
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) {
-    if (qs.get(k)) utm[k] = qs.get(k);
-  });
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) { if (qs.get(k)) utm[k] = qs.get(k); });
   try { sessionStorage.setItem('tf_utm', JSON.stringify(utm)); } catch (e) {}
+  var lang = 'en';
   function track(ev, extra) {
     var o = { event: ev, landing: page, lang: lang };
     for (var k in utm) o[k] = utm[k];
@@ -31,175 +38,265 @@
   }
 
   /* ---------- language ---------- */
-  var lang = 'en';
   try { lang = localStorage.getItem('tf_lang') || 'en'; } catch (e) {}
   if (qs.get('lang') === 'ru' || qs.get('lang') === 'en') lang = qs.get('lang');
   function setLang(l) {
     lang = l;
     document.documentElement.lang = l;
     try { localStorage.setItem('tf_lang', l); } catch (e) {}
-    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
-    document.querySelectorAll('[data-ph-en]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + l); });
-    document.querySelectorAll('option[data-en]').forEach(function (o) { o.textContent = o.getAttribute('data-' + l); });
-    var t = document.querySelector('meta[name="title-' + l + '"]');
-    if (t) document.title = t.content;
+    $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
+    $$('[data-ph-en]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + l); });
+    $$('option[data-en]').forEach(function (o) { o.textContent = o.getAttribute('data-' + l); });
+    var t = root.getAttribute('data-title-' + l);
+    if (t) document.title = t;
     calcAll();
   }
-  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.l); }); });
+  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.l); }); });
 
   /* ---------- numbers ---------- */
   function nf(d) { return new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : 'en-US', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); }
   function usd(v) { return lang === 'ru' ? nf().format(Math.round(v)) + ' USD' : 'USD ' + nf().format(Math.round(v)); }
+  function usdK(v) { var a = Math.abs(v), s = v < 0 ? '−' : ''; return a >= 1000 ? s + (lang === 'ru' ? nf(1).format(a / 1000).replace(/,0$/, '') + ' тыс.' : '$' + nf(1).format(a / 1000).replace(/\.0$/, '') + 'k') : s + (lang === 'ru' ? nf().format(a) : '$' + nf().format(a)); }
   function idrM(v) { return lang === 'ru' ? nf(1).format(v) + ' млн IDR' : 'IDR ' + nf(1).format(v) + ' M'; }
-  function num(el) { var v = parseFloat(String(el.value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) ? v : 0; }
+  function num(el) { if (!el) return 0; var v = parseFloat(String(el.value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) ? v : 0; }
   var T = {
-    noCalc: { en: 'No calculation', ru: 'Без расчёта' },
-    years: { en: ' years', ru: ' лет' },
-    perMonth: { en: '/ month', ru: '/ мес.' }
+    noCalc: { en: 'No calculation', ru: 'Без расчёта' }, years: { en: ' years', ru: ' лет' }, perMonth: { en: '/ month', ru: '/ мес.' },
+    rev: { en: 'Revenue', ru: 'Выручка' }, costs: { en: 'Costs', ru: 'Расходы' }, dist: { en: 'Distributable', ru: 'Распределяемая' },
+    keep: { en: 'Reserves', ru: 'Резервы' }, others: { en: 'Other owners', ru: 'Др. владельцы' }, partner: { en: 'Partner', ru: 'Партнёр' },
+    avg: { en: 'average', ru: 'среднее' }, stress: { en: 'Stress: loss → payout 0', ru: 'Стресс: убыток → выплата 0' },
+    partnerShare: { en: 'Partner', ru: 'Партнёру' }, retained: { en: 'Retained / others', ru: 'Резерв / другие' }
   };
   function tx(k) { return T[k][lang]; }
-
-  /* ---------- simulator ---------- */
-  // partner payout = max(0, distributable profit × share distributed × economic right)
   function payout(p, ratio, right) { return Math.max(0, p * ratio * right); }
   function payback(price, annual) { return annual > 0 ? nf(1).format(price / annual) + tx('years') : tx('noCalc'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  /* ---------- charts (SVG) ---------- */
+  var C = { forest: '#263A30', forest2: '#405B4A', gold: '#B29A70', gold2: '#8C744A', line: '#DDDCD5', muted: '#5F665F', paper: '#F1EEE6', risk: '#9B3B2E' };
+  function bridge(svg, R, m, ratio, right) {
+    // waterfall: revenue → costs → distributable → reserves → other owners → partner
+    var D = R * m, keep = D * (1 - ratio), out = D * ratio, P = out * right, oth = out - P;
+    var steps = [
+      { l: tx('rev'), v: R, base: 0, c: C.forest2 },
+      { l: tx('costs'), v: R - D, base: D, c: C.line },
+      { l: tx('dist'), v: D, base: 0, c: C.forest },
+      { l: tx('keep'), v: keep, base: D - keep, c: C.line },
+      { l: tx('others'), v: oth, base: P, c: C.line },
+      { l: tx('partner'), v: P, base: 0, c: C.gold }
+    ];
+    var W = 640, H = 300, top = 26, bot = 46, n = steps.length, gw = W / n, bw = gw * 0.56, max = R || 1, sc = (H - top - bot) / max, s = '';
+    s += '<line x1="0" x2="' + W + '" y1="' + (H - bot) + '" y2="' + (H - bot) + '" stroke="' + C.line + '"/>';
+    steps.forEach(function (st, i) {
+      var x = i * gw + (gw - bw) / 2, h = Math.max(1, st.v * sc), y = H - bot - (st.base + st.v) * sc;
+      s += '<rect class="b" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + st.c + '"' + (st.c === C.line ? ' stroke="#c9c7be" stroke-dasharray="3 3"' : '') + '/>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (y - 8) + '" text-anchor="middle" font-size="13" font-weight="600" fill="' + (i === n - 1 ? C.gold2 : '#1C241F') + '">' + esc(usdK(i === 1 || i === 3 || i === 4 ? -st.v : st.v)) + '</text>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (H - bot + 20) + '" text-anchor="middle" font-size="12" fill="' + C.muted + '">' + esc(st.l) + '</text>';
+      if (i < n - 1) { var nx = (i + 1) * gw + (gw - bw) / 2, ly = H - bot - (i === 0 ? D : i === 1 ? D : i === 2 ? D - keep : i === 3 ? out : P) * sc; s += '<line x1="' + (x + bw) + '" x2="' + nx + '" y1="' + ly + '" y2="' + ly + '" stroke="#b9b7ae" stroke-dasharray="2 3"/>'; }
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = s;
+  }
+  function months(svg, vals, stress) {
+    var W = 640, H = 260, top = 24, bot = 34, left = 6, n = vals.length, gw = (W - left) / n, bw = gw * 0.62;
+    var max = Math.max(10000, Math.max.apply(null, vals)) * 1.1, sc = (H - top - bot) / max, s = '';
+    var avg = vals.reduce(function (a, b) { return a + b; }, 0) / n;
+    [0.25, 0.5, 0.75, 1].forEach(function (f) { var y = H - bot - max * f * sc; s += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#ecebe6"/>'; });
+    var mn = lang === 'ru' ? ['Я', 'Ф', 'М', 'А', 'М', 'И', 'И', 'А', 'С', 'О', 'Н', 'Д'] : ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    vals.forEach(function (v, i) {
+      var h = Math.max(stress ? 2 : 1, v * sc), x = left + i * gw + (gw - bw) / 2, y = H - bot - h;
+      s += '<rect class="b" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + (stress ? C.risk : v >= 10000 ? C.gold : v >= 8000 ? C.forest : C.forest2) + '"/>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="' + C.muted + '">' + mn[i] + '</text>';
+    });
+    var ay = H - bot - avg * sc;
+    s += '<line x1="0" x2="' + W + '" y1="' + ay + '" y2="' + ay + '" stroke="' + C.gold2 + '" stroke-dasharray="5 4"/>';
+    s += '<text x="' + (W - 4) + '" y="' + (ay - 6) + '" text-anchor="end" font-size="12" font-weight="600" fill="' + C.gold2 + '">' + esc(tx('avg') + ' ' + usdK(avg)) + '</text>';
+    if (stress) s += '<text x="' + W / 2 + '" y="' + (H / 2) + '" text-anchor="middle" font-size="15" font-weight="600" fill="' + C.risk + '">' + esc(tx('stress')) + '</text>';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = s;
+  }
+
+  /* ---------- simulator ---------- */
   function calc(sim) {
     var g = function (n) { return sim.querySelector('[data-in="' + n + '"]'); };
-    var right = num(g('right')) / 100, ratio = num(g('ratio')) / 100, margin = num(g('margin')) / 100,
-      fx = num(g('fx')), price = num(g('price'));
-    // tab 1: what the partner would receive
-    sim.querySelectorAll('[data-scen]').forEach(function (c) {
+    var right = num(g('right')) / 100, ratio = num(g('ratio')) / 100, margin = num(g('margin')) / 100, fx = num(g('fx')), price = num(g('price'));
+    $$('[data-out="ratio"]', sim).forEach(function (e) { e.textContent = Math.round(ratio * 100) + '%'; });
+    $$('[data-out="margin"]', sim).forEach(function (e) { e.textContent = Math.round(margin * 100) + '%'; });
+    $$('[data-scen]', sim).forEach(function (c) {
       var p = num(c.querySelector('[data-in="profit"]'));
       var m = payout(p, ratio, right), a = m * 12;
       c.querySelector('[data-out="m"]').textContent = usd(m);
       c.querySelector('[data-out="a"]').textContent = usd(a);
       c.querySelector('[data-out="pb"]').textContent = payback(price, a);
-      var s50 = c.querySelector('[data-out="s50"]');
-      if (s50) s50.textContent = usd(payout(p, 1, 0.5));
+      c.querySelector('[data-out="s50"]').textContent = usd(payout(p, 1, 0.5));
+      var bar = c.querySelector('.bar i'); if (bar) bar.style.width = (p > 0 ? Math.min(100, m / p * 100) : 0) + '%';
+      var bl = c.querySelector('[data-out="share"]'); if (bl) bl.textContent = (p > 0 ? Math.round(m / p * 100) : 0) + '%';
     });
-    // tab 2: what Ubud would need to turn over
-    sim.querySelectorAll('[data-target]').forEach(function (r) {
+    var sel = null;
+    $$('[data-target]', sim).forEach(function (r) {
       var t = num(r.querySelector('[data-in="target"]'));
-      var dist = ratio * right > 0 ? t / (ratio * right) : 0;
-      var rev = margin > 0 ? dist / margin : 0;
+      var dist = ratio * right > 0 ? t / (ratio * right) : 0, rev = margin > 0 ? dist / margin : 0;
       r.querySelector('[data-out="dist"]').textContent = usd(dist);
       r.querySelector('[data-out="revusd"]').textContent = usd(rev);
       r.querySelector('[data-out="revidr"]').textContent = idrM(rev * fx / 1e6);
+      if (r.classList.contains('sel')) sel = rev;
     });
-    // 12-month table (investor page)
-    var months = sim.querySelectorAll('[data-month]');
-    if (months.length) {
-      var tot = 0, revTot = 0;
-      months.forEach(function (r) {
+    var bsvg = sim.querySelector('svg[data-chart="bridge"]');
+    if (bsvg && sel !== null) bridge(bsvg, sel, margin, ratio, right);
+    var rows = $$('[data-month]', sim);
+    if (rows.length) {
+      var tot = 0, revTot = 0, vals = [];
+      rows.forEach(function (r) {
         var t = Math.max(0, num(r.querySelector('input')));
-        var dist = ratio * right > 0 ? t / (ratio * right) : 0;
-        var rev = margin > 0 ? dist / margin : 0;
+        var dist = ratio * right > 0 ? t / (ratio * right) : 0, rev = margin > 0 ? dist / margin : 0;
         r.querySelector('[data-out="dist"]').textContent = usd(dist);
         r.querySelector('[data-out="revidr"]').textContent = idrM(rev * fx / 1e6);
-        tot += t; revTot += rev;
+        tot += t; revTot += rev; vals.push(t);
       });
-      sim.querySelector('[data-out="ytotal"]').textContent = usd(tot);
-      sim.querySelector('[data-out="ypb"]').textContent = payback(price, tot);
-      sim.querySelector('[data-out="yrev"]').textContent = idrM(revTot * fx / 1e6 / 12) + ' ' + tx('perMonth');
+      $('[data-out="ytotal"]', sim).textContent = usd(tot);
+      $('[data-out="ypb"]', sim).textContent = payback(price, tot);
+      $('[data-out="yrev"]', sim).textContent = idrM(revTot * fx / 1e6 / 12) + ' ' + tx('perMonth');
+      var msvg = sim.querySelector('svg[data-chart="months"]');
+      if (msvg) months(msvg, vals, !sim.querySelector('[data-stress]').hidden);
     }
-    sim.querySelectorAll('[data-out="price"]').forEach(function (e) { e.textContent = usd(price); });
+    $$('[data-out="price"]', sim).forEach(function (e) { e.textContent = usd(price); });
   }
-  function calcAll() { document.querySelectorAll('[data-sim]').forEach(calc); }
+  function calcAll() { $$('[data-sim]').forEach(calc); }
 
-  var PRESETS = {
-    mixed: [6000, 6000, 8000, 8000, 8000, 8000, 8000, 8000, 8000, 10000, 10000, 10000],
-    p6: Array(12).fill(6000), p8: Array(12).fill(8000), p10: Array(12).fill(10000), stress: Array(12).fill(0)
-  };
-  document.querySelectorAll('[data-sim]').forEach(function (sim) {
+  var PRESETS = { mixed: [6000, 6000, 8000, 8000, 8000, 8000, 8000, 8000, 8000, 10000, 10000, 10000], p6: Array(12).fill(6000), p8: Array(12).fill(8000), p10: Array(12).fill(10000), stress: Array(12).fill(0) };
+  $$('[data-sim]').forEach(function (sim) {
     var used = false;
-    sim.addEventListener('input', function () {
-      if (!used) { used = true; track('simulator_use'); }
-      sim.querySelectorAll('.presets button').forEach(function (b) { b.classList.remove('on'); });
+    function use() { if (!used) { used = true; track('simulator_use'); } }
+    sim.addEventListener('input', function (e) {
+      use();
+      var t = e.target;
+      if (t.dataset.sync) { var o = sim.querySelector('[data-in="' + t.dataset.sync + '"]'); if (o) o.value = t.value; }
+      else if (t.dataset.in) { var r = sim.querySelector('[data-sync="' + t.dataset.in + '"]'); if (r) r.value = t.value; }
+      if (t.closest('[data-month]')) { $$('.presets button', sim).forEach(function (b) { b.classList.remove('on'); }); var st = sim.querySelector('[data-stress]'); if (st) st.hidden = true; }
       calc(sim);
     });
-    sim.querySelectorAll('.tabs button').forEach(function (b) {
+    sim.addEventListener('change', function () { calc(sim); });
+    $$('.tabs button', sim).forEach(function (b) {
       b.addEventListener('click', function () {
-        sim.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-        sim.querySelectorAll('.pane[role=tabpanel]').forEach(function (p) { p.hidden = p.id !== b.getAttribute('aria-controls'); });
+        $$('.tabs button', sim).forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        $$('.pane[role=tabpanel]', sim).forEach(function (p) { p.hidden = p.id !== b.getAttribute('aria-controls'); });
+        use(); calc(sim);
       });
     });
-    sim.querySelectorAll('.presets button').forEach(function (b) {
+    $$('tr[data-target]', sim).forEach(function (tr) {
+      tr.addEventListener('click', function (e) { if (e.target.tagName === 'INPUT') return; $$('tr[data-target]', sim).forEach(function (x) { x.classList.toggle('sel', x === tr); }); calc(sim); });
+      tr.querySelector('input').addEventListener('focus', function () { $$('tr[data-target]', sim).forEach(function (x) { x.classList.toggle('sel', x === tr); }); calc(sim); });
+    });
+    $$('.presets button', sim).forEach(function (b) {
       b.addEventListener('click', function () {
         var v = PRESETS[b.dataset.preset];
-        sim.querySelectorAll('[data-month] input').forEach(function (i, k) { i.value = v[k]; });
-        sim.querySelectorAll('.presets button').forEach(function (x) { x.classList.toggle('on', x === b); });
-        var st = sim.querySelector('[data-stress]');
-        if (st) st.hidden = b.dataset.preset !== 'stress';
-        if (!used) { used = true; track('simulator_use'); }
-        calc(sim);
+        $$('[data-month] input', sim).forEach(function (i, k) { i.value = v[k]; });
+        $$('.presets button', sim).forEach(function (x) { x.classList.toggle('on', x === b); });
+        var st = sim.querySelector('[data-stress]'); if (st) st.hidden = b.dataset.preset !== 'stress';
+        use(); calc(sim);
       });
     });
   });
 
-  /* ---------- CTAs ---------- */
+  /* ---------- CTAs and call ---------- */
   function waLink(text) { return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(text); }
-  document.querySelectorAll('[data-cta]').forEach(function (a) {
-    a.addEventListener('click', function () { track('cta_click', { cta: a.getAttribute('data-cta') }); });
-  });
-  document.querySelectorAll('[data-call]').forEach(function (a) {
-    var msg = { en: 'Hello, I would like to book a private call about THE FACES Ubud (' + page + ').',
-      ru: 'Здравствуйте! Хочу записаться на звонок по THE FACES Ubud (' + page + ').' };
+  $$('[data-cta]').forEach(function (a) { a.addEventListener('click', function () { track('cta_click', { cta: a.getAttribute('data-cta') }); }); });
+  $$('[data-call]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       track('cta_click', { cta: 'call' });
-      window.open(CFG.calendarUrl || waLink(msg[lang]), '_blank', 'noopener');
+      var msg = lang === 'ru' ? 'Здравствуйте! Хочу записаться на звонок по THE FACES Ubud.' : 'Hello, I would like to book a private call about THE FACES Ubud.';
+      window.open(CFG.calendarUrl || waLink(msg), '_blank', 'noopener');
     });
   });
 
   /* ---------- lead form ---------- */
-  document.querySelectorAll('form[data-lead]').forEach(function (f) {
+  function horizonText(f) { var hz = f.querySelector('select[name="horizon"]'); return hz ? hz.options[hz.selectedIndex].text : ''; }
+  function thanks(f) {
+    var th = f.querySelector('.thanks');
+    th.querySelector('.st').textContent = lang === 'ru' ? 'Спасибо! Запрос получен. Мы ответим лично, обычно в течение 24 часов.' : 'Thank you. Your request has been received. We reply personally, usually within 24 hours.';
+    th.classList.add('on');
+  }
+  function prepared(f, text, subject) {
+    var box = f.querySelector('.ready');
+    box.querySelector('.st').textContent = lang === 'ru' ? 'Сообщение готово, но ещё не отправлено. Выберите, как его отправить:' : 'Your message is ready but has not been sent yet. Choose how to send it:';
+    box.querySelector('[data-send="mail"]').href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+    box.querySelector('[data-send="wa"]').href = waLink(text);
+    box.querySelector('[data-send="copy"]').onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { b.textContent = lang === 'ru' ? 'Скопировано' : 'Copied'; }).catch(function () { window.prompt('', text); });
+    };
+    box.classList.add('on');
+  }
+  $$('[data-lead]').forEach(function (f) {
     var started = false;
     f.addEventListener('focusin', function () { if (!started) { started = true; track('lead_start'); } });
-    f.addEventListener('submit', function (e) {
+    var own = f.querySelector('form.own');
+    own.addEventListener('submit', function (e) {
       e.preventDefault();
-      var d = new FormData(f), err = f.querySelector('.err');
+      var d = new FormData(own), err = f.querySelector('.err');
       var name = (d.get('name') || '').trim(), mail = (d.get('email') || '').trim();
-      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
-        err.textContent = lang === 'ru' ? 'Укажите имя и корректный e-mail.' : 'Please add your name and a valid e-mail.';
-        return;
-      }
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { err.textContent = lang === 'ru' ? 'Укажите имя и корректный e-mail.' : 'Please add your name and a valid e-mail.'; return; }
       err.textContent = '';
-      var hz = f.querySelector('select[name="horizon"]');
-      var lines = [
-        (lang === 'ru' ? 'Запрос: THE FACES Ubud — ' : 'Enquiry: THE FACES Ubud — ') + f.getAttribute('data-lead'),
-        (lang === 'ru' ? 'Имя: ' : 'Name: ') + name, 'E-mail: ' + mail,
-        (lang === 'ru' ? 'Горизонт: ' : 'Horizon: ') + (hz ? hz.options[hz.selectedIndex].text : ''),
-        (lang === 'ru' ? 'Вопрос: ' : 'Question: ') + ((d.get('question') || '').trim() || '—'),
-        'Page: ' + page + (utm.utm_content ? ' · ad ' + utm.utm_content : '') + (utm.utm_source ? ' · ' + utm.utm_source : '')
-      ];
-      var text = lines.join('\n');
-      var box = f.querySelector('.ready');
+      var subject = (lang === 'ru' ? 'Запрос: THE FACES Ubud — ' : 'Enquiry: THE FACES Ubud — ') + page;
+      var text = [subject, (lang === 'ru' ? 'Имя: ' : 'Name: ') + name, 'E-mail: ' + mail, (lang === 'ru' ? 'Горизонт: ' : 'Horizon: ') + horizonText(f),
+        (lang === 'ru' ? 'Вопрос: ' : 'Question: ') + ((f.querySelector('[name="question"]').value || '').trim() || '—'),
+        'Page: ' + page + (utm.utm_content ? ' · ad ' + utm.utm_content : '') + (utm.utm_source ? ' · ' + utm.utm_source : '')].join('\n');
       if (CFG.leadEndpoint) {
-        fetch(CFG.leadEndpoint, { method: 'POST', body: new URLSearchParams({ name: name, email: mail, horizon: hz ? hz.value : '', question: d.get('question') || '', page: page, lang: lang, utm: JSON.stringify(utm) }) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); track('lead_submit'); box.querySelector('.st').textContent = lang === 'ru' ? 'Получено. Мы ответим лично, обычно в течение 24 часов.' : 'Received. We reply personally, usually within 24 hours.'; box.classList.add('on'); })
-          .catch(function () { prepare(); });
-      } else { prepare(); }
-      function prepare() {
-        box.querySelector('.st').textContent = lang === 'ru'
-          ? 'Сообщение готово, но ещё не отправлено. Выберите, как его отправить:'
-          : 'Your message is ready but has not been sent yet. Choose how to send it:';
-        box.querySelector('[data-send="mail"]').href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent(lines[0]) + '&body=' + encodeURIComponent(text);
-        box.querySelector('[data-send="wa"]').href = waLink(text);
-        box.querySelector('[data-send="copy"]').onclick = function () {
-          var b = this;
-          (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
-            b.textContent = lang === 'ru' ? 'Скопировано' : 'Copied';
-          }).catch(function () { window.prompt('', text); });
-        };
-        box.classList.add('on');
-      }
+        fetch(CFG.leadEndpoint, { method: 'POST', body: new URLSearchParams({ name: name, email: mail, horizon: horizonText(f), question: f.querySelector('[name="question"]').value || '', page: page, lang: lang, utm: JSON.stringify(utm) }) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); track('lead_submit', { method: 'endpoint' }); thanks(f); })
+          .catch(function () { prepared(f, text, subject); });
+      } else prepared(f, text, subject);
     });
+    if (CFG.leadMode === 'forminator') useForminator(f);
   });
 
-  /* ---------- share / print (family) ---------- */
-  document.querySelectorAll('[data-print]').forEach(function (b) { b.addEventListener('click', function () { track('cta_click', { cta: 'print_sheet' }); window.print(); }); });
-  document.querySelectorAll('[data-share]').forEach(function (b) {
+  function useForminator(box) {
+    var tries = 0, iv = setInterval(function () {
+      var fm = document.querySelector('#tf-form-703-src form.forminator-custom-form') || document.querySelector('#tful-form-src form.forminator-custom-form') ||
+        document.querySelector('form.forminator-custom-form[data-form-id="' + CFG.forminatorId + '"]:not(.tful-used)');
+      if (fm && !fm.closest('.fslot')) {
+        clearInterval(iv);
+        fm.classList.add('tful-used');
+        box.querySelector('.fslot').appendChild(fm);
+        box.classList.add('fm');
+        wire(box, fm);
+      } else if (++tries > 40) { clearInterval(iv); }   // ~10 s: keep the prepared-message form
+    }, 250);
+  }
+  function wire(box, fm) {
+    var pending = null;
+    function val(re) { var el = fm.querySelector('[name^="' + re + '"]'); return el ? String(el.value || '').trim() : ''; }
+    fm.addEventListener('submit', function () {
+      var id = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      var q = (box.querySelector('[name="question"]').value || '').trim();
+      var hv = { lead_id: id, language: lang, placement: ('ubud_' + page.replace('ubud-', '') + ' | h: ' + horizonText(box) + (q ? ' | q: ' + q : '')).slice(0, 180),
+        utm_source: utm.utm_source || '', utm_medium: utm.utm_medium || '', utm_campaign: (utm.utm_campaign || '') + (utm.utm_content ? ' | ' + utm.utm_content : ''), gclid: utm.gclid || '', page: location.href.split('#')[0].slice(0, 250) };
+      Object.keys(CFG.hidden).forEach(function (k) { var el = fm.querySelector('[name="' + CFG.hidden[k] + '"]'); if (el && hv[k] !== undefined) el.value = hv[k]; });
+      pending = { id: id, email: val('email'), phone: val('phone') };
+    }, true);
+    function done() {
+      if (!pending) return;
+      var d = pending; pending = null;
+      track('generate_lead', { lead_id: d.id, form_id: 'forminator_' + CFG.forminatorId, lead_method: 'forminator', interest: 'project_ubud', placement: page });
+      track('lead_submit', { lead_id: d.id, method: 'forminator' });
+      try {
+        var st = CFG.adsSendTo || window.TF_ADS_SEND_TO || '';
+        if (st && typeof window.gtag === 'function') {
+          var ud = { email: d.email.toLowerCase() }, ph = d.phone.replace(/[^\d+]/g, '');
+          if (ph.length > 7) ud.phone_number = ph.charAt(0) === '+' ? ph : '+' + ph;
+          window.gtag('set', 'user_data', ud);
+          window.gtag('event', 'conversion', { send_to: st, value: 1, currency: 'USD', transaction_id: d.id });
+        }
+      } catch (x) {}
+      thanks(box);
+    }
+    if (window.jQuery) window.jQuery(document).on('forminator:form:submit:success', function (e) { if (e.target === fm || window.jQuery(e.target).closest(fm).length) done(); });
+    try { new MutationObserver(function () { if (pending && fm.querySelector('.forminator-success')) done(); }).observe(fm, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); } catch (x) {}
+  }
+
+  /* ---------- share / print ---------- */
+  $$('[data-print]').forEach(function (b) { b.addEventListener('click', function () { track('cta_click', { cta: 'print_sheet' }); window.print(); }); });
+  $$('[data-share]').forEach(function (b) {
     b.addEventListener('click', function () {
       track('cta_click', { cta: 'share_sheet' });
       var url = location.origin + location.pathname + '?lang=' + lang;
@@ -207,6 +304,26 @@
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = lang === 'ru' ? 'Ссылка скопирована' : 'Link copied'; });
     });
   });
+
+  /* ---------- UX: progress, section nav, reveal, sticky CTA, video ---------- */
+  var prog = $('.prog'), sticky = $('.sticky'), hero = $('.hero');
+  function onScroll() {
+    var h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    if (prog) prog.style.width = (p * 100).toFixed(2) + '%';
+    if (sticky && hero) sticky.classList.toggle('show', hero.getBoundingClientRect().bottom < 0);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach(function (el) { io.observe(el); });
+    var links = $$('.snav a');
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on && a.scrollIntoView && window.innerWidth < 800) a.parentNode.scrollLeft = a.offsetLeft - 20; }); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(function (a) { var s = document.getElementById(a.getAttribute('href').slice(1)); if (s) so.observe(s); });
+    var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.25 });
+    $$('video[data-auto]').forEach(function (v) { vo.observe(v); });
+  } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
   setLang(lang);
 })();
