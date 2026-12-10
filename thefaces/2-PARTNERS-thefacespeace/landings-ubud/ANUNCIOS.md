@@ -39,8 +39,8 @@ Variante sin *investment* para 1A: *Looking at a business in Bali? Start with a 
 
 | | EN | RU |
 |---|---|---|
-| **2A · texto** | THE FACES Ubud lists a proposed USD 300,000 investment for up to 49% of an operating spa. Review the deal scope and the figures needed to assess the price. | THE FACES Ubud предлагает до 49% работающего спа за 300 000 USD. Изучите объём сделки и цифры, которые нужны, чтобы оценить цену. |
-| titular · CTA | USD 300,000 for up to 49% · Review the terms | 300 000 USD за долю до 49% · Изучить условия |
+| **2A · texto** | THE FACES Ubud lists a proposed USD 250,000 investment for up to 49% of an operating spa. Review the deal scope and the figures needed to assess the price. | THE FACES Ubud предлагает до 49% работающего спа за 250 000 USD. Изучите объём сделки и цифры, которые нужны, чтобы оценить цену. |
+| titular · CTA | USD 250,000 for up to 49% · Review the terms | 250 000 USD за долю до 49% · Изучить условия |
 | visual | Ficha de condiciones: precio, % de acciones, % de beneficio y valor implícito, sobre fondo oscuro. | |
 | URL | `/ubud-investor/?utm_campaign=ubud_investor&utm_content=2A` | `…&utm_content=2A&lang=ru` |
 | **2B · texto** | A full salon acquisition and a minority stake can have similar entry prices. Compare what each buys in Bali, including the operating rights and financial evidence. | Покупка салона целиком и миноритарная доля могут стоить похоже. Сравните, что именно покупается на Бали, включая права на управление и финансовые подтверждения. |
@@ -52,7 +52,7 @@ Variante sin *investment* para 1A: *Looking at a business in Bali? Start with a 
 | visual | Puente gráfico: facturación → margen → reparto → pago. | |
 | URL | `…&utm_content=2C` | `…&utm_content=2C&lang=ru` |
 
-Variante sin *investment* para 2A: *THE FACES Ubud lists a proposed USD 300,000 entry price for up to 49%…*
+Variante sin *investment* para 2A: *THE FACES Ubud lists a proposed USD 250,000 entry price for up to 49%…*
 
 ## 3 · Socio silencioso → `/ubud-operating-partner/`
 

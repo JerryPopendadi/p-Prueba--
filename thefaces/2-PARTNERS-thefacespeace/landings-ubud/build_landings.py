@@ -116,7 +116,7 @@ def kpis(items, light=False):
 
 
 def KPI_BASE_F():
-    return [('USD 300,000', 'proposed entry price (published)', 'предлагаемая цена входа'),
+    return [('USD 250,000', 'proposed entry price (published)', 'предлагаемая цена входа'),
             ('≤ 49%', 'of the shares', 'акций'),
             ('≈ 169 m²', 'two floors, equipped', 'два этажа, с оборудованием'),
             (t('~3 yrs', '~3 года'), 'operating in Ubud', 'работы в Убуде'),
@@ -207,7 +207,7 @@ FAQ_COMMON = [
 
 def terms_table():
     rows = [
-        (t('Proposed entry price (published)', 'Предлагаемая цена входа (опубликована)'), 'USD 300,000', t('Asking price; final terms set in the agreement', 'Запрашиваемая цена; итоговые условия — в соглашении'), 'pub'),
+        (t('Proposed entry price (published)', 'Предлагаемая цена входа (опубликована)'), 'USD 250,000', t('Asking price; final terms set in the agreement', 'Запрашиваемая цена; итоговые условия — в соглашении'), 'pub'),
         (t('Shares', 'Доля в капитале'), t('up to 49%', 'до 49%'), t('Equity percentage', 'Процент акций'), 'pub'),
         (t('Profit share', 'Доля прибыли'), t('up to 50%', 'до 50%'), t('A separate percentage, subject to the final terms', 'Отдельный процент, по итоговым условиям'), 'pub'),
         (t('Distributions', 'Выплаты'), t('monthly', 'ежемесячно'), t('Subject to performance and to the agreement', 'Зависят от результатов и соглашения'), 'pub'),
@@ -220,13 +220,13 @@ def terms_table():
 
 
 def implied():
-    return ('<div class="card feat rv">%s<div class="stat" style="border:0;padding:0"><b>USD 612,245</b></div>'
+    return ('<div class="card feat rv">%s<div class="stat" style="border:0;padding:0"><b>USD 510,204</b></div>'
             '<div class="bar" style="margin-top:16px"><i style="width:49%%"></i></div><div class="barlab"><span>%s</span><span>%s</span></div>'
             '<p class="small" style="margin-top:12px">%s</p></div>') % (
         eb('Implied value at the asking price', 'Подразумеваемая стоимость по запрашиваемой цене'),
-        t('49% = USD 300,000', '49% = 300 000 USD'), t('100% implied', '100% подразумеваемо'),
-        t('USD 300,000 ÷ 49% = the value of 100% of Ubud’s equity implied by the asking price. Not an independent valuation, not a price for 100% and not a value of the THE FACES brand or group.',
-          '300 000 USD ÷ 49% = стоимость 100% капитала салона в Убуде, которая следует из запрашиваемой цены. Не независимая оценка, не цена 100% и не стоимость бренда или группы THE FACES.'))
+        t('49% = USD 250,000', '49% = 250 000 USD'), t('100% implied', '100% подразумеваемо'),
+        t('USD 250,000 ÷ 49% = the value of 100% of Ubud’s equity implied by the asking price. Not an independent valuation, not a price for 100% and not a value of the THE FACES brand or group.',
+          '250 000 USD ÷ 49% = стоимость 100% капитала салона в Убуде, которая следует из запрашиваемой цены. Не независимая оценка, не цена 100% и не стоимость бренда или группы THE FACES.'))
 
 
 # ---------------------------------------------------------------- simulator
@@ -247,8 +247,8 @@ def simulator(depth, sid):
         ctrl('margin', 'Distributable margin on revenue, %', 'Распределяемая маржа от выручки, %', 22, rng=('5', '45', '1')),
         ctrl('fx', 'Exchange rate, IDR per USD', 'Курс, IDR за 1 USD', 16000),
         ctrl('price', 'Entry price tested', 'Тестируемая цена входа', '', 'select',
-             [opt('300000', 'USD 300,000 (published)', '300 000 USD (опубликовано)', True),
-              opt('250000', 'USD 250,000 (test)', '250 000 USD (тест)'), opt('200000', 'USD 200,000 (test)', '200 000 USD (тест)')]),
+             [opt('250000', 'USD 250,000 (published)', '250 000 USD (опубликовано)', True),
+              opt('200000', 'USD 200,000 (test)', '200 000 USD (тест)'), opt('150000', 'USD 150,000 (test)', '150 000 USD (тест)')]),
     ])
     margin_note = t('The margin should already cover salaries, rent, consumables, marketing, utilities, business taxes, debt service and reserves.',
                     'Маржа должна уже учитывать зарплаты, аренду, расходные материалы, маркетинг, коммунальные платежи, налоги бизнеса, обслуживание долга и резервы.', 'p', 'tiny')
@@ -381,10 +381,10 @@ def comp_chart():
 
 
 def comparison():
-    rows = ('<tr class="hl"><td data-h="">%s<span class="src">%s</span></td><td class="n" data-h="Price">USD 300,000</td><td class="n" data-h="Profit">%s</td><td class="wide" data-h="">%s</td></tr>' % (
+    rows = ('<tr class="hl"><td data-h="">%s<span class="src">%s</span></td><td class="n" data-h="Price">USD 250,000</td><td class="n" data-h="Profit">%s</td><td class="wide" data-h="">%s</td></tr>' % (
         t('THE FACES Ubud · proposed stake', 'THE FACES Ubud · предлагаемая доля'), t('Published offer', 'Опубликованное предложение'), t('Under NDA', 'По NDA'),
-        t('Up to 49% of shares and up to 50% of profit in an operating spa; brand and management stay with the founders. Implied 100% value at the asking price: USD 612,245.',
-          'До 49% акций и до 50% прибыли работающего спа; бренд и управление остаются у основателей. Подразумеваемая стоимость 100% по запрашиваемой цене: 612 245 USD.')))
+        t('Up to 49% of shares and up to 50% of profit in an operating spa; brand and management stay with the founders. Implied 100% value at the asking price: USD 510,204.',
+          'До 49% акций и до 50% прибыли работающего спа; бренд и управление остаются у основателей. Подразумеваемая стоимость 100% по запрашиваемой цене: 510 204 USD.')))
     for en, ru, pidr, pusd, fidr, fusd, nen, nru, src in COMPS:
         prof = ('%s ≈ <b>%s</b>' % (fidr, usd(fusd))) if fusd else t('No public figure', 'Нет публичных данных')
         rows += ('<tr><td data-h="">%s<span class="src">%s</span></td><td class="n" data-h="Price">%s ≈ <b>%s</b></td><td class="n" data-h="Profit">%s</td>'
@@ -407,8 +407,8 @@ def price_test():
         eb('Premium salon, Canggu', 'Салон, Чангу'), t('USD 318,750 asked ÷ USD 87,500 declared annual profit', '318 750 USD ÷ 87 500 USD заявленной годовой прибыли'),
         eb('Spa and restaurant, Ubud', 'Спа и ресторан, Убуд'), t('USD 600,000 asked ÷ USD 125,000 declared annual profit', '600 000 USD ÷ 125 000 USD заявленной годовой прибыли'),
         eb('Profit the implied value would need', 'Нужная прибыль'),
-        t('USD 612,245 ÷ 4.8 to ÷ 3.6: comparable, sustainable annual profit for 100% of Ubud that the two listings’ multiples would require.',
-          '612 245 USD ÷ 4,8 … ÷ 3,6: сопоставимая устойчивая годовая прибыль 100% салона, которую требовали бы мультипликаторы двух объявлений.'),
+        t('USD 510,204 ÷ 4.8 to ÷ 3.6: comparable, sustainable annual profit for 100% of Ubud that the two listings’ multiples would require.',
+          '510 204 USD ÷ 4,8 … ÷ 3,6: сопоставимая устойчивая годовая прибыль 100% салона, которую требовали бы мультипликаторы двух объявлений.'),
         t('A price test based on two seller listings, not a valuation. The accounts under NDA are what confirm or reject it.',
           'Проверка цены по двум объявлениям продавцов, а не оценка. Подтвердить или опровергнуть её может только отчётность по NDA.'))
 
@@ -447,20 +447,20 @@ def chat_btns():
 
 
 def illus():
-    cases = [('lo', 'Lower case', 'USD 7,500', 'USD 15,000', 'USD 90,000', tt('≈ 3.3 years', '')),
-             ('mid', 'Presentation example', 'USD 12,500', 'USD 25,000', 'USD 150,000', tt('≈ 2 years', '')),
-             ('hi', 'Higher case', 'USD 15,000', 'USD 30,000', 'USD 180,000', tt('≈ 1.7 years', ''))]
+    cases = [('lo', 'Lower case', 'USD 7,500', 'USD 15,000', 'USD 90,000', tt('≈ 2.8 years', '')),
+             ('mid', 'Presentation example', 'USD 12,500', 'USD 25,000', 'USD 150,000', tt('≈ 1.7 years', '')),
+             ('hi', 'Higher case', 'USD 15,000', 'USD 30,000', 'USD 180,000', tt('≈ 1.4 years', ''))]
     cards = ''
     for k, lab, m, prof, yr, pb in cases:
         cards += ('<div class="case %s"><h4>%s</h4><b>%s</b><span class="per">%s</span>'
                   '<dl><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl></div>') % (
             k, tt(lab, ''), m, tt('you receive per month', ''), tt('Spa net profit / month', ''), prof,
-            tt('Per year', 'В год'), yr, tt('USD 300,000 recovered in', ''), pb)
+            tt('Per year', 'В год'), yr, tt('USD 250,000 recovered in', ''), pb)
     return ('<section class="illus"><div class="c"><span class="eb">%s</span><p class="ill-sub">%s</p><div class="cases">%s</div>'
             '<div class="worst">%s</div>'
             '<div class="ill-foot"><p class="tiny">%s</p><div class="acts" style="margin:0"><a class="btn l" href="#model" data-cta="illus">%s <span class="ar">→</span></a>%s</div></div></div></section>') % (
         tt('Illustrative calculation · THE FACES partner presentation', ''),
-        tt('Three simple cases at a 50% profit share and the USD 300,000 entry price.', ''), cards,
+        tt('Three simple cases at a 50% profit share and the USD 250,000 entry price.', ''), cards,
         tt('Worst case: a month with a loss means USD 0 for the partner that month, and reserves or extra capital may be needed.', ''),
         tt('Illustrative calculation from THE FACES partner presentation, not a forecast. Profit varies from month to month and is not guaranteed; capital can be lost. The real figures are in the accounts, shared under an NDA.', ''),
         tt('Try it in the simulator', ''), chat_btns())
@@ -553,24 +553,24 @@ def investor():
     h = top('Financial pack', 'Финансовый пакет', 'pack')
     h += ('<section class="hero"><div class="bg" style="background-image:url(%s/img/tea-room-wide.jpg);opacity:.35"></div><div class="shade" style="background:linear-gradient(90deg,rgba(10,20,15,.96),rgba(10,20,15,.85))"></div><div class="c in"><div class="g2" style="align-items:center"><div>%s%s%s<div class="acts">%s%s</div></div>'
           '<div class="card" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)"><div class="g2" style="gap:22px">'
-          '<div class="stat"><b>USD 300,000</b>%s</div><div class="stat"><b>%s</b>%s</div><div class="stat"><b>%s</b>%s</div><div class="stat"><b>USD 612,245</b>%s</div></div>'
+          '<div class="stat"><b>USD 250,000</b>%s</div><div class="stat"><b>%s</b>%s</div><div class="stat"><b>%s</b>%s</div><div class="stat"><b>USD 510,204</b>%s</div></div>'
           '<div class="bar" style="margin-top:22px;background:rgba(255,255,255,.12)"><i style="width:49%%;background:#B29A70"></i></div><div class="barlab" style="color:rgba(255,255,255,.6)"><span>49%%</span><span>100%%</span></div>'
           '<p class="tiny" style="margin-top:14px;color:rgba(255,255,255,.6)">%s</p></div></div></div></section>') % (
         A, eb('THE FACES Ubud · deal summary', 'THE FACES Ubud · кратко о сделке'),
         t('Assess a 49% stake in an operating Ubud spa.', 'Оцените долю 49% в работающем спа в Убуде.', 'h1'),
-        t('Review the proposed USD 300,000 entry price, the implied equity value and the operating profit needed to support it.',
-          'Изучите предлагаемую цену входа 300 000 USD, подразумеваемую стоимость капитала и операционную прибыль, которая нужна, чтобы её обосновать.', 'p', 'lead'),
+        t('Review the proposed USD 250,000 entry price, the implied equity value and the operating profit needed to support it.',
+          'Изучите предлагаемую цену входа 250 000 USD, подразумеваемую стоимость капитала и операционную прибыль, которая нужна, чтобы её обосновать.', 'p', 'lead'),
         '<a class="btn l" href="#pack" data-cta="hero">%s <span class="ar">→</span></a>' % t('Request the financial pack', 'Запросить финансовый пакет'),
         ('<a class="btn ow" href="#test" data-cta="hero_test">%s</a>' % t('See the price test', 'Проверка цены')) + chat_btns(),
         t('proposed entry price', 'предлагаемая цена входа'), t('up to 49%', 'до 49%'), t('of the shares', 'акций'),
         t('up to 50%', 'до 50%'), t('of profit, per final terms', 'прибыли, по итоговым условиям'),
         t('implied 100% equity value at the asking price', 'подразумеваемая стоимость 100% по запрашиваемой цене'),
-        t('Published terms; implied value = 300,000 ÷ 49%, not an independent valuation.', 'Опубликованные условия; подразумеваемая стоимость = 300 000 ÷ 49%, не независимая оценка.'))
+        t('Published terms; implied value = 250,000 ÷ 49%, not an independent valuation.', 'Опубликованные условия; подразумеваемая стоимость = 250 000 ÷ 49%, не независимая оценка.'))
     h += snav([('scope', 'Price & rights', 'Цена и права'), ('test', 'Market', 'Рынок'), ('model', 'Cash flow', 'Денежный поток'),
                ('asset', 'The asset', 'Объект'), ('pack', 'Documents', 'Документы'), ('faq', 'FAQ', 'Вопросы')])
     h += illus()
     h += ('<section class="sec" id="scope"><div class="c">%s%s<div class="g2" style="align-items:start;margin-top:26px"><div>%s</div><div>%s<div class="g4 keep" style="margin-top:22px">%s</div>%s</div></div></div></section>') % (
-        eb('01 · Price, scope and rights', '01 · Цена, объём и права'), t('What USD 300,000 buys, as published.', 'Что покупают 300 000 USD — по опубликованным данным.', 'h2'),
+        eb('01 · Price, scope and rights', '01 · Цена, объём и права'), t('What USD 250,000 buys, as published.', 'Что покупают 250 000 USD — по опубликованным данным.', 'h2'),
         terms_table(), implied(), ''.join('<div class="stat"><b>%s</b>%s</div>' % (v, t(en, ru)) for v, en, ru in KPI_BASE_F()[2:] + [('Kedewatan', 'Ubud, Bali', 'Убуд, Бали')]), facts_note())
     h += ('<section class="sec alt" id="test"><div class="c"><div class="rv">%s%s%s</div><div style="margin-bottom:26px">%s<div style="margin-top:30px">%s</div></div>%s</div></section>') % (
         eb('02 · Market', '02 · Рынок'),
@@ -600,7 +600,7 @@ def investor():
         form(pid, 'Request the financial pack', 'Запрос финансового пакета', 'We send the NDA first, then the documents.', 'Сначала мы отправим NDA, затем документы.', 'Request the pack', 'Запросить пакет'), steps())
     h += '<section class="sec" id="faq"><div class="c">%s%s%s</div></section>' % (founders() + media(), '<div style="height:40px"></div>', faq(FAQ_COMMON))
     h += foot('Request the financial pack', 'Запросить пакет', 'pack')
-    page(pid, ten, tru, 'The proposed USD 300,000 entry price, the implied equity value and the profit needed to support it.', 'Предлагаемая цена входа 300 000 USD, подразумеваемая стоимость капитала и прибыль, нужная для её обоснования.', wrap(pid, ten, tru, h))
+    page(pid, ten, tru, 'The proposed USD 250,000 entry price, the implied equity value and the profit needed to support it.', 'Предлагаемая цена входа 250 000 USD, подразумеваемая стоимость капитала и прибыль, нужная для её обоснования.', wrap(pid, ten, tru, h))
 
 
 def operating():
@@ -676,7 +676,7 @@ def family():
     ten, tru = 'An Ubud business you can evaluate together · THE FACES', 'Бизнес в Убуде, который можно оценить вместе · THE FACES'
     h = top('Family briefing', 'Семейная встреча', 'contact')
     sheet = ('<div class="sheet rv" id="sheet">%s<h3>THE FACES Ubud</h3><dl>'
-             '<dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>USD 300,000</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd>'
+             '<dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>USD 250,000</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd>'
              '<dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl>'
              '<div class="acts noprint"><button type="button" class="btn" data-print>%s</button><button type="button" class="btn o" data-share>%s</button></div>%s</div>') % (
         eb('One-page fact sheet', 'Справка на одну страницу'),
@@ -712,7 +712,7 @@ def family():
                                             ('Exit: how and to whom the stake can be sold', 'Выход: как и кому можно продать долю')]),
         t('A minority stake in a private company is not easy to sell. No exit or protection of capital is promised.',
           'Миноритарную долю в частной компании продать непросто. Выход и сохранность капитала не гарантируются.', 'p', 'note'))
-    cards = [(' feat', 'Stake', 'Доля', 'THE FACES Ubud', 'THE FACES Ubud', 'USD 300,000', 'Up to 49% of an operating spa; operated by THE FACES; monthly report.',
+    cards = [(' feat', 'Stake', 'Доля', 'THE FACES Ubud', 'THE FACES Ubud', 'USD 250,000', 'Up to 49% of an operating spa; operated by THE FACES; monthly report.',
               'До 49% работающего спа; управляет THE FACES; ежемесячный отчёт.', 'accounts under NDA', 'отчётность по NDA', 'tea-room-wide.jpg', 'Yes', 'Да', 'No', 'Нет'),
              ('', 'Full business', 'Бизнес целиком', 'Premium salon, Canggu', 'Премиальный салон, Чангу', 'USD 318,750', '100% of a salon founded in 2024; you run it or hire a manager.',
               '100% салона, основанного в 2024 г.; управляете сами или нанимаете менеджера.', 'seller declares ≈ USD 87,500 a year', 'продавец заявляет ≈ 87 500 USD в год', None, 'No', 'Нет', 'Yes', 'Да'),

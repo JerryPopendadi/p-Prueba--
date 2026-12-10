@@ -120,16 +120,16 @@
   "fr": "Vous recevez / mois",
   "de": "Sie erhalten / Monat"
  },
- "USD 300,000 recovered in": {
-  "ru": "300 000 USD окупаются за",
-  "es": "USD 300.000 recuperados en",
-  "uk": "300 000 USD окупаються за",
-  "ar": "استرداد 300,000 دولار خلال",
-  "zh": "300,000 美元回收期",
-  "ja": "30万米ドルの回収期間",
-  "th": "คืนทุน 300,000 ดอลลาร์ใน",
-  "fr": "300 000 USD récupérés en",
-  "de": "300.000 USD zurück in"
+ "USD 250,000 recovered in": {
+  "ru": "250 000 USD окупаются за",
+  "es": "USD 250.000 recuperados en",
+  "uk": "250 000 USD окупаються за",
+  "ar": "استرداد 250,000 دولار خلال",
+  "zh": "250,000 美元回收期",
+  "ja": "25万米ドルの回収期間",
+  "th": "คืนทุน 250,000 ดอลลาร์ใน",
+  "fr": "250 000 USD récupérés en",
+  "de": "250.000 USD zurück in"
  },
  "≈ 2 years": {
   "ru": "≈ 2 года",
@@ -285,16 +285,16 @@
   "fr": "Pire cas : un mois en perte signifie 0 USD pour l'associé ce mois-là, et des réserves ou du capital supplémentaire peuvent être nécessaires.",
   "de": "Schlechtester Fall: Ein Verlustmonat bedeutet 0 USD für den Partner in diesem Monat, und Rücklagen oder zusätzliches Kapital können nötig sein."
  },
- "Three simple cases at a 50% profit share and the USD 300,000 entry price.": {
-  "ru": "Три простых сценария при доле прибыли 50% и цене входа 300 000 USD.",
-  "es": "Tres casos sencillos con un 50% del beneficio y el precio de entrada de USD 300.000.",
-  "uk": "Три прості сценарії за частки прибутку 50% і ціни входу 300 000 USD.",
-  "ar": "ثلاث حالات بسيطة بحصة أرباح 50% وسعر دخول 300,000 دولار.",
-  "zh": "按 50% 利润分成和 300,000 美元入股价格计算的三种简单情形。",
-  "ja": "利益配分50%、出資価格30万米ドルでの3つのシンプルなケース。",
-  "th": "สามกรณีง่าย ๆ ที่ส่วนแบ่งกำไร 50% และราคาเข้าร่วม 300,000 ดอลลาร์",
-  "fr": "Trois cas simples avec 50 % du bénéfice et un prix d'entrée de 300 000 USD.",
-  "de": "Drei einfache Fälle bei 50 % Gewinnanteil und 300.000 USD Einstiegspreis."
+ "Three simple cases at a 50% profit share and the USD 250,000 entry price.": {
+  "ru": "Три простых сценария при доле прибыли 50% и цене входа 250 000 USD.",
+  "es": "Tres casos sencillos con un 50% del beneficio y el precio de entrada de USD 250.000.",
+  "uk": "Три прості сценарії за частки прибутку 50% і ціни входу 250 000 USD.",
+  "ar": "ثلاث حالات بسيطة بحصة أرباح 50% وسعر دخول 250,000 دولار.",
+  "zh": "按 50% 利润分成和 250,000 美元入股价格计算的三种简单情形。",
+  "ja": "利益配分50%、出資価格25万米ドルでの3つのシンプルなケース。",
+  "th": "สามกรณีง่าย ๆ ที่ส่วนแบ่งกำไร 50% และราคาเข้าร่วม 250,000 ดอลลาร์",
+  "fr": "Trois cas simples avec 50 % du bénéfice et un prix d'entrée de 250 000 USD.",
+  "de": "Drei einfache Fälle bei 50 % Gewinnanteil und 250.000 USD Einstiegspreis."
  },
  "Signature treatments": {
   "ru": "Авторские процедуры",
@@ -383,5 +383,38 @@
   "th": "พิธีต้อนรับ",
   "fr": "Rituel d’accueil",
   "de": "Willkommensritual"
+ },
+ "≈ 2.8 years": {
+  "ru": "≈ 2,8 года",
+  "es": "≈ 2,8 años",
+  "uk": "≈ 2,8 року",
+  "ar": "≈ 2.8 سنوات",
+  "zh": "约 2.8 年",
+  "ja": "約2.8年",
+  "th": "≈ 2.8 ปี",
+  "fr": "≈ 2,8 ans",
+  "de": "≈ 2,8 Jahre"
+ },
+ "≈ 1.4 years": {
+  "ru": "≈ 1,4 года",
+  "es": "≈ 1,4 años",
+  "uk": "≈ 1,4 року",
+  "ar": "≈ 1.4 سنة",
+  "zh": "约 1.4 年",
+  "ja": "約1.4年",
+  "th": "≈ 1.4 ปี",
+  "fr": "≈ 1,4 an",
+  "de": "≈ 1,4 Jahre"
+ },
+ "USD 150,000 (test)": {
+  "ru": "150 000 USD (тест)",
+  "es": "USD 150.000 (prueba)",
+  "uk": "150 000 USD (тест)",
+  "ar": "150,000 دولار (اختبار)",
+  "zh": "15 万美元（测试）",
+  "ja": "15万米ドル（テスト）",
+  "th": "150,000 ดอลลาร์ (ทดสอบ)",
+  "fr": "150 000 USD (test)",
+  "de": "150.000 USD (Test)"
  }
 }

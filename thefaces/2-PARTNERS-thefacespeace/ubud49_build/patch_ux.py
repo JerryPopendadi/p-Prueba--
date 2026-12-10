@@ -104,7 +104,7 @@ assert len(_FAQ) >= 6
 _PAGE = 'https://thefacespeace.com/own-49-of-operating-spa-in-ubud-bali/'
 _LD = {"@context": "https://schema.org", "@graph": [
   {"@type": "WebPage", "@id": _PAGE + "#page", "url": _PAGE, "name": "Own 49% of an operating spa in Ubud, Bali | THE FACES", "inLanguage": "en",
-   "description": "One 49% stake in THE FACES Ubud, an operating spa in Kedewatan, Ubud. US$300,000 for up to 49% of the shares and up to 50% of the profit, paid monthly with a report. Profit varies and capital can be lost.",
+   "description": "One 49% stake in THE FACES Ubud, an operating spa in Kedewatan, Ubud. US$250,000 for up to 49% of the shares and up to 50% of the profit, paid monthly with a report. Profit varies and capital can be lost.",
    "about": {"@id": _PAGE + "#spa"}, "publisher": {"@id": "https://thefacespeace.com/#org"},
    "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "THE FACES Partners", "item": "https://thefacespeace.com/"}, {"@type": "ListItem", "position": 2, "name": "Ubud spa, 49% stake", "item": _PAGE}]}},
   {"@type": "Organization", "@id": "https://thefacespeace.com/#org", "name": "THE FACES", "url": "https://thefacespeace.com/", "email": "info@thefacespeace.com", "foundingDate": "2013",
@@ -223,7 +223,7 @@ T += [
 # ---- price-first hero, "what you are buying", form amount banner (form itself untouched) ----
 _old_htxt = body[body.index('    <div class="htxt">'):body.index('    <div class="fcard" id="tfl-form">')]
 _new_htxt = ('    <div class="htxt">\n      <span class="eb hx" id="tfl-eb">Exclusive business investment · Bali</span>\n'
-  '      <p class="price">$300,000 <span>USD</span></p>\n'
+  '      <p class="price">$250,000 <span>USD</span></p>\n'
   '      <h1 id="tfl-h1">Acquire 49% of an established luxury spa in Ubud.</h1>\n'
   '      <ul class="hticks"><li>Fully operational business, open for about 3 years</li><li>Existing clientele and a professional team</li><li>169 m² across two floors</li><li>Monthly profit participation, subject to actual performance</li></ul>\n'
   '    </div>\n')
@@ -231,7 +231,7 @@ body = body.replace(_old_htxt, _new_htxt, 1)
 _old_hmore = body[body.index('    <div class="hmore">'):body.index('  </div>\n</section>', body.index('    <div class="hmore">'))]
 body = body.replace(_old_hmore, '    <div class="hmore">\n      <div class="acts"><a class="btn btn-l" href="#tfl-form" data-go="hero">Request the financial &amp; investment pack</a></div>\n      <small class="note">For business partners only. Not a spa booking, not a public offer.</small>\n    </div>\n', 1)
 body = body.replace('      <h3>Request the Ubud investor pack</h3>\n      <p class="small">Terms, the next steps and a private call with the founders. About 1 minute. Confidential.</p>',
-  '      <div class="famt"><span>Investment amount</span><b>$300,000 USD</b></div>\n      <h3>Request the financial &amp; investment pack</h3>\n      <p class="small">Historical financials, valuation, floor plans and a private call with the founders. About 1 minute. Confidential.</p>\n      <p class="fother">Different budget? Tell us in the form: we also have other spa projects in Bali.</p>', 1)
+  '      <div class="famt"><span>Investment amount</span><b>$250,000 USD</b></div>\n      <h3>Request the financial &amp; investment pack</h3>\n      <p class="small">Historical financials, valuation, floor plans and a private call with the founders. About 1 minute. Confidential.</p>\n      <p class="fother">Different budget? Tell us in the form: we also have other spa projects in Bali.</p>', 1)
 assert 'class="famt"' in body and 'class="price"' in body
 body = body.replace('Get the Ubud investor pack', 'Request the financial &amp; investment pack')
 # the facts strip repeated the hero: replace it with what the investor receives
@@ -240,7 +240,7 @@ RCV = ('<section class="sec rcv" id="tfl-what">\n  <div class="c">\n    <span cl
   '      <a class="rc" href="#tfl-bld"><span class="rt">On this page</span><h3>Real plan of both floors</h3><p>Every zone and its area, from the design project.</p><span class="rl">See the plan ↓</span></a>\n'
   '      <a class="rc" href="#tfl-gal"><span class="rt">On this page</span><h3>Real photos of the business</h3><p>The spa as it operates today, not renders.</p><span class="rl">See the photos ↓</span></a>\n'
   '      <a class="rc pk" href="#tfl-form" data-go="what_financials"><span class="rt">In the pack · under NDA</span><h3>Documented revenue and monthly net profit</h3><p>Historical figures backed by statements and tax filings.</p><span class="rl">Request the pack →</span></a>\n'
-  '      <a class="rc pk" href="#tfl-form" data-go="what_valuation"><span class="rt">In the pack · under NDA</span><h3>Business valuation and price rationale</h3><p>How the $300,000 price for 49% is built.</p><span class="rl">Request the pack →</span></a>\n'
+  '      <a class="rc pk" href="#tfl-form" data-go="what_valuation"><span class="rt">In the pack · under NDA</span><h3>Business valuation and price rationale</h3><p>How the $250,000 price for 49% is built.</p><span class="rl">Request the pack →</span></a>\n'
   '      <a class="rc pk" href="#tfl-form" data-go="what_compare"><span class="rt">In the pack · under NDA</span><h3>Buying in vs. opening a spa from scratch</h3><p>Cost, time to open and risk, side by side.</p><span class="rl">Request the pack →</span></a>\n'
   '    </div>\n  </div>\n</section>\n')
 body = body.replace(_kn, RCV, 1)
@@ -296,7 +296,7 @@ T += [_RQ,
 ("Historical figures backed by statements and tax filings.", "Cifras históricas respaldadas por estados financieros y declaraciones fiscales.", "Исторические данные, подтверждённые отчётностью и налоговыми декларациями.", "Історичні дані, підтверджені звітністю та податковими деклараціями.", "أرقام تاريخية مدعومة بالقوائم المالية والإقرارات الضريبية.", "历史数据，有财务报表和纳税申报支持。", "決算書と納税申告で裏付けられた過去の実績。", "ตัวเลขย้อนหลังที่มีงบการเงินและแบบยื่นภาษียืนยัน", "Chiffres historiques étayés par les comptes et déclarations fiscales.", "Historische Zahlen, belegt durch Abschlüsse und Steuererklärungen."),
 ("Request the pack →", "Pedir el dossier →", "Запросить презентацию →", "Запросити презентацію →", "اطلب الملف ←", "索取资料 →", "資料を請求 →", "ขอเอกสาร →", "Demander le dossier →", "Unterlagen anfordern →"),
 ("Business valuation and price rationale", "Valoración del negocio y justificación del precio", "Оценка бизнеса и обоснование цены", "Оцінка бізнесу та обґрунтування ціни", "تقييم النشاط ومبررات السعر", "企业估值与定价依据", "事業評価と価格の根拠", "การประเมินมูลค่าธุรกิจและเหตุผลของราคา", "Valorisation de l’entreprise et justification du prix", "Unternehmensbewertung und Preisbegründung"),
-("How the $300,000 price for 49% is built.", "Cómo se calcula el precio de $300,000 por el 49%.", "Как сложилась цена $300 000 за 49%.", "Як сформована ціна $300 000 за 49%.", "كيف تم تحديد سعر 300,000 دولار مقابل 49%.", "49% 股份 30 万美元的定价依据。", "49%で$300,000という価格の算定方法。", "ราคา $300,000 สำหรับหุ้น 49% คำนวณมาอย่างไร", "Comment est construit le prix de 300 000 $ pour 49 %.", "Wie sich der Preis von 300.000 $ für 49 % ergibt."),
+("How the $250,000 price for 49% is built.", "Cómo se calcula el precio de $250,000 por el 49%.", "Как сложилась цена $250 000 за 49%.", "Як сформована ціна $250 000 за 49%.", "كيف تم تحديد سعر 250,000 دولار مقابل 49%.", "49% 股份 25 万美元的定价依据。", "49%で$250,000という価格の算定方法。", "ราคา $250,000 สำหรับหุ้น 49% คำนวณมาอย่างไร", "Comment est construit le prix de 250 000 $ pour 49 %.", "Wie sich der Preis von 250.000 $ für 49 % ergibt."),
 ("Buying in vs. opening a spa from scratch", "Entrar en un spa en marcha vs. abrir uno desde cero", "Доля в работающем SPA или открытие с нуля", "Частка в діючому SPA чи відкриття з нуля", "الدخول في سبا قائم مقابل افتتاح سبا من الصفر", "入股现有水疗中心 vs 从零开店", "既存スパへの出資 vs ゼロからの開業", "ร่วมลงทุนในสปาที่เปิดแล้ว เทียบกับเปิดใหม่จากศูนย์", "Entrer dans un spa existant ou en ouvrir un de zéro", "Einstieg in ein laufendes Spa vs. Neueröffnung"),
 ("Cost, time to open and risk, side by side.", "Coste, tiempo de apertura y riesgo, comparados.", "Стоимость, срок запуска и риски — рядом.", "Вартість, термін запуску та ризики — поруч.", "التكلفة ومدة الافتتاح والمخاطر جنبًا إلى جنب.", "成本、开业周期与风险并列对比。", "費用・開業までの期間・リスクを比較。", "เปรียบเทียบต้นทุน ระยะเวลาเปิด และความเสี่ยง", "Coût, délai d’ouverture et risques, côte à côte.", "Kosten, Zeit bis zur Eröffnung und Risiko im Vergleich."),
 ]

@@ -36,7 +36,7 @@ script = grab(r'<script data-cfasync.*?</script>')
 header = header.replace('Get the project pack', 'Get the Ubud investor pack')
 # faq: Ubud questions first
 faq = re.sub(r'<details open><summary>How much does a participation cost\?</summary>.*?</details>\s*<details><summary>Do you promise a return\?</summary>.*?</details>',
-             '<details open><summary>How much is the stake and what do I receive?</summary><p>US$300,000 for up to 49% of the shares and up to 50% of the profit, paid monthly with a report. Final terms are agreed in writing.</p></details>\n      <details><summary>Can I see the real accounts?</summary><p>Yes, under NDA: financial statements, tax filings, monthly revenue and guest numbers. You can also visit the spa as a guest. Profit varies and capital can be lost.</p></details>', faq, flags=re.S)
+             '<details open><summary>How much is the stake and what do I receive?</summary><p>US$250,000 for up to 49% of the shares and up to 50% of the profit, paid monthly with a report. Final terms are agreed in writing.</p></details>\n      <details><summary>Can I see the real accounts?</summary><p>Yes, under NDA: financial statements, tax filings, monthly revenue and guest numbers. You can also visit the spa as a guest. Profit varies and capital can be lost.</p></details>', faq, flags=re.S)
 assert 'Can I see the real accounts?' in faq
 cta = cta.replace('Request a partnership call', 'Get the Ubud investor pack')
 steps = steps.replace('Start with step 1', 'Get the Ubud investor pack')
@@ -60,13 +60,13 @@ hero = '''<section class="hero" id="tfl-hero">
       <span class="pill">One 49% stake available</span>
       <span class="eb" id="tfl-eb">THE FACES Ubud · Operating spa, partner wanted</span>
       <h1 id="tfl-h1">Own 49% of an operating spa in Ubud, Bali.</h1>
-      <p class="lead" id="tfl-lead">THE FACES Ubud has been open for about 3 years, with real guests and a trained team. A partner can acquire up to 49% of the shares for US$300,000 and receive up to 50% of the profit, paid monthly with a report.</p>
-      <div class="chips"><div><b>US$300,000</b><span>49% of the shares</span></div><div><b>≈3 years</b><span>operating in Ubud</span></div><div><b>Monthly</b><span>profit share and report</span></div></div>
+      <p class="lead" id="tfl-lead">THE FACES Ubud has been open for about 3 years, with real guests and a trained team. A partner can acquire up to 49% of the shares for US$250,000 and receive up to 50% of the profit, paid monthly with a report.</p>
+      <div class="chips"><div><b>US$250,000</b><span>49% of the shares</span></div><div><b>≈3 years</b><span>operating in Ubud</span></div><div><b>Monthly</b><span>profit share and report</span></div></div>
     </div>
     ''' + fcard + '''
     <div class="hmore">
       <ul class="ticks">
-        <li>US$300,000 · up to 49% of shares · up to 50% of profit</li>
+        <li>US$250,000 · up to 49% of shares · up to 50% of profit</li>
         <li>Open and operating: visit it, book a treatment, meet the team</li>
         <li>Accounts and guest numbers shared under NDA</li>
         <li>Fully managed by THE FACES, with monthly reporting</li>
@@ -82,7 +82,7 @@ hero = '''<section class="hero" id="tfl-hero">
 
 <section class="kn">
   <div class="c kn-g">
-    <div class="kn-i"><strong>US$300,000</strong><span>for up to 49% of the shares</span></div>
+    <div class="kn-i"><strong>US$250,000</strong><span>for up to 49% of the shares</span></div>
     <div class="kn-i"><strong>≈3 years</strong><span>operating in Ubud</span></div>
     <div class="kn-i"><strong>4.9 ★</strong><span>855 Google reviews</span></div>
     <div class="kn-i"><strong>Monthly</strong><span>reporting to every partner</span></div>
@@ -125,7 +125,7 @@ hero = '''<section class="hero" id="tfl-hero">
     <h2 style="max-width:820px">Terms, in plain words</h2>
     <div class="g3" style="margin-top:36px">
       <div class="card"><h3>Terms</h3><ul class="ul">
-        <li>Investment: US$300,000</li>
+        <li>Investment: US$250,000</li>
         <li>Up to 49% of shares and up to 50% of profit</li>
         <li>Profit share paid monthly, with a monthly financial report</li>
         <li>Trademark and management stay with the founders</li>
@@ -168,7 +168,7 @@ css += '\n/* immersive */\n#tfl .hero{min-height:100svh;overflow:hidden;backgrou
 
 # ---- luxury: offer ledger + gallery ----
 _CTA = '<a class="btn" href="#tfl-form" data-go="offer">Get the Ubud investor pack</a><a class="btn btn-o" href="https://calendar.app.google/b7nddp1H5fBoGYT98" target="_blank" rel="noopener" data-cal="offer">Book a private call</a>'
-_rows = [('Location', 'Ubud'), ('Stage', 'Operating'), ('Participation', 'US$300,000'), ('Stake', 'Up to 49% of shares · up to 50% of profit'), ('Format', 'Wellness spa'), ('Key fact', 'Verified accounts on request'), ('Payouts', 'Monthly share of profit with a financial report · THE FACES runs daily operations')]
+_rows = [('Location', 'Ubud'), ('Stage', 'Operating'), ('Participation', 'US$250,000'), ('Stake', 'Up to 49% of shares · up to 50% of profit'), ('Format', 'Wellness spa'), ('Key fact', 'Verified accounts on request'), ('Payouts', 'Monthly share of profit with a financial report · THE FACES runs daily operations')]
 _led = ''.join('<div><dt>' + a + '</dt><dd' + (' class="big"' if a == 'Participation' else '') + '>' + b + '</dd></div>' for a, b in _rows)
 OFFER = ('<section class="sec offer" id="tfl-offer">\n  <div class="c offg">\n    <div class="offl">\n'
  '      <span class="eb">The offer at a glance</span>\n      <h2>One stake, in one operating spa</h2>\n'
@@ -403,7 +403,7 @@ for _k in d:
             d[_k][_l] = re.sub(r'(\d{3}) (000)', '\\1\u00a0\\2', d[_k][_l]).replace('000 US$', '000\u00a0US$')
 js = js[:m.start(1)] + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + js[m.end(1):]
 
-_ld_old = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"DaySpa","name":"THE FACES Ubud","url":"https://thefacespeace.com/own-49-of-operating-spa-in-ubud-bali/","address":{"@type":"PostalAddress","streetAddress":"Jl. Raya Lungsiakan, Kedewatan","addressLocality":"Ubud","addressRegion":"Bali","postalCode":"80571","addressCountry":"ID"},"openingHours":"Mo-Su 10:00-22:00","email":"info@thefacespeace.com"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is the stake and what do I receive?","acceptedAnswer":{"@type":"Answer","text":"US$300,000 for up to 49% of the shares and up to 50% of the profit, paid monthly with a report. Final terms are agreed in writing."}},{"@type":"Question","name":"Can I see the real accounts?","acceptedAnswer":{"@type":"Answer","text":"Yes, under NDA: financial statements, tax filings, monthly revenue and guest numbers. You can also visit the spa as a guest. Profit varies and capital can be lost."}}]}]}</script>
+_ld_old = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"DaySpa","name":"THE FACES Ubud","url":"https://thefacespeace.com/own-49-of-operating-spa-in-ubud-bali/","address":{"@type":"PostalAddress","streetAddress":"Jl. Raya Lungsiakan, Kedewatan","addressLocality":"Ubud","addressRegion":"Bali","postalCode":"80571","addressCountry":"ID"},"openingHours":"Mo-Su 10:00-22:00","email":"info@thefacespeace.com"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is the stake and what do I receive?","acceptedAnswer":{"@type":"Answer","text":"US$250,000 for up to 49% of the shares and up to 50% of the profit, paid monthly with a report. Final terms are agreed in writing."}},{"@type":"Question","name":"Can I see the real accounts?","acceptedAnswer":{"@type":"Answer","text":"Yes, under NDA: financial statements, tax filings, monthly revenue and guest numbers. You can also visit the spa as a guest. Profit varies and capital can be lost."}}]}]}</script>
 '''
 head = head.replace('family=Cormorant+Garamond:wght@400;500;600&amp;family=Montserrat:wght@300;400;500;600;700', 'family=Montserrat:wght@200;300;400;500;600;700')
 out = (head + body + ld + js).replace("'Cormorant Garamond',Georgia,serif","Montserrat,Arial,sans-serif").replace('"Cormorant Garamond",Georgia,serif','Montserrat,Arial,sans-serif') + '\n'
