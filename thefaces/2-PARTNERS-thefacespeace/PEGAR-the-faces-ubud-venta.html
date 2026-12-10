@@ -579,6 +579,14 @@ html.tfl-noscroll,html.tfl-noscroll body{overflow:hidden}
 #tfl .rc p{font-size:15px;margin:0}
 #tfl .rc .rl{margin-top:auto;padding-top:6px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
 @media(max-width:900px){#tfl .rcvg{grid-template-columns:1fr;gap:12px}#tfl .rc,#tfl .rc.pk{grid-column:auto;padding:22px 20px}#tfl .hero .hmore .acts{display:none}#tfl .famt b{font-size:22px}}
+
+#tfl .topr .tl{white-space:nowrap}
+@media(min-width:901px){#tfl .hero .hgrid{grid-template-rows:auto 1fr!important}#tfl .hero .hgrid>.hmore{align-self:start!important;margin-top:30px}}
+@media(max-width:900px){
+#tfl .story .stick:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(13,21,17,.15) 0%,rgba(13,21,17,.45) 35%,rgba(13,21,17,.9) 100%)}
+#tfl .story .scopy{z-index:2}
+#tfl .story .scopy h2,#tfl .story .scopy p,#tfl .story .scopy .eb{text-shadow:0 2px 16px rgba(0,0,0,.6)}
+}
 </style>
 
 <div id="tfl" data-tf-lang-root="" lang="en">

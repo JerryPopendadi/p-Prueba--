@@ -302,3 +302,15 @@ T += [_RQ,
 ]
 T += [("Message us on Telegram", "O escríbenos por Telegram", "Или напишите в Telegram", "Або напишіть у Telegram", "أو راسلنا عبر تيليغرام", "或通过 Telegram 联系", "Telegramで連絡する", "หรือทักเราทาง Telegram", "Ou écrivez-nous sur Telegram", "Oder per Telegram")]
 T += [("Include your country code", "Incluye el prefijo de tu país", "Укажите код страны", "Вкажіть код країни", "أضف رمز الدولة", "请填写国家区号", "国番号を含めてください", "ใส่รหัสประเทศ", "Indiquez l’indicatif du pays", "Mit Ländervorwahl")]
+
+# ---- visual polish (Dec 2026): header phone on one line, hero CTA under the ticks, readable story text on mobile ----
+css6 = r"""
+#tfl .topr .tl{white-space:nowrap}
+@media(min-width:901px){#tfl .hero .hgrid{grid-template-rows:auto 1fr!important}#tfl .hero .hgrid>.hmore{align-self:start!important;margin-top:30px}}
+@media(max-width:900px){
+#tfl .story .stick:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(13,21,17,.15) 0%,rgba(13,21,17,.45) 35%,rgba(13,21,17,.9) 100%)}
+#tfl .story .scopy{z-index:2}
+#tfl .story .scopy h2,#tfl .story .scopy p,#tfl .story .scopy .eb{text-shadow:0 2px 16px rgba(0,0,0,.6)}
+}
+"""
+head = head.replace('</style>', css6 + '</style>', 1)
