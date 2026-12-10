@@ -377,3 +377,14 @@ body.tful-body #tfc{display:none!important}
 #tful .hero.fam .sheet .src{padding:10px 28px 24px}
 @media(max-width:900px){#tful .hero.fam .fam-g{grid-template-columns:1fr}}
 @media(max-width:600px){#tful .hero.fam .sheet dl{grid-template-columns:1fr}#tful .hero.fam .sheet dd{border-top:0;padding-top:2px}#tful .hero.fam .sheet dt{padding-bottom:0}#tful .hero.fam .sheet dl>dt:first-child{border-top:0}}
+
+/* floor plans */
+#tful .plans{margin-top:40px}
+#tful .pl-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 10px}
+#tful .pl{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+#tful .pl:hover{border-color:var(--gold);transform:translateY(-2px)}
+#tful .pl img{display:block;width:100%;height:420px;object-fit:contain;background:#fff}
+#tful .pl span{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;padding:10px 4px 2px}
+#tful .pl span i{font-style:normal;color:var(--gold)}
+#tful .sec.dark .plans h3,#tful .sec.dark .plans .small{color:#fff}
+@media(max-width:600px){#tful .pl-g{grid-template-columns:1fr}#tful .pl img{height:360px}}

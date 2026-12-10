@@ -603,5 +603,60 @@
   "th": "กำไรบางส่วนอาจถูกเก็บเป็นเงินสำรองสำหรับการซ่อมแซม ฤดูกาลที่ซบเซา หรือหนี้ เลื่อนแถบเพื่อดูว่ากำไรรายเดือนหนึ่ง ๆ มีความหมายต่อคุณอย่างไร",
   "fr": "Une partie du bénéfice peut être conservée en réserve pour les réparations, les saisons creuses ou les dettes. Faites glisser le curseur pour voir ce qu’un bénéfice mensuel donné signifierait pour vous.",
   "de": "Ein Teil des Gewinns kann als Reserve für Reparaturen, schwächere Saisons oder Schulden einbehalten werden. Ziehen Sie den Regler, um zu sehen, was ein bestimmter Monatsgewinn für Sie bedeuten würde."
+ },
+ "Floor plans of both floors": {
+  "ru": "Планы обоих этажей",
+  "es": "Planos de las dos plantas",
+  "uk": "Плани обох поверхів",
+  "ar": "مخططات الطابقين",
+  "zh": "两层平面图",
+  "ja": "両フロアの平面図",
+  "th": "แปลนชั้นทั้งสองชั้น",
+  "fr": "Plans des deux niveaux",
+  "de": "Grundrisse beider Etagen"
+ },
+ "From the 2023 interior design project. Tap a plan to open it full size.": {
+  "ru": "Из дизайн-проекта интерьера 2023 года. Нажмите на план, чтобы открыть его целиком.",
+  "es": "Del proyecto de interiorismo de 2023. Toca un plano para verlo a tamaño completo.",
+  "uk": "З дизайн-проєкту інтер’єру 2023 року. Натисніть на план, щоб відкрити його повністю.",
+  "ar": "من مشروع التصميم الداخلي لعام 2023. اضغط على المخطط لفتحه بالحجم الكامل.",
+  "zh": "出自 2023 年室内设计方案。点击平面图可查看大图。",
+  "ja": "2023年のインテリアデザイン計画より。平面図をタップすると全体を表示します。",
+  "th": "จากโครงการออกแบบภายในปี 2023 แตะที่แปลนเพื่อเปิดดูขนาดเต็ม",
+  "fr": "Issus du projet d’architecture intérieure de 2023. Touchez un plan pour l’ouvrir en grand.",
+  "de": "Aus dem Innenarchitektur-Projekt 2023. Tippen Sie auf einen Plan, um ihn in voller Größe zu öffnen."
+ },
+ "Ground floor · 79 m²": {
+  "ru": "Первый этаж · 79 м²",
+  "es": "Planta baja · 79 m²",
+  "uk": "Перший поверх · 79 м²",
+  "ar": "الطابق الأرضي · 79 م²",
+  "zh": "一层 · 79 m²",
+  "ja": "1階・79 m²",
+  "th": "ชั้นล่าง · 79 ตร.ม.",
+  "fr": "Rez-de-chaussée · 79 m²",
+  "de": "Erdgeschoss · 79 m²"
+ },
+ "Second floor · 90 m²": {
+  "ru": "Второй этаж · 90 м²",
+  "es": "Primera planta · 90 m²",
+  "uk": "Другий поверх · 90 м²",
+  "ar": "الطابق الأول · 90 م²",
+  "zh": "二层 · 90 m²",
+  "ja": "2階・90 m²",
+  "th": "ชั้นสอง · 90 ตร.ม.",
+  "fr": "Étage · 90 m²",
+  "de": "Obergeschoss · 90 m²"
+ },
+ "Labels in Russian, from the designer’s drawings. The layout today may differ in details; the measured plans are in the investor pack.": {
+  "ru": "Подписи на русском — из чертежей дизайнера. Сегодняшняя расстановка может отличаться в деталях; обмерные планы — в пакете для инвестора.",
+  "es": "Rótulos en ruso, de los dibujos de la diseñadora. La distribución actual puede variar en detalles; los planos con medidas están en el dossier para inversores.",
+  "uk": "Підписи російською — з креслень дизайнера. Сьогоднішнє розташування може відрізнятися в деталях; обмірні плани — у пакеті для інвестора.",
+  "ar": "التسميات باللغة الروسية من رسومات المصممة. قد يختلف التوزيع الحالي في التفاصيل؛ المخططات المقيسة ضمن حزمة المستثمر.",
+  "zh": "标注为俄文，来自设计师图纸。目前的布置在细节上可能不同；实测图纸在投资者资料包中。",
+  "ja": "ラベルはデザイナーの図面のロシア語表記です。現在のレイアウトは細部が異なる場合があります。実測図は投資家向け資料に含まれます。",
+  "th": "ป้ายกำกับเป็นภาษารัสเซียจากแบบของนักออกแบบ การจัดวางปัจจุบันอาจต่างไปในรายละเอียด แปลนที่วัดจริงอยู่ในชุดข้อมูลสำหรับนักลงทุน",
+  "fr": "Légendes en russe, issues des dessins de la designer. L’aménagement actuel peut différer dans le détail ; les plans cotés sont dans le dossier investisseur.",
+  "de": "Beschriftungen auf Russisch, aus den Zeichnungen der Designerin. Die heutige Einrichtung kann im Detail abweichen; die vermessenen Pläne sind im Investorenpaket."
  }
 }

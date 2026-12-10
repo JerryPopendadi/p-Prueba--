@@ -503,6 +503,17 @@ def research():
         t('Our website, our Instagram, the founders’ video and the spa on the map: all public, all real.', 'Наш сайт, Instagram, видео основателей и спа на карте — всё публично и по-настоящему.', 'p', 'small'), cards)
 
 
+def plans():
+    fl = [('plan-ground.jpg', 'Ground floor · 79 m²', 'Первый этаж · 79 м²'), ('plan-upper.jpg', 'Second floor · 90 m²', 'Второй этаж · 90 м²')]
+    cards = ''.join('<a class="pl" href="%s/img/%s" target="_blank" rel="noopener" data-cta="plan_%d"><img src="%s/img/%s" alt="%s" loading="lazy"><span>%s <i aria-hidden="true">↗</i></span></a>'
+                    % (A, f, i, A, f, tt(en, ru), t(en, ru)) for i, (f, en, ru) in enumerate(fl))
+    return '<div class="plans rv">%s%s<div class="pl-g">%s</div>%s</div>' % (
+        t('Floor plans of both floors', 'Планы обоих этажей', 'h3'),
+        t('From the 2023 interior design project. Tap a plan to open it full size.', 'Из дизайн-проекта интерьера 2023 года. Нажмите на план, чтобы открыть его целиком.', 'p', 'small'), cards,
+        t('Labels in Russian, from the designer’s drawings. The layout today may differ in details; the measured plans are in the investor pack.',
+          'Подписи на русском — из чертежей дизайнера. Сегодняшняя расстановка может отличаться в деталях; обмерные планы — в пакете для инвестора.', 'p', 'tiny'))
+
+
 def call_btn(cls='btn o'):
     return '<a class="%s" href="#" data-call>%s</a>' % (cls, t('Book a private call', 'Записаться на звонок'))
 
@@ -545,7 +556,7 @@ def lifestyle():
           'Бали — это контекст, а не обещание: оценивать здесь можно работающий бизнес, в который можно зайти, познакомиться с командой и увидеть его в работе.', 'p'),
         img('tea-room.jpg', 'Tea ritual room', 'Tea ritual room', 'Чайная комната'), img('lounge-gold.jpg', 'Lounge', 'Lounge', 'Лаунж'),
         img('tea-jars.jpg', 'Five-element teas', 'Five-element teas', 'Чаи пяти стихий'), gallery([GAL[2], ('tea-pour.jpg', 'Tea', 'After the treatment', 'После процедуры'),
-                                                                                                 ('head-spa.jpg', 'Head spa', 'Head spa ritual', 'Хед-спа ритуал'), GAL[3]]), facts_note())
+                                                                                                 ('head-spa.jpg', 'Head spa', 'Head spa ritual', 'Хед-спа ритуал'), GAL[3]]) + plans(), facts_note())
     skip = [('Finding and negotiating a site', 'Поиск и аренда помещения'), ('Design and build-out', 'Дизайн и строительство'),
             ('Licences and setup', 'Лицензии и запуск'), ('Hiring and training a team', 'Набор и обучение команды'), ('The first months of finding guests', 'Первые месяцы поиска гостей')]
     h += ('<section class="sec alt" id="skip"><div class="c g2"><div class="rv">%s%s%s</div><div class="card rv"><h3>%s</h3><ul class="ticks cross">%s</ul>%s</div></div></section>') % (
@@ -621,7 +632,7 @@ def investor():
         eb('04 · The asset', '04 · Объект'), t('What you would own a part of.', 'Часть чего вы будете владеть.', 'h2'),
         t('A two-floor beauty and wellness spa in Kedewatan, Ubud: reception and lounge, treatment rooms, a tea ritual room and a head spa. Visit it as a guest before the NDA.',
           'Двухэтажный бьюти- и wellness-спа в Кедеватане, Убуд: ресепшн и лаунж, процедурные кабинеты, чайная комната и хед-спа. До NDA его можно посетить как гость.', 'p', 'lead'),
-        video_tour('Inside THE FACES Ubud', 'Внутри THE FACES Ubud'), gallery(GAL))
+        video_tour('Inside THE FACES Ubud', 'Внутри THE FACES Ubud'), gallery(GAL) + plans())
     docs = [('Sales by month (24 months)', 'Продажи по месяцам (24 месяца)'), ('Cash and bank statements', 'Остатки и банковские выписки'), ('Payroll', 'Фонд оплаты труда'),
             ('Lease: term, rent, renewal', 'Аренда: срок, ставка, продление'), ('Debt and other liabilities', 'Долг и прочие обязательства'), ('Reserves and payout history', 'Резервы и история выплат'),
             ('Tax filings', 'Налоговая отчётность'), ('Company: PT PMA deed, AHU, NIB, shareholder list', 'Компания: устав PT PMA, AHU, NIB, список акционеров'),
@@ -661,7 +672,7 @@ def operating():
         eb('01 · Team and daily operations', '01 · Команда и ежедневная работа'), t('The team runs the spa. That is the core of the proposal.', 'Спа управляет команда. Это суть предложения.', 'h2'),
         t('The founders keep the brand and the management. The team in Ubud handles the daily work:', 'Бренд и управление остаются у основателей. Команда в Убуде ведёт ежедневную работу:', 'p'),
         ''.join(t(a, b, 'li') for a, b in ops), img('tea-room-wide.jpg', 'Welcome room', 'Welcome room', 'Зона приёма'),
-        img('face-massage.jpg', 'Face massage', 'Treatments', 'Процедуры'), img('brand-towel.jpg', 'THE FACES', 'Brand standards', 'Стандарты бренда'), founders() + media() + research())
+        img('face-massage.jpg', 'Face massage', 'Treatments', 'Процедуры'), img('brand-towel.jpg', 'THE FACES', 'Brand standards', 'Стандарты бренда'), plans() + founders() + media() + research())
     gov = [('Daily operations', 'Ежедневная работа', 'pub', 'Run by THE FACES', 'Ведёт THE FACES'),
            ('Annual budget and large spending', 'Годовой бюджет и крупные расходы', 'agr', 'Who approves, above which amount', 'Кто утверждает и с какой суммы'),
            ('Hiring of key managers', 'Найм ключевых менеджеров', 'agr', 'Information or approval right', 'Право на информацию или на согласие'),
@@ -780,7 +791,7 @@ def family():
         eb('04 · See it together', '04 · Посмотрите вместе'), t('A place your family can walk into.', 'Место, куда ваша семья может прийти.', 'h2'),
         t('Book a treatment together, meet the team and see the rooms. Then decide with the accounts in front of you.',
           'Запишитесь на процедуру вместе, познакомьтесь с командой и посмотрите кабинеты. А решение принимайте, держа перед глазами отчётность.', 'p', 'lead'),
-        video_tour('THE FACES Ubud', 'THE FACES Ubud'), gallery(GAL), founders() + media() + research())
+        video_tour('THE FACES Ubud', 'THE FACES Ubud'), gallery(GAL) + plans(), founders() + media() + research())
     qs = [('Who in our family will hold the stake?', 'Кто в нашей семье будет владельцем доли?'), ('What do we see every month?', 'Что мы будем видеть каждый месяц?'),
           ('What do we vote on?', 'По каким вопросам мы голосуем?'), ('How much is kept as reserves?', 'Сколько остаётся в резерве?'),
           ('What if we need the money back?', 'Что, если нам понадобятся деньги?'), ('What if the spa needs more capital?', 'Что, если спа понадобится капитал?')]

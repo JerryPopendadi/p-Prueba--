@@ -180,6 +180,10 @@ BLD = ('<section class="sec bld" id="tfl-bld">\n  <div class="c">\n    <span cla
   '    <p class="fl">Ground floor · 79 m²</p>\n    ' + _zs([('Reception and lounge', '24.6 m²', 5, False), ('Treatment hall', '41.7 m²', 8.2, True), ('Foyer, WCs, stairs', '12.9 m²', 3.1, False)]) + '\n'
   '    <p class="fl">Second floor · 90 m²</p>\n    ' + _zs([('Cosmetology room', '25.4 m²', 5.2, True), ('Head spa and massage zone', '43.7 m²', 8.8, True), ('Relax, stairs, technical', '20.7 m²', 3, False)]) + '\n'
   '    <p class="legal">Schematic, not to scale. Green: treatment areas. Areas from the 2023 interior design project; measured plans are part of the investor pack.</p>\n'
+  '    <h3 class="plh">Floor plans of both floors</h3>\n    <p class="plp">From the 2023 interior design project. Tap a plan to open it full size.</p>\n'
+  '    <div class="plg"><a class="plc" href="https://thefacespeace.com/wp-content/plugins/thefaces-ubud-landings/assets/img/plan-ground.jpg" target="_blank" rel="noopener" data-go="plan_ground"><img src="https://thefacespeace.com/wp-content/plugins/thefaces-ubud-landings/assets/img/plan-ground.jpg" alt="Ground floor plan, THE FACES Ubud" loading="lazy" width="1033" height="1800"><span>Ground floor · 79 m²</span></a>'
+  '<a class="plc" href="https://thefacespeace.com/wp-content/plugins/thefaces-ubud-landings/assets/img/plan-upper.jpg" target="_blank" rel="noopener" data-go="plan_upper"><img src="https://thefacespeace.com/wp-content/plugins/thefaces-ubud-landings/assets/img/plan-upper.jpg" alt="Second floor plan, THE FACES Ubud" loading="lazy" width="1150" height="1620"><span>Second floor · 90 m²</span></a></div>\n'
+  '    <p class="legal">Labels in Russian, from the designer’s drawings. The layout today may differ in details; the measured plans are in the investor pack.</p>\n'
   '    <div class="acts" style="margin-top:22px"><a class="btn" href="#tfl-form" data-go="building">Get the Ubud investor pack</a></div>\n'
   '  </div>\n</section>\n\n')
 assert '<section class="story" id="tfl-reel">' in body
@@ -194,8 +198,21 @@ css4 = r"""
 #tfl .bld .zn{font-size:16.5px;font-weight:500;line-height:1.3;color:var(--ink)}
 #tfl .bld .za{font-size:14px;color:var(--muted)}
 @media(max-width:700px){#tfl .bld .zs{flex-direction:column;gap:8px}#tfl .bld .z{flex:none!important;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px}#tfl .bld .za{white-space:nowrap}}
+#tfl .bld .plh{font-size:24px;font-weight:300;margin:40px 0 6px}
+#tfl .bld .plp{font-size:14px;color:var(--muted);margin:0 0 16px}
+#tfl .bld .plg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 12px}
+#tfl .bld .plc{display:block;background:#fff;border:1.5px solid #D9CFBD;border-radius:20px;padding:12px;text-decoration:none;color:var(--ink)}
+#tfl .bld .plc:hover{border-color:var(--gold)}
+#tfl .bld .plc img{display:block;width:100%;height:440px;object-fit:contain}
+#tfl .bld .plc span{display:block;font-size:14.5px;font-weight:500;padding:10px 4px 2px}
+@media(max-width:700px){#tfl .bld .plg{grid-template-columns:1fr}#tfl .bld .plc img{height:380px}}
 """
 head = head.replace('</style>', css4 + '</style>', 1)
+T += [
+("Floor plans of both floors", "Planos de las dos plantas", "Планы обоих этажей", "Плани обох поверхів", "مخططات الطابقين", "两层平面图", "両フロアの平面図", "แปลนชั้นทั้งสองชั้น", "Plans des deux niveaux", "Grundrisse beider Etagen"),
+("From the 2023 interior design project. Tap a plan to open it full size.", "Del proyecto de interiorismo de 2023. Toca un plano para verlo a tamaño completo.", "Из дизайн-проекта интерьера 2023 года. Нажмите на план, чтобы открыть его целиком.", "З дизайн-проєкту інтер’єру 2023 року. Натисніть на план, щоб відкрити його повністю.", "من مشروع التصميم الداخلي لعام 2023. اضغط على المخطط لفتحه بالحجم الكامل.", "出自 2023 年室内设计方案。点击平面图可查看大图。", "2023年のインテリアデザイン計画より。平面図をタップすると全体を表示します。", "จากโครงการออกแบบภายในปี 2023 แตะที่แปลนเพื่อเปิดดูขนาดเต็ม", "Issus du projet d’architecture intérieure de 2023. Touchez un plan pour l’ouvrir en grand.", "Aus dem Innenarchitektur-Projekt 2023. Tippen Sie auf einen Plan, um ihn in voller Größe zu öffnen."),
+("Labels in Russian, from the designer’s drawings. The layout today may differ in details; the measured plans are in the investor pack.", "Rótulos en ruso, de los dibujos de la diseñadora. La distribución actual puede variar en detalles; los planos con medidas están en el dossier para inversores.", "Подписи на русском — из чертежей дизайнера. Сегодняшняя расстановка может отличаться в деталях; обмерные планы — в пакете для инвестора.", "Підписи російською — з креслень дизайнера. Сьогоднішнє розташування може відрізнятися в деталях; обмірні плани — у пакеті для інвестора.", "التسميات باللغة الروسية من رسومات المصممة. قد يختلف التوزيع الحالي في التفاصيل؛ المخططات المقيسة ضمن حزمة المستثمر.", "标注为俄文，来自设计师图纸。目前的布置在细节上可能不同；实测图纸在投资者资料包中。", "ラベルはデザイナーの図面のロシア語表記です。現在のレイアウトは細部が異なる場合があります。実測図は投資家向け資料に含まれます。", "ป้ายกำกับเป็นภาษารัสเซียจากแบบของนักออกแบบ การจัดวางปัจจุบันอาจต่างไปในรายละเอียด แปลนที่วัดจริงอยู่ในชุดข้อมูลสำหรับนักลงทุน", "Légendes en russe, issues des dessins de la designer. L’aménagement actuel peut différer dans le détail ; les plans cotés sont dans le dossier investisseur.", "Beschriftungen auf Russisch, aus den Zeichnungen der Designerin. Die heutige Einrichtung kann im Detail abweichen; die vermessenen Pläne sind im Investorenpaket."),
+]
 T += [
 ("The building", "El edificio", "Здание", "Будівля", "المبنى", "建筑", "建物", "อาคาร", "Le bâtiment", "Das Gebäude"),
 ("Two floors, about 169 m²", "Dos plantas, unos 169 m²", "Два этажа, около 169 м²", "Два поверхи, близько 169 м²", "طابقان بمساحة 169 م² تقريبًا", "两层，约 169 平方米", "2フロア、約169m²", "สองชั้น พื้นที่ประมาณ 169 ตร.ม.", "Deux niveaux, environ 169 m²", "Zwei Etagen, rund 169 m²"),
