@@ -1,5 +1,5 @@
 === THE FACES · Ubud landings ===
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 Requires at least: 5.8
 Requires PHP: 7.4
 
