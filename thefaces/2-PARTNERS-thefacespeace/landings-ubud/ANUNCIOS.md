@@ -100,10 +100,16 @@ Todos los eventos se envían a `dataLayer`; GTM decide adónde van, así no se d
 
 | Evento | Cuándo se lanza | Uso |
 |---|---|---|
-| `cta_click` | Clic en cualquier botón con `data-cta` (parámetro `cta`) o en «Book a private call» (`cta=call`) | Interés |
-| `simulator_use` | Primer cambio en el simulador o primer preset, una vez por página | Interés cualificado |
-| `lead_start` | Primer foco en el formulario | Embudo |
-| `lead_submit` (+ `generate_lead`) | **Solo** cuando Forminator 703 confirma el envío (plugin en modo «Forminator form»). En la vista previa sin WordPress no se lanza: el formulario prepara el mensaje para email, WhatsApp o copiar. | Conversión principal |
+| `thefaces_cta` | Clic en un botón con `data-cta` (parámetro `cta`), también los planos y la ficha | Interés |
+| `thefaces_whatsapp_click` / `thefaces_telegram_click` | Clic en WhatsApp o Telegram (botones, barra fija y burbujas) | Interés |
+| `thefaces_booking_click` | Clic en «Book a private call» | Interés alto |
+| `thefaces_instagram_click` / `thefaces_verify_click` | Clic en los enlaces de «Compruébanos tú mismo» (Instagram / web, YouTube, Maps) | Confianza |
+| `thefaces_video_play` | Reproducción del vídeo de los fundadores (parámetro `video`) | Confianza |
+| `thefaces_simulator_use` | Primer movimiento del deslizador, una vez por página | Interés cualificado |
+| `thefaces_form_start` | Primer foco en el formulario | Embudo |
+| `generate_lead` | **Solo** cuando Forminator 703 confirma el envío (plugin en modo «Forminator form»). | Conversión principal |
 | `call_booked` | **No se puede lanzar desde la página.** Hay que tomarlo de la confirmación del calendario (página de gracias con la etiqueta o conteo manual en la hoja de leads). | Conversión de negocio |
 
-Qué evaluar: **coste por contacto cualificado** (`lead_submit` con horizonte de 0 a 12 meses) y **coste por llamada agendada** (`call_booked`), además del CPC y el CTR.
+Los nombres son los mismos que en el resto de thefacespeace.com (página Ubud 49 %, barra de contacto, Waterfall, Hub), así los activadores de Tag Manager ya existentes los recogen.
+
+Qué evaluar: **coste por contacto cualificado** (`generate_lead` con horizonte de 0 a 12 meses) y **coste por llamada agendada** (`call_booked`), además del CPC y el CTR.

@@ -181,7 +181,7 @@
   var PRESETS = { mixed: [7500, 7500, 12500, 12500, 12500, 12500, 12500, 12500, 15000, 15000, 15000, 15000], p6: Array(12).fill(7500), p8: Array(12).fill(12500), p10: Array(12).fill(15000), stress: Array(12).fill(0) };
   $$('[data-sim]').forEach(function (sim) {
     var used = false;
-    function use() { if (!used) { used = true; track('simulator_use'); } }
+    function use() { if (!used) { used = true; track('thefaces_simulator_use'); } }
     sim.addEventListener('input', function (e) {
       use();
       var t = e.target;
@@ -227,17 +227,18 @@
       r.style.setProperty('--v', (p / (+r.max || 30000) * 100) + '%');
       set('need', usd(Math.ceil(price / 3 / 12 / sh / 100) * 100));
     }
-    r.addEventListener('input', function () { if (!used) { used = true; track('simulator_use'); } upd(); });
+    r.addEventListener('input', function () { if (!used) { used = true; track('thefaces_simulator_use'); } upd(); });
     upd();
   });
   function waLink(text) { return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(text); }
   var WAMSG = {"en": "Hello THE FACES, I am interested in the 49% stake in THE FACES Ubud for USD 250,000. Please send me the financial and investment pack.", "es": "Hola THE FACES, me interesa la participación del 49% en THE FACES Ubud por 250.000 USD. Por favor, enviadme el dossier financiero y de inversión.", "ru": "Здравствуйте, THE FACES! Меня интересует доля 49% в THE FACES Ubud за 250 000 USD. Пришлите, пожалуйста, финансовую презентацию.", "uk": "Вітаю, THE FACES! Мене цікавить частка 49% у THE FACES Ubud за 250 000 USD. Надішліть, будь ласка, фінансову презентацію.", "ar": "مرحباً THE FACES، أنا مهتم بحصة 49٪ في THE FACES Ubud مقابل 250,000 دولار أمريكي. أرجو إرسال الملف المالي والاستثماري.", "zh": "您好 THE FACES，我对以 250,000 美元收购 THE FACES Ubud 49% 股份感兴趣，请发送财务与投资资料。", "ja": "THE FACES 様、THE FACES Ubud の49%持分（250,000 USD）に関心があります。財務・投資資料をお送りください。", "th": "สวัสดี THE FACES ฉันสนใจหุ้น 49% ใน THE FACES Ubud ราคา 250,000 USD กรุณาส่งข้อมูลการเงินและการลงทุนให้ด้วย", "fr": "Bonjour THE FACES, je suis intéressé(e) par la participation de 49 % dans THE FACES Ubud pour 250 000 USD. Merci de m'envoyer le dossier financier.", "de": "Hallo THE FACES, ich interessiere mich für die 49-%-Beteiligung an THE FACES Ubud für 250.000 USD. Bitte senden Sie mir das Finanz- und Investorenpaket."};
   $$('[data-wa]').forEach(function (a) { a.href = waLink((WAMSG[lang] || WAMSG.en) + ' [' + page + (utm.utm_content ? ' · ' + utm.utm_content : '') + ']'); });
-  $$('[data-cta]').forEach(function (a) { a.addEventListener('click', function () { track('cta_click', { cta: a.getAttribute('data-cta') }); }); });
+  function ctaEv(c) { return c === 'whatsapp' ? 'thefaces_whatsapp_click' : c === 'telegram' ? 'thefaces_telegram_click' : c === 'research_1' ? 'thefaces_instagram_click' : /^research_/.test(c) ? 'thefaces_verify_click' : 'thefaces_cta'; }
+  $$('[data-cta]').forEach(function (a) { a.addEventListener('click', function () { var c = a.getAttribute('data-cta'); track(ctaEv(c), { cta: c }); }); });
   $$('[data-call]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      track('cta_click', { cta: 'call' });
+      track('thefaces_booking_click', { cta: 'call' });
       var msg = tx('callMsg');
       window.open(CFG.calendarUrl || waLink(msg), '_blank', 'noopener');
     });
@@ -263,7 +264,7 @@
   }
   $$('[data-lead]').forEach(function (f) {
     var started = false;
-    f.addEventListener('focusin', function () { if (!started) { started = true; track('lead_start'); } });
+    f.addEventListener('focusin', function () { if (!started) { started = true; track('thefaces_form_start'); } });
     var own = f.querySelector('form.own');
     own.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -277,7 +278,7 @@
         'Page: ' + page + (utm.utm_content ? ' · ad ' + utm.utm_content : '') + (utm.utm_source ? ' · ' + utm.utm_source : '')].join('\n');
       if (CFG.leadEndpoint) {
         fetch(CFG.leadEndpoint, { method: 'POST', body: new URLSearchParams({ name: name, email: mail, horizon: horizonText(f), question: f.querySelector('[name="question"]').value || '', page: page, lang: lang, utm: JSON.stringify(utm) }) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); track('lead_submit', { method: 'endpoint' }); thanks(f); })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); track('thefaces_lead_endpoint', { method: 'endpoint' }); thanks(f); })
           .catch(function () { prepared(f, text, subject); });
       } else prepared(f, text, subject);
     });
@@ -312,7 +313,6 @@
       if (!pending) return;
       var d = pending; pending = null;
       track('generate_lead', { lead_id: d.id, form_id: 'forminator_' + CFG.forminatorId, lead_method: 'forminator', interest: 'project_ubud', placement: page });
-      track('lead_submit', { lead_id: d.id, method: 'forminator' });
       try {
         var st = CFG.adsSendTo || window.TF_ADS_SEND_TO || '';
         if (st && typeof window.gtag === 'function') {
@@ -329,10 +329,10 @@
   }
 
   /* ---------- share / print ---------- */
-  $$('[data-print]').forEach(function (b) { b.addEventListener('click', function () { track('cta_click', { cta: 'print_sheet' }); window.print(); }); });
+  $$('[data-print]').forEach(function (b) { b.addEventListener('click', function () { track('thefaces_cta', { cta: 'print_sheet' }); window.print(); }); });
   $$('[data-share]').forEach(function (b) {
     b.addEventListener('click', function () {
-      track('cta_click', { cta: 'share_sheet' });
+      track('thefaces_cta', { cta: 'share_sheet' });
       var url = location.origin + location.pathname + location.search.replace(/[?&]utm_[^&]*/g, '');
       if (navigator.share) navigator.share({ title: document.title, url: url }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = tx('linkCopied'); });
@@ -359,6 +359,7 @@
     $$('video[data-auto]').forEach(function (v) { vo.observe(v); });
     $$('.yt[data-yt]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        track('thefaces_video_play', { video: btn.getAttribute('data-yt') });
         var f = document.createElement('iframe');
         f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1' + String.fromCharCode(38) + 'rel=0';
         f.title = btn.getAttribute('aria-label') || 'Video';

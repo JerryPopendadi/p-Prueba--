@@ -53,7 +53,7 @@ Pulsa **Guardar cambios**.
 
 1. Abre [tagassistant.google.com](https://tagassistant.google.com) y conéctalo a `thefacespeace.com/ubud-investor/`.
 2. Envía el formulario con tus datos.
-3. Tienen que aparecer los eventos **`generate_lead`** y **`lead_submit`**.
+3. Tiene que aparecer el evento **`generate_lead`** (y antes, `thefaces_form_start`).
 4. **Si también aparece la conversión de Google Ads**, no hagas nada más.
 5. **Si no aparece**, pega en **Google Ads conversion** la misma etiqueta que usan las demás páginas (`AW-…/…`) y repite la prueba. Solo se envía cuando Forminator confirma el envío.
 6. Borra el lead de prueba de la hoja.
