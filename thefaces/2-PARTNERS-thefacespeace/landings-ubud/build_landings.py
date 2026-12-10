@@ -858,6 +858,9 @@ def build_plugin():
             meta['pages'][slug][l] = {'title': p['title'], 'desc': p['desc']}
     json.dump(meta, open(os.path.join(PLUG, 'pages', 'pages.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     shutil.copy(os.path.join(D, 'plugin-src', 'thefaces-ubud-landings.php'), PLUG)
+    u49 = os.path.join(D, '..', 'PEGAR-the-faces-ubud-venta.html')   # page 5: the Ubud 49% page
+    if os.path.exists(u49):
+        shutil.copy(u49, os.path.join(PLUG, 'pages', 'ubud49.html'))
     shutil.copy(os.path.join(D, 'plugin-src', 'readme.txt'), PLUG)
     z = os.path.join(PLUG, '..', 'thefaces-ubud-landings.zip')
     if os.path.exists(z):

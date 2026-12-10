@@ -1,22 +1,24 @@
-# Instalar las 4 landings de Ubud en thefacespeace.com (unos 10 minutos)
+# Instalar las 5 páginas de Ubud en thefacespeace.com (unos 10 minutos)
 
 Archivo que se sube: **`thefaces-ubud-landings.zip`**, en esta carpeta.
 
-Crea estas cuatro páginas en **10 idiomas**: inglés (por defecto), español, ruso, ucraniano, árabe, chino, japonés, tailandés, francés y alemán.
+Pone de una vez **5 páginas** en **10 idiomas**: inglés (por defecto), español, ruso, ucraniano, árabe, chino, japonés, tailandés, francés y alemán.
 
 - Cada idioma tiene su propia dirección: `?lang=es`, `?lang=ru`, `?lang=ar`, etc.
 - El selector de arriba cambia de idioma.
 - En la primera visita se abre en el idioma del móvil del visitante.
 - Google ve cada idioma por separado gracias a las etiquetas `hreflang`.
 
-Las cuatro páginas son:
+Las cinco páginas son:
+
+- `thefacespeace.com/own-49-of-operating-spa-in-ubud-bali/` (la página principal de Ubud 49 %, la de Google Ads)
 
 - `thefacespeace.com/ubud-lifestyle/`
 - `thefacespeace.com/ubud-investor/`
 - `thefacespeace.com/ubud-operating-partner/`
 - `thefacespeace.com/ubud-family/`
 
-No toca ninguna otra página, ni el formulario Forminator 703, ni el tema. Si desactivas el plugin, las cuatro páginas desaparecen y todo lo demás queda igual.
+La página Ubud 49 % la sirve el plugin en lugar de la versión de Elementor; la página de Elementor no se borra. Si quitas la casilla **«Ubud 49% page»** en los ajustes, o desactivas el plugin, vuelve a verse la versión de Elementor. El plugin no toca el formulario Forminator 703 ni el tema. Si lo desactivas, las cuatro landings desaparecen y todo lo demás queda igual.
 
 ---
 

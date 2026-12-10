@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: THE FACES · Ubud landings
- * Description: Four landing pages for THE FACES Ubud in 10 languages (?lang=es, ru, uk, ar, zh, ja, th, fr, de) at /ubud-lifestyle/, /ubud-investor/, /ubud-operating-partner/ and /ubud-family/. One shared simulator, Forminator 703 for leads. Settings → THE FACES Ubud.
- * Version: 2.1.0
+ * Description: Five pages in one plugin: the Ubud 49% page (/own-49-of-operating-spa-in-ubud-bali/) and four landing pages for THE FACES Ubud in 10 languages (?lang=es, ru, uk, ar, zh, ja, th, fr, de) at /ubud-lifestyle/, /ubud-investor/, /ubud-operating-partner/ and /ubud-family/. One shared simulator, Forminator 703 for leads. Settings → THE FACES Ubud.
+ * Version: 2.2.0
  * Author: THE FACES PARTNERS
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -13,7 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TFUL_VERSION', '2.1.0' );
+define( 'TFUL_VERSION', '2.2.0' );
+define( 'TFUL_U49_SLUG', 'own-49-of-operating-spa-in-ubud-bali' );
 define( 'TFUL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TFUL_URL', plugin_dir_url( __FILE__ ) );
 
@@ -57,6 +58,7 @@ function tful_opts() {
 		'ads_send_to'  => '',
 		'noindex'      => 1,
 		'draft_banner' => 1,
+		'u49'          => 1,            // 1 = serve the Ubud 49% page from this plugin (replaces the Elementor version)
 	);
 	$o = get_option( 'tful_options', array() );
 	return wp_parse_args( is_array( $o ) ? $o : array(), $defaults );
@@ -177,7 +179,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	) ) . ';', 'before' );
 }, 20 );
 add_action( 'wp_enqueue_scripts', function () {
-	if ( ! tful_current() ) {
+	if ( ! tful_current() && ! tful_u49() ) {
 		return;
 	}
 	$keep = '/^(tful|forminator|wpcode|admin-bar|dashicons|cookie|cmplz|complianz|borlabs|moove|cky|gdpr)/i';
@@ -237,6 +239,62 @@ add_action( 'template_redirect', function () {
 	exit;
 }, 1 );
 
+
+/* ---------- page 5: the Ubud 49% page, served from pages/ubud49.html ---------- */
+function tful_u49() {
+	static $r = null;
+	if ( null !== $r ) {
+		return $r;
+	}
+	$r = false;
+	$o = tful_opts();
+	if ( empty( $o['u49'] ) || is_admin() || ! file_exists( TFUL_DIR . 'pages/ubud49.html' ) ) {
+		return $r;
+	}
+	$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$base = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	$path = trim( $path, '/' );
+	if ( $base && 0 === strpos( $path, $base . '/' ) ) {
+		$path = substr( $path, strlen( $base ) + 1 );
+	}
+	$r = ( TFUL_U49_SLUG === $path );
+	return $r;
+}
+add_filter( 'pre_handle_404', function ( $pre ) {
+	return tful_u49() ? true : $pre;
+} );
+add_action( 'template_redirect', function () {
+	if ( ! tful_u49() ) {
+		return;
+	}
+	$body = file_get_contents( TFUL_DIR . 'pages/ubud49.html' );
+	status_header( 200 );
+	?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<?php wp_head(); ?>
+<style>html,body{margin:0;padding:0}body.tful-u49{background:#F8F7F3}</style>
+</head>
+<body class="tful-body tful-u49">
+<?php
+	if ( function_exists( 'wp_body_open' ) ) {
+		wp_body_open();
+	}
+	echo $body; // phpcs:ignore WordPress.Security.EscapeOutput -- static file shipped with the plugin
+	$o = tful_opts();
+	if ( $o['print_form'] && shortcode_exists( 'forminator_form' ) ) {
+		echo '<div id="tf-form-703-src" style="display:none">' . do_shortcode( '[forminator_form id="' . (int) $o['form_id'] . '"]' ) . '</div>';
+	}
+	wp_footer();
+	?>
+</body>
+</html>
+	<?php
+	exit;
+}, 1 );
+
 /* ---------- settings: Settings → THE FACES Ubud ---------- */
 add_action( 'admin_init', function () {
 	register_setting( 'tful', 'tful_options', array(
@@ -249,6 +307,7 @@ add_action( 'admin_init', function () {
 				'ads_send_to'  => isset( $in['ads_send_to'] ) ? sanitize_text_field( $in['ads_send_to'] ) : '',
 				'noindex'      => empty( $in['noindex'] ) ? 0 : 1,
 				'draft_banner' => empty( $in['draft_banner'] ) ? 0 : 1,
+				'u49'          => empty( $in['u49'] ) ? 0 : 1,
 			);
 		},
 	) );
@@ -271,6 +330,7 @@ function tful_settings_page() {
 		<?php foreach ( tful_pages() as $slug => $p ) : ?>
 			<a href="<?php echo esc_url( home_url( '/' . $slug . '/' ) ); ?>" target="_blank" style="margin-right:14px">/<?php echo esc_html( $slug ); ?>/</a>
 		<?php endforeach; ?>
+			<a href="<?php echo esc_url( home_url( '/' . TFUL_U49_SLUG . '/' ) ); ?>" target="_blank">/<?php echo esc_html( TFUL_U49_SLUG ); ?>/</a>
 		</p>
 		<p>Forminator: <?php echo $ok ? '<span style="color:#2F6B4A">active ✓</span>' : '<span style="color:#9B3B2E">not found: the form will prepare the message for e-mail / WhatsApp instead</span>'; ?></p>
 		<form method="post" action="options.php">
@@ -285,6 +345,7 @@ function tful_settings_page() {
 				<tr><th>Booking link (call with the founders)</th><td><input type="url" name="tful_options[calendar_url]" value="<?php echo esc_attr( $o['calendar_url'] ); ?>" class="regular-text" placeholder="https://calendar.app.google/…"><p class="description">Empty = the call buttons open WhatsApp.</p></td></tr>
 				<tr><th>Google Ads conversion (send_to)</th><td><input type="text" name="tful_options[ads_send_to]" value="<?php echo esc_attr( $o['ads_send_to'] ); ?>" class="regular-text" placeholder="AW-…/…"><p class="description">Only if Tag Assistant shows that the conversion is not recorded otherwise. Fires only after Forminator confirms the submission.</p></td></tr>
 				<tr><th>Hide from Google</th><td><label><input type="checkbox" name="tful_options[noindex]" value="1" <?php checked( $o['noindex'], 1 ); ?>> noindex (keep ticked until the pages are approved)</label></td></tr>
+				<tr><th>Ubud 49% page</th><td><label><input type="checkbox" name="tful_options[u49]" value="1" <?php checked( $o['u49'], 1 ); ?>> Serve /<?php echo esc_html( TFUL_U49_SLUG ); ?>/ from this plugin (untick to go back to the Elementor page)</label></td></tr>
 				<tr><th>Draft banner</th><td><label><input type="checkbox" name="tful_options[draft_banner]" value="1" <?php checked( $o['draft_banner'], 1 ); ?>> Show "Draft for review" at the top</label></td></tr>
 			</table>
 			<?php submit_button(); ?>
