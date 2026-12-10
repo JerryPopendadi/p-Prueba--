@@ -466,6 +466,43 @@ def illus():
         tt('Try it in the simulator', ''), chat_btns())
 
 
+# ---------------------------------------------------------------- simple calculator (one slider) and research links
+def easy_calc(sid):
+    return ('<div class="ez rv" data-ez data-price="250000" data-share="0.5" id="%s">'
+            '<div class="ez-top"><label for="%s-r">%s</label><output data-ez="profit">USD 10,000</output></div>'
+            '<input class="ez-r" type="range" id="%s-r" min="0" max="30000" step="500" value="10000">'
+            '<div class="ez-scale"><span>0</span><span>USD 30,000</span></div>'
+            '<div class="ez-out"><div><b data-ez="month">USD 5,000</b>%s</div><div><b data-ez="year">USD 60,000</b>%s</div>'
+            '<div class="ez-pb"><b data-ez="pb">4.2</b>%s</div></div>'
+            '<div class="ez-bar" aria-hidden="true"><i data-ez="fill"></i><em style="left:30%%"></em></div>'
+            '<div class="ez-ticks" aria-hidden="true"><span>0</span><span style="left:30%%">3</span><span style="left:50%%">5</span><span style="left:100%%">10+</span></div>'
+            '<p class="ez-note">%s <b data-ez="need">USD 13,900</b>.</p>'
+            '<p class="tiny">%s</p></div>') % (
+        sid, sid, t('Drag: spa net profit per month (your assumption)', 'Перетащите: чистая прибыль спа в месяц (ваше допущение)'), sid,
+        t('you would receive per month (50%)', 'вы получаете в месяц (50%)', 'span'),
+        t('per year', 'в год', 'span'),
+        t('years to recover USD 250,000', 'лет, чтобы вернуть 250 000 USD', 'span'),
+        t('For a 3-year payback the spa would need a net profit of about', 'Для окупаемости за 3 года спа должен зарабатывать чистыми около'),
+        t('An assumption you choose, not a forecast or reported results. 50% profit share, USD 250,000 entry price, before the partner’s taxes. A month with a loss means USD 0. The real figures are in the accounts, shared under an NDA. Capital can be lost.',
+          'Допущение, которое выбираете вы, — не прогноз и не отчётные данные. Доля прибыли 50%, цена входа 250 000 USD, до налогов партнёра. Убыточный месяц означает 0 USD. Реальные цифры — в отчётности под NDA. Капитал может быть потерян.'))
+
+
+RESEARCH = [('Official website', 'Официальный сайт', 'thefacesbali.com', 'https://thefacesbali.com/'),
+            ('Instagram', 'Instagram', '@thefacesubud', 'https://www.instagram.com/thefacesubud/'),
+            ('Founders’ video · English', 'Видео основателей · English', 'YouTube', 'https://www.youtube.com/watch?v=M43ffm_eK9o'),
+            ('Founders’ video · Russian', 'Видео основателей · на русском', 'YouTube', 'https://www.youtube.com/watch?v=uaOdDmGgYvE'),
+            ('THE FACES Ubud on Google Maps', 'THE FACES Ubud на Google Maps', 'Google Maps', 'https://www.google.com/maps/search/?api=1&amp;query=The+Faces+Spa+Ubud+Jl.+Raya+Lungsiakan'),
+            ('THE FACES Partners', 'THE FACES Partners', 'thefacespeace.com', 'https://thefacespeace.com/')]
+
+
+def research():
+    cards = ''.join('<a class="rs" href="%s" target="_blank" rel="noopener" data-cta="research_%d"><span>%s</span><b>%s</b><i aria-hidden="true">↗</i></a>' % (u, i, t(en, ru), lab)
+                    for i, (en, ru, lab, u) in enumerate(RESEARCH))
+    return ('<div class="research rv">%s%s%s<div class="rs-grid">%s</div></div>') % (
+        eb('Check us yourself', 'Проверьте нас сами'), t('Look at the company before you write to us.', 'Посмотрите на компанию до того, как писать нам.', 'h3'),
+        t('Our website, our Instagram, the founders’ video and the spa on the map: all public, all real.', 'Наш сайт, Instagram, видео основателей и спа на карте — всё публично и по-настоящему.', 'p', 'small'), cards)
+
+
 def call_btn(cls='btn o'):
     return '<a class="%s" href="#" data-call>%s</a>' % (cls, t('Book a private call', 'Записаться на звонок'))
 
@@ -499,7 +536,6 @@ def lifestyle():
         video_tour('16-second tour · THE FACES Ubud', 'Тур за 16 секунд · THE FACES Ubud'), kpis(KPI_BASE_F()))
     h += snav([('today', 'Today', 'Сегодня'), ('skip', 'What you skip', 'Что не нужно'), ('keep', 'Your decisions', 'Ваши решения'),
                ('model', 'Model', 'Модель'), ('founders', 'Founders', 'Основатели'), ('faq', 'FAQ', 'Вопросы'), ('contact', 'Visit or call', 'Визит / звонок')])
-    h += illus()
     h += ('<section class="sec" id="today"><div class="c"><div class="g2"><div class="rv">%s%s%s%s</div>'
           '<div class="ph-grid rv">%s%s%s</div></div><div style="margin-top:46px">%s</div>%s</div></section>') % (
         eb('01 · Today', '01 · Сегодня'), t('An operating spa, not a plan.', 'Работающий спа, а не проект.', 'h2'),
@@ -533,8 +569,8 @@ def lifestyle():
         eb('04 · A simple model', '04 · Простая модель'), t('How a share of profit would turn into a payment.', 'Как доля прибыли превращалась бы в выплату.', 'h2'),
         t('Three example months. Change any figure and see how a slower month changes the result. These are assumptions, not reported results.',
           'Три примерных месяца. Измените любую цифру и посмотрите, как более слабый месяц меняет результат. Это допущения, а не отчётные данные.', 'p', 'lead'),
-        simulator('short', 'sim-life'), t('A payout is not designed to cover living costs, and a stake does not give residency or a visa.', 'Выплата не рассчитана на покрытие расходов на жизнь, а доля не даёт резидентства или визы.'))
-    h += '<section class="sec" id="founders"><div class="c">%s%s%s</div></section>' % (founders(), media(), steps())
+        easy_calc('sim-life'), t('A payout is not designed to cover living costs, and a stake does not give residency or a visa.', 'Выплата не рассчитана на покрытие расходов на жизнь, а доля не даёт резидентства или визы.'))
+    h += '<section class="sec" id="founders"><div class="c">%s%s%s</div></section>' % (founders(), media() + research(), steps())
     h += '<section class="sec alt" id="faq"><div class="c">%s%s%s</div></section>' % (eb('Questions', 'Вопросы'), t('Before you write to us', 'Прежде чем написать', 'h2'), faq(FAQ_COMMON))
     h += ('<section class="sec dark" id="contact"><div class="c g2" style="align-items:start"><div class="rv">%s%s%s<ul class="ticks" style="margin-top:20px">%s</ul><div class="acts">%s</div></div>%s</div></section>') % (
         eb('05 · Visit or call', '05 · Визит или звонок'), t('Come as a guest. Or start with a private call.', 'Приезжайте как гость. Или начните с личного звонка.', 'h2'),
@@ -568,7 +604,6 @@ def investor():
         t('Published terms; implied value = 250,000 ÷ 49%, not an independent valuation.', 'Опубликованные условия; подразумеваемая стоимость = 250 000 ÷ 49%, не независимая оценка.'))
     h += snav([('scope', 'Price & rights', 'Цена и права'), ('test', 'Market', 'Рынок'), ('model', 'Cash flow', 'Денежный поток'),
                ('asset', 'The asset', 'Объект'), ('pack', 'Documents', 'Документы'), ('faq', 'FAQ', 'Вопросы')])
-    h += illus()
     h += ('<section class="sec" id="scope"><div class="c">%s%s<div class="g2" style="align-items:start;margin-top:26px"><div>%s</div><div>%s<div class="g4 keep" style="margin-top:22px">%s</div>%s</div></div></div></section>') % (
         eb('01 · Price, scope and rights', '01 · Цена, объём и права'), t('What USD 250,000 buys, as published.', 'Что покупают 250 000 USD — по опубликованным данным.', 'h2'),
         terms_table(), implied(), ''.join('<div class="stat"><b>%s</b>%s</div>' % (v, t(en, ru)) for v, en, ru in KPI_BASE_F()[2:] + [('Kedewatan', 'Ubud, Bali', 'Убуд, Бали')]), facts_note())
@@ -580,8 +615,8 @@ def investor():
         comp_chart(), '<h3 class="rv">%s</h3>%s' % (t('Price test with the two closest listings', 'Проверка цены по двум ближайшим объявлениям'), price_test()), comparison())
     h += ('<section class="sec" id="model"><div class="c"><div class="rv">%s%s%s</div>%s</div></section>') % (
         eb('03 · Cash flow model', '03 · Модель денежного потока'), t('From Ubud’s sales to a partner payment, month by month.', 'От продаж салона к выплате партнёру — по месяцам.', 'h2'),
-        t('One model, preloaded with a complete scenario. Every parameter is an editable assumption. Test it, then test it against the accounts.',
-          'Одна модель с полностью заполненным сценарием. Каждый параметр — редактируемое допущение. Проверьте модель, а затем сверьте с отчётностью.', 'p', 'lead'), simulator('full', 'sim-inv'))
+        t('One slider: choose a monthly profit for the spa and see your share and the payback time. Then check it against the accounts.',
+          'Один ползунок: выберите месячную прибыль спа и посмотрите свою долю и срок окупаемости. Затем сверьте с отчётностью.', 'p', 'lead'), easy_calc('sim-inv'))
     h += ('<section class="sec alt" id="asset"><div class="c"><div class="g2"><div class="rv">%s%s%s</div><div class="rv">%s</div></div><div style="margin-top:40px">%s</div></div></section>') % (
         eb('04 · The asset', '04 · Объект'), t('What you would own a part of.', 'Часть чего вы будете владеть.', 'h2'),
         t('A two-floor beauty and wellness spa in Kedewatan, Ubud: reception and lounge, treatment rooms, a tea ritual room and a head spa. Visit it as a guest before the NDA.',
@@ -598,7 +633,7 @@ def investor():
         ''.join(t(a, b, 'li') for a, b in docs[:5]), ''.join(t(a, b, 'li') for a, b in docs[5:]),
         t('We have not reviewed these documents ourselves and make no statement about profitability.', 'Мы сами эти документы не проверяли и не делаем заявлений о прибыльности.', 'p', 'note'),
         form(pid, 'Request the financial pack', 'Запрос финансового пакета', 'We send the NDA first, then the documents.', 'Сначала мы отправим NDA, затем документы.', 'Request the pack', 'Запросить пакет'), steps())
-    h += '<section class="sec" id="faq"><div class="c">%s%s%s</div></section>' % (founders() + media(), '<div style="height:40px"></div>', faq(FAQ_COMMON))
+    h += '<section class="sec" id="faq"><div class="c">%s%s%s</div></section>' % (founders() + media() + research(), '<div style="height:40px"></div>', faq(FAQ_COMMON))
     h += foot('Request the financial pack', 'Запросить пакет', 'pack')
     page(pid, ten, tru, 'The proposed USD 250,000 entry price, the implied equity value and the profit needed to support it.', 'Предлагаемая цена входа 250 000 USD, подразумеваемая стоимость капитала и прибыль, нужная для её обоснования.', wrap(pid, ten, tru, h))
 
@@ -620,14 +655,13 @@ def operating():
         ('<a class="btn ow" href="#gov" data-cta="hero_gov">%s</a>' % t('See the governance questions', 'Вопросы управления')) + chat_btns(), kpis(KPI_BASE_F()))
     h += snav([('team', 'Team', 'Команда'), ('gov', 'Who decides', 'Кто решает'), ('report', 'Reporting', 'Отчётность'), ('model', 'Payouts', 'Выплаты'),
                ('faq', 'FAQ', 'Вопросы'), ('contact', 'Private call', 'Звонок')])
-    h += illus()
     ops = [('Treatments, guests and service standards', 'Процедуры, гости и стандарты сервиса'), ('Hiring, training and scheduling', 'Найм, обучение и графики'),
            ('Purchasing and stock', 'Закупки и склад'), ('Marketing and bookings', 'Маркетинг и бронирования'), ('Bookkeeping and monthly reporting', 'Бухгалтерия и ежемесячная отчётность')]
     h += ('<section class="sec" id="team"><div class="c"><div class="g2"><div class="rv">%s%s%s<ul class="ticks">%s</ul></div><div class="ph-grid rv">%s%s%s</div></div>%s</div></section>') % (
         eb('01 · Team and daily operations', '01 · Команда и ежедневная работа'), t('The team runs the spa. That is the core of the proposal.', 'Спа управляет команда. Это суть предложения.', 'h2'),
         t('The founders keep the brand and the management. The team in Ubud handles the daily work:', 'Бренд и управление остаются у основателей. Команда в Убуде ведёт ежедневную работу:', 'p'),
         ''.join(t(a, b, 'li') for a, b in ops), img('tea-room-wide.jpg', 'Welcome room', 'Welcome room', 'Зона приёма'),
-        img('face-massage.jpg', 'Face massage', 'Treatments', 'Процедуры'), img('brand-towel.jpg', 'THE FACES', 'Brand standards', 'Стандарты бренда'), founders() + media())
+        img('face-massage.jpg', 'Face massage', 'Treatments', 'Процедуры'), img('brand-towel.jpg', 'THE FACES', 'Brand standards', 'Стандарты бренда'), founders() + media() + research())
     gov = [('Daily operations', 'Ежедневная работа', 'pub', 'Run by THE FACES', 'Ведёт THE FACES'),
            ('Annual budget and large spending', 'Годовой бюджет и крупные расходы', 'agr', 'Who approves, above which amount', 'Кто утверждает и с какой суммы'),
            ('Hiring of key managers', 'Найм ключевых менеджеров', 'agr', 'Information or approval right', 'Право на информацию или на согласие'),
@@ -659,8 +693,8 @@ def operating():
         t('Suggested contents to request; the final format is set in the agreement.', 'Рекомендуемое содержание; итоговый формат — в соглашении.', 'p', 'tiny'))
     h += ('<section class="sec alt" id="model"><div class="c"><div class="rv">%s%s%s</div>%s</div></section>') % (
         eb('04 · Payouts and reserves', '04 · Выплаты и резервы'), t('A profitable month and a cash distribution are not the same.', 'Прибыльный месяц и денежная выплата — не одно и то же.', 'h2'),
-        t('Part of the profit can be kept as reserves for repairs, slower seasons or debt. Move “share of profit distributed” and watch the bridge in tab 2.',
-          'Часть прибыли может оставаться в резерве на ремонт, слабые сезоны или долг. Подвигайте «долю прибыли к выплате» и посмотрите на разбивку во вкладке 2.', 'p', 'lead'), simulator('short', 'sim-op'))
+        t('Part of the profit can be kept as reserves for repairs, slower seasons or debt. Drag the slider to see what a given monthly profit would mean for you.',
+          'Часть прибыли может оставаться в резерве на ремонт, слабые сезоны или долг. Передвиньте ползунок и посмотрите, что значит для вас та или иная месячная прибыль.', 'p', 'lead'), easy_calc('sim-op'))
     h += '<section class="sec" id="faq"><div class="c">%s%s%s</div></section>' % (eb('Questions', 'Вопросы'), t('Silent partner questions', 'Вопросы пассивного партнёра', 'h2'), faq(FAQ_COMMON[2:] + FAQ_COMMON[:2]))
     h += ('<section class="sec dark" id="contact"><div class="c g2" style="align-items:start"><div class="rv">%s%s%s<div class="acts">%s</div></div>%s</div><div class="c">%s</div></section>') % (
         eb('05 · Private call', '05 · Личный звонок'), t('Discuss the investor role with the founders.', 'Обсудите роль партнёра с основателями.', 'h2'),
@@ -698,7 +732,6 @@ def family():
         sheet)
     h += snav([('rights', 'Rights', 'Права'), ('compare', 'Compare', 'Сравнение'), ('model', 'A year', 'Год'), ('see', 'See it', 'Посмотреть'),
                ('faq', 'FAQ', 'Вопросы'), ('contact', 'Briefing', 'Встреча')])
-    h += illus()
     h += ('<section class="sec alt" id="rights"><div class="c"><div class="rv">%s%s</div><div class="g2" style="align-items:start;margin-top:22px">'
           '<div class="card rv"><h3>%s</h3><ul class="ticks">%s</ul></div><div class="card rv"><h3>%s</h3><ul class="ticks">%s</ul></div></div>%s</div></section>') % (
         eb('01 · Rights and obligations', '01 · Права и обязанности'), t('What a minority stake gives, and what it asks.', 'Что даёт миноритарная доля и чего она требует.', 'h2'),
@@ -736,7 +769,7 @@ def family():
           '<div class="card rv"><h3>%s</h3><p class="small">%s</p></div><div class="card rv"><h3>%s</h3><p class="small">%s</p></div></div></div></section>') % (
         eb('03 · A year, reserves and exit', '03 · Год, резервы и выход'), t('An annual example to discuss at the kitchen table.', 'Годовой пример, чтобы обсудить всей семьёй.', 'h2'),
         t('Three example months, multiplied by twelve. Edit the figures together; they are assumptions, not results.', 'Три примерных месяца, умноженные на двенадцать. Меняйте цифры вместе; это допущения, а не результаты.', 'p', 'lead'),
-        simulator('short', 'sim-fam'),
+        easy_calc('sim-fam'),
         t('If the family needs liquidity', 'Если семье понадобятся деньги'),
         t('Payouts can vary or stop. Selling a minority stake depends on a buyer and on the exit rights in the agreement (first refusal, buy-back, tag-along), which are still to be negotiated.',
           'Выплаты могут меняться или прекращаться. Продажа миноритарной доли зависит от покупателя и прав на выход в соглашении (преимущественное право, выкуп, tag-along), которые ещё предстоит согласовать.'),
@@ -747,7 +780,7 @@ def family():
         eb('04 · See it together', '04 · Посмотрите вместе'), t('A place your family can walk into.', 'Место, куда ваша семья может прийти.', 'h2'),
         t('Book a treatment together, meet the team and see the rooms. Then decide with the accounts in front of you.',
           'Запишитесь на процедуру вместе, познакомьтесь с командой и посмотрите кабинеты. А решение принимайте, держа перед глазами отчётность.', 'p', 'lead'),
-        video_tour('THE FACES Ubud', 'THE FACES Ubud'), gallery(GAL), founders() + media())
+        video_tour('THE FACES Ubud', 'THE FACES Ubud'), gallery(GAL), founders() + media() + research())
     qs = [('Who in our family will hold the stake?', 'Кто в нашей семье будет владельцем доли?'), ('What do we see every month?', 'Что мы будем видеть каждый месяц?'),
           ('What do we vote on?', 'По каким вопросам мы голосуем?'), ('How much is kept as reserves?', 'Сколько остаётся в резерве?'),
           ('What if we need the money back?', 'Что, если нам понадобятся деньги?'), ('What if the spa needs more capital?', 'Что, если спа понадобится капитал?')]

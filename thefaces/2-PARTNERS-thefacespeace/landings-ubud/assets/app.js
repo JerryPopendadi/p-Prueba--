@@ -214,6 +214,22 @@
   });
 
   /* ---------- CTAs and call ---------- */
+  // ---- simple one-slider calculator
+  $$('.ez[data-ez]').forEach(function (box) {
+    var r = box.querySelector('.ez-r'), price = +box.getAttribute('data-price') || 250000, sh = +box.getAttribute('data-share') || 0.5, used = false;
+    function set(k, v) { var e = box.querySelector('[data-ez="' + k + '"]'); if (e) e.textContent = v; }
+    function upd() {
+      var p = num(r), m = p * sh, y = m * 12, pb = y > 0 ? price / y : 0;
+      set('profit', usd(p)); set('month', usd(m)); set('year', usd(y));
+      set('pb', pb > 0 ? (pb > 99 ? '99+' : nf(1).format(pb)) : '—');
+      var f = box.querySelector('[data-ez="fill"]'); if (f) f.style.width = (pb > 0 ? Math.min(100, pb * 10) : 100) + '%';
+      box.classList.toggle('ez-ok', pb > 0 ? pb <= 3.05 : false);
+      r.style.setProperty('--v', (p / (+r.max || 30000) * 100) + '%');
+      set('need', usd(Math.ceil(price / 3 / 12 / sh / 100) * 100));
+    }
+    r.addEventListener('input', function () { if (!used) { used = true; track('simulator_use'); } upd(); });
+    upd();
+  });
   function waLink(text) { return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(text); }
   var WAMSG = {"en": "Hello THE FACES, I am interested in the 49% stake in THE FACES Ubud for USD 250,000. Please send me the financial and investment pack.", "es": "Hola THE FACES, me interesa la participación del 49% en THE FACES Ubud por 250.000 USD. Por favor, enviadme el dossier financiero y de inversión.", "ru": "Здравствуйте, THE FACES! Меня интересует доля 49% в THE FACES Ubud за 250 000 USD. Пришлите, пожалуйста, финансовую презентацию.", "uk": "Вітаю, THE FACES! Мене цікавить частка 49% у THE FACES Ubud за 250 000 USD. Надішліть, будь ласка, фінансову презентацію.", "ar": "مرحباً THE FACES، أنا مهتم بحصة 49٪ في THE FACES Ubud مقابل 250,000 دولار أمريكي. أرجو إرسال الملف المالي والاستثماري.", "zh": "您好 THE FACES，我对以 250,000 美元收购 THE FACES Ubud 49% 股份感兴趣，请发送财务与投资资料。", "ja": "THE FACES 様、THE FACES Ubud の49%持分（250,000 USD）に関心があります。財務・投資資料をお送りください。", "th": "สวัสดี THE FACES ฉันสนใจหุ้น 49% ใน THE FACES Ubud ราคา 250,000 USD กรุณาส่งข้อมูลการเงินและการลงทุนให้ด้วย", "fr": "Bonjour THE FACES, je suis intéressé(e) par la participation de 49 % dans THE FACES Ubud pour 250 000 USD. Merci de m'envoyer le dossier financier.", "de": "Hallo THE FACES, ich interessiere mich für die 49-%-Beteiligung an THE FACES Ubud für 250.000 USD. Bitte senden Sie mir das Finanz- und Investorenpaket."};
   $$('[data-wa]').forEach(function (a) { a.href = waLink((WAMSG[lang] || WAMSG.en) + ' [' + page + (utm.utm_content ? ' · ' + utm.utm_content : '') + ']'); });

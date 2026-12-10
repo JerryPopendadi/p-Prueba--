@@ -314,3 +314,48 @@ body.tful-body #tfc{display:none!important}
 @media(max-width:800px){#tful .media{grid-template-columns:1fr}}
 @media(max-width:800px){#tful .gal figure{flex:0 0 62%}}
 @media(max-width:700px){#tful .sim .tabs{flex-direction:column;overflow:visible}#tful .sim .tabs button{min-width:0;border-right:0;border-bottom:1px solid var(--line);padding:13px 16px}#tful .sim .tabs button[aria-selected=true]{box-shadow:inset 3px 0 0 var(--forest)}#tful[dir=rtl] .sim .tabs button{border-left:0}#tful[dir=rtl] .sim .tabs button[aria-selected=true]{box-shadow:inset -3px 0 0 var(--forest)}}
+
+/* simple calculator */
+#tful .ez{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,40px);box-shadow:0 20px 50px rgba(15,26,20,.08);color:var(--ink);max-width:880px}
+#tful .ez-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+#tful .ez-top label{font-size:15px;font-weight:600;color:var(--ink)}
+#tful .ez-top output{font-size:clamp(28px,3.4vw,40px);font-weight:300;color:var(--forest)}
+#tful .ez-r{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;margin:22px 0 8px;cursor:pointer;background:linear-gradient(90deg,var(--gold) 0,var(--gold) var(--v,33%),#E7E4DA var(--v,33%),#E7E4DA 100%)}
+#tful .ez-r::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--forest);border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#tful .ez-r::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--forest);border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#tful .ez-r:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+#tful .ez-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+#tful .ez-out{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 18px}
+#tful .ez-out>div{background:var(--paper);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+#tful .ez-out b{font-size:clamp(22px,2.4vw,30px);font-weight:400;color:var(--ink);line-height:1.1}
+#tful .ez-out span{font-size:13px;color:var(--muted);line-height:1.35}
+#tful .ez-out .ez-pb{background:var(--forest)}
+#tful .ez-out .ez-pb b{color:#fff}
+#tful .ez-out .ez-pb span{color:#D9E2DB}
+#tful .ez.ez-ok .ez-pb{background:var(--gold)}
+#tful .ez.ez-ok .ez-pb b,#tful .ez.ez-ok .ez-pb span{color:#1C241F}
+#tful .ez-bar{position:relative;height:12px;border-radius:999px;background:#E7E4DA}
+#tful .ez-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--forest);transition:width .25s ease}
+#tful .ez-bar em{position:absolute;top:-6px;width:2px;height:24px;background:var(--gold)}
+#tful .ez-ticks{position:relative;height:20px;font-size:12px;color:var(--muted);margin-top:4px}
+#tful .ez-ticks span{position:absolute;transform:translateX(-50%)}
+#tful .ez-ticks span:first-child{transform:none}
+#tful .ez-ticks span:last-child{transform:translateX(-100%)}
+#tful .ez-note{font-size:14px;color:var(--ink);margin:14px 0 6px}
+#tful[dir=rtl] .ez-r,#tful[dir=rtl] .ez-bar,#tful[dir=rtl] .ez-ticks,#tful[dir=rtl] .ez-scale{direction:ltr}
+@media(max-width:640px){#tful .ez-out{grid-template-columns:1fr}}
+/* research links */
+#tful .research{margin-top:48px}
+#tful .research h3{margin:8px 0 6px}
+#tful .rs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+#tful .rs{position:relative;display:flex;flex-direction:column;gap:4px;padding:18px 44px 18px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+#tful .rs:hover{border-color:var(--gold);transform:translateY(-2px)}
+#tful .rs span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#tful .rs b{font-size:17px;font-weight:500}
+#tful .rs i{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--gold);font-size:18px}
+#tful[dir=rtl] .rs{padding:18px 18px 18px 44px}
+#tful[dir=rtl] .rs i{right:auto;left:18px}
+#tful .sec.dark .rs{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff}
+#tful .sec.dark .rs span{color:#C9CFC7}
+@media(max-width:800px){#tful .rs-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#tful .rs-grid{grid-template-columns:1fr}}

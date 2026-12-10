@@ -416,5 +416,192 @@
   "th": "150,000 ดอลลาร์ (ทดสอบ)",
   "fr": "150 000 USD (test)",
   "de": "150.000 USD (Test)"
+ },
+ "Drag: spa net profit per month (your assumption)": {
+  "ru": "Перетащите: чистая прибыль спа в месяц (ваше допущение)",
+  "es": "Desliza: beneficio neto mensual del spa (tu supuesto)",
+  "uk": "Перетягніть: чистий прибуток спа на місяць (ваше припущення)",
+  "ar": "اسحب: صافي ربح السبا شهريًا (افتراضك)",
+  "zh": "拖动：水疗中心每月净利润（您的假设）",
+  "ja": "スライド：スパの月間純利益（あなたの仮定）",
+  "th": "เลื่อน: กำไรสุทธิของสปาต่อเดือน (สมมติฐานของคุณ)",
+  "fr": "Faites glisser : bénéfice net mensuel du spa (votre hypothèse)",
+  "de": "Ziehen: monatlicher Nettogewinn des Spas (Ihre Annahme)"
+ },
+ "you would receive per month (50%)": {
+  "ru": "вы получаете в месяц (50%)",
+  "es": "recibirías al mes (50%)",
+  "uk": "ви отримуєте на місяць (50%)",
+  "ar": "ستحصل عليه شهريًا (50%)",
+  "zh": "您每月可得（50%）",
+  "ja": "あなたの月間受取額（50%）",
+  "th": "คุณจะได้รับต่อเดือน (50%)",
+  "fr": "vous recevriez par mois (50 %)",
+  "de": "Sie erhielten pro Monat (50 %)"
+ },
+ "per year": {
+  "ru": "в год",
+  "es": "al año",
+  "uk": "на рік",
+  "ar": "سنويًا",
+  "zh": "每年",
+  "ja": "年間",
+  "th": "ต่อปี",
+  "fr": "par an",
+  "de": "pro Jahr"
+ },
+ "years to recover USD 250,000": {
+  "ru": "лет, чтобы вернуть 250 000 USD",
+  "es": "años para recuperar 250.000 USD",
+  "uk": "років, щоб повернути 250 000 USD",
+  "ar": "سنوات لاسترداد 250,000 دولار",
+  "zh": "年收回 25 万美元",
+  "ja": "年で25万米ドルを回収",
+  "th": "ปีในการคืนทุน 250,000 ดอลลาร์",
+  "fr": "ans pour récupérer 250 000 USD",
+  "de": "Jahre, um 250.000 USD zurückzuerhalten"
+ },
+ "For a 3-year payback the spa would need a net profit of about": {
+  "ru": "Для окупаемости за 3 года спа должен зарабатывать чистыми около",
+  "es": "Para recuperar la inversión en 3 años, el spa necesitaría un beneficio neto de unos",
+  "uk": "Для окупності за 3 роки спа має заробляти чистими близько",
+  "ar": "لاسترداد الاستثمار خلال 3 سنوات يحتاج السبا إلى صافي ربح شهري يقارب",
+  "zh": "若要 3 年回本，水疗中心每月净利润需约为",
+  "ja": "3年で回収するには、スパの月間純利益が約",
+  "th": "หากต้องการคืนทุนใน 3 ปี สปาต้องมีกำไรสุทธิต่อเดือนประมาณ",
+  "fr": "Pour un retour sur 3 ans, le spa devrait dégager un bénéfice net d’environ",
+  "de": "Für eine Amortisation in 3 Jahren bräuchte das Spa einen Nettogewinn von etwa"
+ },
+ "An assumption you choose, not a forecast or reported results. 50% profit share, USD 250,000 entry price, before the partner’s taxes. A month with a loss means USD 0. The real figures are in the accounts, shared under an NDA. Capital can be lost.": {
+  "ru": "Допущение, которое выбираете вы, — не прогноз и не отчётные данные. Доля прибыли 50%, цена входа 250 000 USD, до налогов партнёра. Убыточный месяц означает 0 USD. Реальные цифры — в отчётности под NDA. Капитал может быть потерян.",
+  "es": "Un supuesto que eliges tú, no una previsión ni resultados reales. 50% del beneficio, precio de entrada de 250.000 USD, antes de los impuestos del socio. Un mes con pérdidas significa 0 USD. Las cifras reales están en las cuentas, que se comparten con NDA. El capital puede perderse.",
+  "uk": "Припущення, яке обираєте ви, — не прогноз і не звітні дані. Частка прибутку 50%, ціна входу 250 000 USD, до податків партнера. Збитковий місяць означає 0 USD. Реальні цифри — у звітності під NDA. Капітал може бути втрачено.",
+  "ar": "افتراض تختاره أنت، وليس توقعًا أو نتائج فعلية. حصة أرباح 50% وسعر دخول 250,000 دولار، قبل ضرائب الشريك. الشهر الخاسر يعني 0 دولار. الأرقام الحقيقية في الحسابات وتُشارك بموجب اتفاقية سرية. قد يُفقد رأس المال.",
+  "zh": "这是您自行选择的假设，并非预测或实际业绩。利润分成 50%，入股价格 25 万美元，未计合伙人税费。亏损月份分配为 0 美元。真实数据见签署保密协议后提供的账目。资本可能亏损。",
+  "ja": "あなたが選ぶ仮定であり、予測や実績ではありません。利益配分50%、出資価格25万米ドル、パートナーの税金控除前。赤字の月は0米ドルです。実際の数字はNDA締結後に開示する会計資料にあります。元本を失う可能性があります。",
+  "th": "เป็นสมมติฐานที่คุณเลือกเอง ไม่ใช่การคาดการณ์หรือผลประกอบการจริง ส่วนแบ่งกำไร 50% ราคาเข้าร่วม 250,000 ดอลลาร์ ก่อนภาษีของหุ้นส่วน เดือนที่ขาดทุนหมายถึง 0 ดอลลาร์ ตัวเลขจริงอยู่ในบัญชีที่เปิดเผยภายใต้ NDA เงินทุนอาจสูญหายได้",
+  "fr": "Une hypothèse que vous choisissez, pas une prévision ni des résultats publiés. 50 % du bénéfice, prix d’entrée de 250 000 USD, avant impôts de l’associé. Un mois déficitaire signifie 0 USD. Les vrais chiffres sont dans les comptes, partagés sous NDA. Le capital peut être perdu.",
+  "de": "Eine Annahme, die Sie wählen – keine Prognose und keine berichteten Ergebnisse. 50 % Gewinnanteil, 250.000 USD Einstiegspreis, vor Steuern des Partners. Ein Verlustmonat bedeutet 0 USD. Die echten Zahlen stehen in den Abschlüssen, die unter NDA geteilt werden. Kapital kann verloren gehen."
+ },
+ "Official website": {
+  "ru": "Официальный сайт",
+  "es": "Web oficial",
+  "uk": "Офіційний сайт",
+  "ar": "الموقع الرسمي",
+  "zh": "官方网站",
+  "ja": "公式サイト",
+  "th": "เว็บไซต์ทางการ",
+  "fr": "Site officiel",
+  "de": "Offizielle Website"
+ },
+ "Instagram": {
+  "ru": "Instagram",
+  "es": "Instagram",
+  "uk": "Instagram",
+  "ar": "إنستغرام",
+  "zh": "Instagram",
+  "ja": "Instagram",
+  "th": "Instagram",
+  "fr": "Instagram",
+  "de": "Instagram"
+ },
+ "Founders’ video · English": {
+  "ru": "Видео основателей · English",
+  "es": "Vídeo de los fundadores · inglés",
+  "uk": "Відео засновників · англійською",
+  "ar": "فيديو المؤسسين · بالإنجليزية",
+  "zh": "创始人视频 · 英语",
+  "ja": "創業者の動画・英語",
+  "th": "วิดีโอผู้ก่อตั้ง · ภาษาอังกฤษ",
+  "fr": "Vidéo des fondateurs · anglais",
+  "de": "Video der Gründer · Englisch"
+ },
+ "Founders’ video · Russian": {
+  "ru": "Видео основателей · на русском",
+  "es": "Vídeo de los fundadores · ruso",
+  "uk": "Відео засновників · російською",
+  "ar": "فيديو المؤسسين · بالروسية",
+  "zh": "创始人视频 · 俄语",
+  "ja": "創業者の動画・ロシア語",
+  "th": "วิดีโอผู้ก่อตั้ง · ภาษารัสเซีย",
+  "fr": "Vidéo des fondateurs · russe",
+  "de": "Video der Gründer · Russisch"
+ },
+ "THE FACES Ubud on Google Maps": {
+  "ru": "THE FACES Ubud на Google Maps",
+  "es": "THE FACES Ubud en Google Maps",
+  "uk": "THE FACES Ubud на Google Maps",
+  "ar": "THE FACES Ubud على خرائط Google",
+  "zh": "THE FACES Ubud 谷歌地图",
+  "ja": "Google マップの THE FACES Ubud",
+  "th": "THE FACES Ubud บน Google Maps",
+  "fr": "THE FACES Ubud sur Google Maps",
+  "de": "THE FACES Ubud auf Google Maps"
+ },
+ "THE FACES Partners": {
+  "ru": "THE FACES Partners",
+  "es": "THE FACES Partners",
+  "uk": "THE FACES Partners",
+  "ar": "THE FACES Partners",
+  "zh": "THE FACES Partners",
+  "ja": "THE FACES Partners",
+  "th": "THE FACES Partners",
+  "fr": "THE FACES Partners",
+  "de": "THE FACES Partners"
+ },
+ "Check us yourself": {
+  "ru": "Проверьте нас сами",
+  "es": "Compruébanos tú mismo",
+  "uk": "Перевірте нас самі",
+  "ar": "تحقق منا بنفسك",
+  "zh": "亲自了解我们",
+  "ja": "ご自身で確認ください",
+  "th": "ตรวจสอบเราด้วยตัวคุณเอง",
+  "fr": "Vérifiez par vous-même",
+  "de": "Prüfen Sie uns selbst"
+ },
+ "Look at the company before you write to us.": {
+  "ru": "Посмотрите на компанию до того, как писать нам.",
+  "es": "Mira la empresa antes de escribirnos.",
+  "uk": "Подивіться на компанію, перш ніж писати нам.",
+  "ar": "تعرّف على الشركة قبل أن تراسلنا.",
+  "zh": "联系我们之前，先了解公司。",
+  "ja": "ご連絡の前に、会社をご覧ください。",
+  "th": "ดูข้อมูลบริษัทก่อนติดต่อเรา",
+  "fr": "Découvrez l’entreprise avant de nous écrire.",
+  "de": "Sehen Sie sich das Unternehmen an, bevor Sie uns schreiben."
+ },
+ "Our website, our Instagram, the founders’ video and the spa on the map: all public, all real.": {
+  "ru": "Наш сайт, Instagram, видео основателей и спа на карте — всё публично и по-настоящему.",
+  "es": "Nuestra web, nuestro Instagram, el vídeo de los fundadores y el spa en el mapa: todo público y real.",
+  "uk": "Наш сайт, Instagram, відео засновників і спа на мапі — усе публічно й по-справжньому.",
+  "ar": "موقعنا وحسابنا على إنستغرام وفيديو المؤسسين والسبا على الخريطة: كل شيء علني وحقيقي.",
+  "zh": "我们的网站、Instagram、创始人视频和地图上的水疗中心：全部公开、真实。",
+  "ja": "公式サイト、Instagram、創業者の動画、地図上のスパ。すべて公開されている本物の情報です。",
+  "th": "เว็บไซต์ Instagram วิดีโอผู้ก่อตั้ง และสปาบนแผนที่: ทั้งหมดเป็นข้อมูลสาธารณะและเป็นของจริง",
+  "fr": "Notre site, notre Instagram, la vidéo des fondateurs et le spa sur la carte : tout est public et réel.",
+  "de": "Unsere Website, unser Instagram, das Gründervideo und das Spa auf der Karte: alles öffentlich, alles echt."
+ },
+ "One slider: choose a monthly profit for the spa and see your share and the payback time. Then check it against the accounts.": {
+  "ru": "Один ползунок: выберите месячную прибыль спа и посмотрите свою долю и срок окупаемости. Затем сверьте с отчётностью.",
+  "es": "Un solo deslizador: elige un beneficio mensual del spa y mira tu parte y el plazo de recuperación. Después compruébalo con las cuentas.",
+  "uk": "Один повзунок: оберіть місячний прибуток спа й подивіться свою частку та строк окупності. Потім звірте зі звітністю.",
+  "ar": "شريط واحد: اختر ربحًا شهريًا للسبا وشاهد حصتك ومدة الاسترداد. ثم قارن ذلك بالحسابات.",
+  "zh": "只需一个滑块：选择水疗中心的月利润，即可看到您的份额和回本时间。再与账目核对。",
+  "ja": "スライダーひとつで、スパの月間利益を選び、あなたの取り分と回収期間を確認。その後、会計資料と照らし合わせてください。",
+  "th": "แถบเลื่อนเดียว: เลือกกำไรรายเดือนของสปา แล้วดูส่วนแบ่งและระยะเวลาคืนทุนของคุณ จากนั้นตรวจสอบกับบัญชี",
+  "fr": "Un seul curseur : choisissez un bénéfice mensuel pour le spa et voyez votre part et le délai de retour. Vérifiez ensuite avec les comptes.",
+  "de": "Ein Schieberegler: Wählen Sie einen Monatsgewinn für das Spa und sehen Sie Ihren Anteil und die Amortisationszeit. Prüfen Sie es dann anhand der Abschlüsse."
+ },
+ "Part of the profit can be kept as reserves for repairs, slower seasons or debt. Drag the slider to see what a given monthly profit would mean for you.": {
+  "ru": "Часть прибыли может оставаться в резерве на ремонт, слабые сезоны или долг. Передвиньте ползунок и посмотрите, что значит для вас та или иная месячная прибыль.",
+  "es": "Parte del beneficio puede guardarse como reserva para reparaciones, temporadas bajas o deudas. Desliza para ver qué significaría para ti un beneficio mensual determinado.",
+  "uk": "Частина прибутку може залишатися в резерві на ремонт, слабкі сезони чи борг. Пересуньте повзунок і подивіться, що означає для вас той чи інший місячний прибуток.",
+  "ar": "قد يُحتفظ بجزء من الربح كاحتياطي للإصلاحات أو المواسم الأضعف أو الديون. حرّك الشريط لترى ما يعنيه ربح شهري معيّن بالنسبة لك.",
+  "zh": "部分利润可能留作维修、淡季或债务的储备。拖动滑块，看看某一月利润对您意味着什么。",
+  "ja": "利益の一部は修繕、閑散期、借入れの準備金として留保される場合があります。スライダーを動かし、ある月間利益があなたにとって何を意味するかをご確認ください。",
+  "th": "กำไรบางส่วนอาจถูกเก็บเป็นเงินสำรองสำหรับการซ่อมแซม ฤดูกาลที่ซบเซา หรือหนี้ เลื่อนแถบเพื่อดูว่ากำไรรายเดือนหนึ่ง ๆ มีความหมายต่อคุณอย่างไร",
+  "fr": "Une partie du bénéfice peut être conservée en réserve pour les réparations, les saisons creuses ou les dettes. Faites glisser le curseur pour voir ce qu’un bénéfice mensuel donné signifierait pour vous.",
+  "de": "Ein Teil des Gewinns kann als Reserve für Reparaturen, schwächere Saisons oder Schulden einbehalten werden. Ziehen Sie den Regler, um zu sehen, was ein bestimmter Monatsgewinn für Sie bedeuten würde."
  }
 }
