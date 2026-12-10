@@ -359,3 +359,21 @@ body.tful-body #tfc{display:none!important}
 #tful .sec.dark .rs span{color:#C9CFC7}
 @media(max-width:800px){#tful .rs-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){#tful .rs-grid{grid-template-columns:1fr}}
+
+/* family hero: calmer headline, fact sheet as a clean card */
+#tful .hero.fam h1{font-size:clamp(36px,4.2vw,60px);max-width:14ch}
+#tful .hero.fam .fam-g{grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:start}
+#tful .hero.fam .sheet{margin-top:8px;border-radius:22px;border:0;padding:0;overflow:hidden;box-shadow:0 30px 70px rgba(28,36,31,.14)}
+#tful .hero.fam .sheet:before{display:none}
+#tful .hero.fam .sheet>.eb{display:block;background:var(--forest);color:#E2D3B5;margin:0;padding:18px 28px 0}
+#tful .hero.fam .sheet>h3{background:var(--forest);color:#fff;margin:0;padding:6px 28px 20px;font-size:clamp(24px,2.2vw,30px)}
+#tful .hero.fam .sheet dl{gap:0 20px;padding:8px 28px 4px;font-size:14.5px}
+#tful .hero.fam .sheet dt,#tful .hero.fam .sheet dd{padding:12px 0;border-top:1px solid var(--line)}
+#tful .hero.fam .sheet dl>dt:first-child,#tful .hero.fam .sheet dl>dt:first-child+dd{border-top:0}
+#tful .hero.fam .sheet dt{font-size:11.5px;color:var(--gold2)}
+#tful .hero.fam .sheet dd{color:var(--ink)}
+#tful .hero.fam .sheet .acts{padding:8px 28px 0}
+#tful .hero.fam .sheet>p:last-child,#tful .hero.fam .sheet>.src{display:block;padding:10px 28px 24px}
+#tful .hero.fam .sheet .src{padding:10px 28px 24px}
+@media(max-width:900px){#tful .hero.fam .fam-g{grid-template-columns:1fr}}
+@media(max-width:600px){#tful .hero.fam .sheet dl{grid-template-columns:1fr}#tful .hero.fam .sheet dd{border-top:0;padding-top:2px}#tful .hero.fam .sheet dt{padding-bottom:0}#tful .hero.fam .sheet dl>dt:first-child{border-top:0}}

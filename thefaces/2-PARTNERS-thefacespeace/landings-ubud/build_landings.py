@@ -721,7 +721,7 @@ def family():
         t('Track record', 'Опыт'), t('~3 years in Ubud; founders in Bali since 2013', '~3 года в Убуде; основатели на Бали с 2013 г.'),
         t('Before deciding', 'До решения'), t('Visit, NDA, accounts, lease, company documents, your lawyer', 'Визит, NDA, отчётность, аренда, документы компании, ваш юрист'),
         t('Print or save as PDF', 'Печать или PDF'), t('Share with family', 'Поделиться с семьёй'), SRC_OFFICIAL_F())
-    h += ('<section class="hero light"><div class="c in"><div class="g2" style="align-items:center"><div>%s%s%s<div class="acts">%s%s</div>%s</div>%s</div></div></section>') % (
+    h += ('<section class="hero light fam"><div class="c in"><div class="g2 fam-g"><div>%s%s%s<div class="acts">%s%s</div>%s</div>%s</div></div></section>') % (
         eb('THE FACES Ubud · for couples and families', 'THE FACES Ubud · для пар и семей'),
         t('An Ubud business investment you can evaluate together.', 'Бизнес в Убуде, который можно оценить вместе.', 'h1'),
         t('Review what the stake includes, how decisions and payouts could work, and what to clarify before your family commits capital.',
