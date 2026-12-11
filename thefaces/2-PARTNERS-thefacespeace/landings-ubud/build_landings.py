@@ -845,8 +845,8 @@ def build_static():
             os.makedirs(d, exist_ok=True)
             html = ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                     '<meta name="robots" content="noindex,nofollow"><title>%s</title><meta name="description" content="%s">%s'
-                    '<link rel="stylesheet" href="%s/site.css"></head><body class="tful-body">%s<script src="%s/app.js"></script></body></html>') % (
-                l, ' dir="rtl"' if l == 'ar' else '', p['title'], p['desc'].replace('"', '&quot;'), font_links(l), base, body, base)
+                    '<link rel="stylesheet" href="%s/site.css"></head><body class="tful-body">%s<script src="%s/app.js"></script><script src="%s/wa-gate.js"></script></body></html>') % (
+                l, ' dir="rtl"' if l == 'ar' else '', p['title'], p['desc'].replace('"', '&quot;'), font_links(l), base, body, base, base)
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
     links = ''.join('<a class="card hov" style="text-decoration:none" href="%s/"><span class="eb">/%s/</span><h3 style="margin:0">%s</h3><p class="small">%s</p></a>' % (
         s_, s_, by['en']['title'].split(' · ')[0], ' · '.join('<a href="%s/%s">%s</a>' % (s_, '' if l == 'en' else l + '/', l.upper()) for l in LANGS)) for s_, by in PAGES.items())
@@ -885,6 +885,7 @@ def build_plugin():
 
 
 if __name__ == '__main__':
+    shutil.copy(os.path.join(D, '..', 'whatsapp-fix', 'wa_gate.js'), os.path.join(D, 'assets', 'wa-gate.js'))   # qualification window before WhatsApp
     import sys
     if 'strings' in sys.argv:   # dump the English source strings for translators
         global_cur = CUR

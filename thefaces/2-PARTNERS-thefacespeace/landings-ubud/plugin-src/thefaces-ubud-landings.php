@@ -2,7 +2,7 @@
 /**
  * Plugin Name: THE FACES · Ubud landings
  * Description: Five pages in one plugin: the Ubud 49% page (/own-49-of-operating-spa-in-ubud-bali/) and four landing pages for THE FACES Ubud in 10 languages (?lang=es, ru, uk, ar, zh, ja, th, fr, de) at /ubud-lifestyle/, /ubud-investor/, /ubud-operating-partner/ and /ubud-family/. One shared simulator, Forminator 703 for leads. Settings → THE FACES Ubud.
- * Version: 2.2.1
+ * Version: 2.3.0
  * Author: THE FACES PARTNERS
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TFUL_VERSION', '2.2.1' );
+define( 'TFUL_VERSION', '2.3.0' );
 define( 'TFUL_U49_SLUG', 'own-49-of-operating-spa-in-ubud-bali' );
 define( 'TFUL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TFUL_URL', plugin_dir_url( __FILE__ ) );
@@ -170,6 +170,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	wp_enqueue_style( 'tful', TFUL_URL . 'assets/site.css', array(), TFUL_VERSION );
 	wp_enqueue_script( 'tful', TFUL_URL . 'assets/app.js', array(), TFUL_VERSION, true );
+	wp_enqueue_script( 'tful-gate', TFUL_URL . 'assets/wa-gate.js', array( 'tful' ), TFUL_VERSION, true );
 	$o = tful_opts();
 	wp_add_inline_script( 'tful', 'window.TFUL_CFG=' . wp_json_encode( array(
 		'leadMode'     => $o['lead_mode'],
