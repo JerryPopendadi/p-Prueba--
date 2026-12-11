@@ -121,6 +121,26 @@ Monthly reports. Seats from two hundred and fifty thousand dollars.
 
 Ежемесячные отчёты. Доля — от двухсот пятидесяти тысяч долларов.
 ```
+## A4 · Life in Bali (cuadrado 1:1, Google Ads)
+
+### English · archivo `A4-EN.mp3`
+
+```
+Dreaming of a life in Bali?
+
+What if it came with a business that already works?
+
+THE FACES Ubud. Open daily for three years, with real guests.
+
+No headaches: our team runs the spa every day.
+
+You receive a monthly report. We take care of the rest.
+
+Partner stakes of up to forty-nine percent, from two hundred and fifty thousand US dollars.
+
+Visit the spa. Meet the founders. Then decide.
+```
+
 ## Textos para subir los anuncios
 
 ### YouTube (Google Ads · campaña de vídeo)
