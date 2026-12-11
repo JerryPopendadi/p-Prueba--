@@ -24,9 +24,9 @@ OUT, TMP, VOZ = os.path.join(D, 'out'), os.path.join(D, '_tmp'), os.path.join(D,
 LOGO = os.path.join(D, '..', 'media', 'logo-white.png')
 FPS = 30
 LANGS = ['en', 'ru']
-FORMATS = {'9x16': (1080, 1920), '4x5': (1080, 1350), '16x9': (1920, 1080)}
+FORMATS = {'9x16': (1080, 1920), '4x5': (1080, 1350), '16x9': (1920, 1080), '1x1': (1080, 1080)}
 PANEL = (110, 80, 518, 920)          # 16:9 layout: video panel x, y, w, h
-END_DUR = {'A1': 4.2, 'A2': 4.2, 'A3': 3.0}
+END_DUR = {'A1': 4.2, 'A2': 4.2, 'A3': 3.0, 'A4': 4.5}
 GAP = 0.45                           # breathing room after each line when there is no voice
 
 # Source clips (Instagram exports of THE FACES Ubud, 720x1280). Regions keep burned-in captions out of frame.
@@ -37,7 +37,13 @@ CLIP = {
     'L': 'l7uzdm3flipt.mp4',  # staff preparing the spa (caption at the bottom: cropped out)
     'W': 'wlw6whnie1un.mp4',  # lounge, roses (caption at the top: cropped out)
     'A': 'ac6noj7s8dee.mp4',  # night entrance sign, interiors
+    # Bali footage (464x848): rice fields, a walk through the fields, guests arriving and in the lounge
+    'RF': os.path.join(D, '..', 'media', 'rice-fields.mov'),
+    'RT': os.path.join(D, '..', 'media', 'rice-terraces.mov'),
+    'RW': os.path.join(D, '..', 'media', 'rice-walk.mov'),
+    'GD': os.path.join(D, '..', 'media', 'guests-day.mp4'),
 }
+SIZE = {'RF': (464, 848), 'RT': (464, 848), 'RW': (464, 848), 'GD': (464, 848)}
 REGION = {'L': (0, 0, 1, 0.75), 'W': (0, 0.27, 1, 0.73)}
 
 ADS = [
@@ -95,6 +101,31 @@ ADS = [
          {'en': 'Monthly reports. Seats from *USD 250,000.*', 'ru': 'Ежемесячные отчёты. Доля — *от 250 000 USD.*',
           'shots': [('B', 17.0), ('W', 15.4)]},
      ]},
+    {'id': 'A4', 'slug': 'life-in-bali', 'title': 'A life in Bali, a business that already works',
+     'formats': ['1x1'],
+     'scenes': [
+         {'en': 'Dreaming of a life *in Bali?*',
+          'ru': 'Мечтаете о жизни *на Бали?*',
+          'shots': [('RW', 0.3), ('RT', 0.2)], 'kicker': True},
+         {'en': 'What if it came with a business *that already works?*',
+          'ru': 'А если к ней прилагается бизнес, *который уже работает?*',
+          'shots': [('B', 4.0), ('B', 8.4)]},
+         {'en': 'THE FACES Ubud. Open daily for three years, *with real guests.*',
+          'ru': 'THE FACES Ubud. Работает каждый день уже три года, *с реальными гостями.*',
+          'shots': [('C', 4.4), ('B', 14.0)]},
+         {'en': '*No headaches:* our team runs the spa every day.',
+          'ru': '*Без головной боли:* спа каждый день управляет наша команда.',
+          'shots': [('W', 12.6), ('B', 22.0), ('L', 13.6)]},
+         {'en': 'You receive a monthly report. *We take care of the rest.*',
+          'ru': 'Вы получаете ежемесячный отчёт. *Остальное — наша забота.*',
+          'shots': [('B', 18.0), ('A', 42.0)]},
+         {'en': 'Partner stakes of up to *49%*, from *USD 250,000.*',
+          'ru': 'Доля партнёра до *49%* — от *250 000 USD.*',
+          'shots': [('L', 4.6), ('C', 7.2)]},
+         {'en': 'Visit the spa. Meet the founders. *Then decide.*',
+          'ru': 'Приезжайте в спа. Познакомьтесь с основателями. *Потом решайте.*',
+          'shots': [('GD', 0.3), ('GD', 28.4)]},
+     ]},
 ]
 END = {
     'label': {'en': 'THE FACES PARTNERS', 'ru': 'THE FACES PARTNERS'},
@@ -149,15 +180,21 @@ def ov_text(fmt, text, kicker, lang):
                 '%s<div style="font-size:%dpx;font-weight:300;line-height:1.2;letter-spacing:-.01em;text-wrap:balance">%s</div></div>'
                 % (kick, size, hl(text)))
         return page(w, h, body)
-    size = (64 if n < 55 else 56 if n < 80 else 50) if fmt == '9x16' else (58 if n < 55 else 50 if n < 80 else 45)
-    top = 1010 if fmt == '9x16' else 820
+    if fmt == '1x1':
+        size = 54 if n < 45 else 48 if n < 70 else 43
+    else:
+        size = (64 if n < 55 else 56 if n < 80 else 50) if fmt == '9x16' else (58 if n < 55 else 50 if n < 80 else 45)
+    top = {'9x16': 1010, '4x5': 820, '1x1': 640}[fmt]
     shade = ('<div style="position:absolute;left:0;right:0;top:%dpx;height:%dpx;'
              'background:linear-gradient(rgba(8,12,10,0),rgba(8,12,10,.55) 35%%,rgba(8,12,10,.55) 70%%,rgba(8,12,10,0))"></div>'
              % (top - 160, 560))
+    if fmt == '1x1':   # square: darker band and a slightly heavier weight, so the line stays readable on bright shots
+        shade = ('<div style="position:absolute;left:0;right:0;top:%dpx;bottom:0;'
+                 'background:linear-gradient(rgba(8,12,10,0),rgba(8,12,10,.72) 40%%,rgba(8,12,10,.78))"></div>' % (top - 170))
     body = shade + ('<div style="position:absolute;left:80px;right:80px;top:%dpx;text-align:center">'
             '<div style="display:inline-block;text-align:center">%s</div>'
-            '<div style="font-size:%dpx;font-weight:300;line-height:1.2;letter-spacing:-.01em;text-wrap:balance;'
-            'text-shadow:0 2px 18px rgba(0,0,0,.45)">%s</div></div>') % (top, kick.replace('class="rule"', 'class="rule" style="margin:22px auto 26px"'), size, hl(text))
+            '<div style="font-size:%dpx;font-weight:%d;line-height:1.2;letter-spacing:-.01em;text-wrap:balance;'
+            'text-shadow:0 2px 18px rgba(0,0,0,.45)">%s</div></div>') % (top, kick.replace('class="rule"', 'class="rule" style="margin:22px auto 26px"'), size, 400 if fmt == '1x1' else 300, hl(text))
     return page(w, h, body)
 
 
@@ -173,16 +210,16 @@ def ov_frame(fmt):
                 '<div style="position:absolute;left:760px;bottom:92px;font-size:20px;letter-spacing:.28em;color:rgba(255,255,255,.55)">THEFACESPEACE.COM</div>'
                 ) % (x, y, pw, ph, x - 14, y - 14, pw + 28, ph + 28, LOGO)
         return page(w, h, body)
-    top = 140 if fmt == '9x16' else 70
+    top = {'9x16': 140, '4x5': 70, '1x1': 54}[fmt]
     body = ('<div style="position:absolute;left:0;right:0;top:0;height:%dpx;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0))"></div>'
             '<img src="file://%s" style="position:absolute;top:%dpx;left:50%%;transform:translateX(-50%%);height:%dpx;opacity:.85">'
-            ) % (top + 220, LOGO, top, 58 if fmt == '9x16' else 48)
+            ) % (top + 200, LOGO, top, {'9x16': 58, '4x5': 48, '1x1': 44}[fmt])
     return page(w, h, body)
 
 
 def ov_end(fmt, lang):
     w, h = FORMATS[fmt]
-    s = 1 if fmt != '4x5' else .86
+    s = {'4x5': .86, '1x1': .78}.get(fmt, 1)
     body = ('<div class="dark" style="position:absolute;inset:0"></div>'
             '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px">'
             '<img src="file://%s" style="height:%dpx;opacity:.95">'
@@ -190,9 +227,9 @@ def ov_end(fmt, lang):
             '<div style="font-size:%dpx;font-weight:300;line-height:1.2;max-width:900px">%s</div>'
             '<div style="margin-top:%dpx;border:1.5px solid #C9A35A;color:#fff;font-size:%dpx;font-weight:500;letter-spacing:.24em;'
             'text-transform:uppercase;padding:22px 44px;border-radius:2px">%s</div>'
-            '<div style="margin-top:%dpx;font-size:%dpx;font-weight:300;opacity:.75;max-width:880px;line-height:1.5">%s</div>'
+            '<div style="margin-top:%dpx;font-size:%dpx;font-weight:300;opacity:.8;max-width:880px;line-height:1.5">%s</div>'
             '</div>') % (LOGO, 104 * s, 40 * s, html.escape(END['label'][lang]), 60 * s, html.escape(END['cta'][lang]),
-                         44 * s, 26 * s, html.escape(END['site']), 70 * s, 22 * s, html.escape(LEGAL[lang]))
+                         44 * s, 26 * s, html.escape(END['site']), 70 * s, 24 if fmt == '1x1' else 22 * s, html.escape(LEGAL[lang]))
     return page(w, h, body)
 
 
@@ -215,7 +252,7 @@ GRADE = ('eq=contrast=1.06:saturation=1.06:gamma=0.98,'
 
 
 def shot(code, start, frames, w, h, out):
-    sw, sh = 720, 1280
+    sw, sh = SIZE.get(code, (720, 1280))
     rx, ry, rw, rh = REGION.get(code, (0, 0, 1, 1))
     rx, ry, rw, rh = rx * sw, ry * sh, rw * sw, rh * sh
     a = w / h
@@ -304,7 +341,7 @@ def make(ad, lang, fmt, music_cache):
     if key not in music_cache:
         wav = os.path.join(TMP, 'music-%s-%.2f-%.2f.wav' % key)
         subprocess.run([sys.executable, os.path.join(D, 'musica.py'), wav, '%.3f' % total, '%.3f' % T,
-                        str({'A1': 7, 'A2': 11, 'A3': 5}[aid])], check=True)
+                        str({'A1': 7, 'A2': 11, 'A3': 5, 'A4': 13}[aid])], check=True)
         music_cache[key] = wav
     wav = music_cache[key]
     name = 'THE-FACES-PARTNERS-%s-%s-%s-%s' % (aid, ad['slug'], lang.upper(), fmt)
@@ -345,5 +382,5 @@ if __name__ == '__main__':
         if want_a and ad['id'] not in want_a:
             continue
         for lang in (want_l or LANGS):
-            for fmt in (want_f or FORMATS):
+            for fmt in (want_f or ad.get('formats') or [f for f in FORMATS if f != '1x1']):
                 make(ad, lang, fmt, cache)
