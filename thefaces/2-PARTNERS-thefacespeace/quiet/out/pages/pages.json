@@ -11,6 +11,34 @@
   "ru": {
    "title": "THE FACES Ubud · Частная возможность владения бизнесом на Бали",
    "desc": "До 49% работающего wellness-спа в Убуде, Бали, за 250 000 USD. Управляет THE FACES. Финансовая информация — по NDA."
+  },
+  "uk": {
+   "title": "THE FACES Ubud · Приватна можливість володіння бізнесом на Балі",
+   "desc": "До 49% чинного wellness-спа в Убуді, Балі, за 250 000 USD. Керує THE FACES. Фінансова інформація — за NDA."
+  },
+  "ar": {
+   "title": "THE FACES Ubud · فرصة خاصة لتملّك حصة في نشاط تجاري في بالي",
+   "desc": "حتى 49% من منتجع صحي عامل في أوبود، بالي، مقابل 250,000 دولار أمريكي. تديره THE FACES. المعلومات المالية بموجب اتفاقية عدم إفصاح."
+  },
+  "zh": {
+   "title": "THE FACES Ubud · 巴厘岛私人企业持股机会",
+   "desc": "以 250,000 美元获得巴厘岛乌布一家正在营业的养生水疗中心最高 49% 的股份。由 THE FACES 经营。财务资料在签署保密协议后提供。"
+  },
+  "ja": {
+   "title": "THE FACES Ubud · バリ島のプライベートな事業参画の機会",
+   "desc": "バリ島ウブドで営業中のウェルネス・スパの最大49%を250,000米ドルで。運営は THE FACES。財務情報は NDA 締結後に開示します。"
+  },
+  "th": {
+   "title": "THE FACES Ubud · โอกาสร่วมเป็นเจ้าของธุรกิจแบบส่วนตัวในบาหลี",
+   "desc": "หุ้นสูงสุด 49% ของสปาเพื่อสุขภาพที่เปิดดำเนินการอยู่ในอูบุด บาหลี ในราคา 250,000 ดอลลาร์สหรัฐ บริหารโดย THE FACES ข้อมูลทางการเงินภายใต้ NDA"
+  },
+  "fr": {
+   "title": "THE FACES Ubud · Une opportunité d’affaires privée à Bali",
+   "desc": "Jusqu’à 49 % d’un spa de bien-être en activité à Ubud, Bali, pour 250 000 USD. Géré par THE FACES. Informations financières sous NDA."
+  },
+  "de": {
+   "title": "THE FACES Ubud · Eine private Unternehmensbeteiligung auf Bali",
+   "desc": "Bis zu 49 % eines laufenden Wellness-Spas in Ubud, Bali, für 250.000 USD. Geführt von THE FACES. Finanzinformationen unter NDA."
   }
  },
  "ubud-investor": {
@@ -25,6 +53,34 @@
   "ru": {
    "title": "Оценка доли 49% в работающем спа в Убуде · THE FACES PARTNERS",
    "desc": "Запрашиваемая цена, структура, документы по NDA и проверка доли в THE FACES Ubud."
+  },
+  "uk": {
+   "title": "Оцінка частки 49% у чинному спа в Убуді · THE FACES PARTNERS",
+   "desc": "Запитувана ціна, структура, документи за NDA та перевірка частки в THE FACES Ubud."
+  },
+  "ar": {
+   "title": "قيّم حصة 49% في منتجع صحي عامل في أوبود · THE FACES PARTNERS",
+   "desc": "السعر المطلوب والهيكل والمستندات بموجب اتفاقية عدم الإفصاح والعناية الواجبة لحصة في THE FACES Ubud."
+  },
+  "zh": {
+   "title": "评估乌布一家正在营业的水疗中心 49% 的股份 · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud 股份的报价、结构、保密文件和尽职调查。"
+  },
+  "ja": {
+   "title": "ウブドで営業中のスパの49%の持分を検討する · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud の持分の提示価格、ストラクチャー、NDA 書類、デューデリジェンス。"
+  },
+  "th": {
+   "title": "พิจารณาหุ้น 49% ในสปาที่เปิดดำเนินการในอูบุด · THE FACES PARTNERS",
+   "desc": "ราคาที่เสนอ โครงสร้าง เอกสารภายใต้ NDA และการตรวจสอบสถานะสำหรับหุ้นใน THE FACES Ubud"
+  },
+  "fr": {
+   "title": "Évaluer une participation de 49 % dans un spa en activité à Ubud · THE FACES PARTNERS",
+   "desc": "Le prix demandé, la structure, les documents sous NDA et la due diligence d’une participation dans THE FACES Ubud."
+  },
+  "de": {
+   "title": "Prüfen Sie einen Anteil von 49 % an einem laufenden Spa in Ubud · THE FACES PARTNERS",
+   "desc": "Angebotspreis, Struktur, Unterlagen unter NDA und Due Diligence für einen Anteil an THE FACES Ubud."
   }
  },
  "ubud-family": {
@@ -39,6 +95,34 @@
   "ru": {
    "title": "Бизнес в Убуде, который можно оценить вместе · THE FACES PARTNERS",
    "desc": "Доля в признанном спа на Бали, который семья может посетить, понять и отслеживать месяц за месяцем. Каждый день им управляют основатели."
+  },
+  "uk": {
+   "title": "Бізнес в Убуді, який можна оцінити разом · THE FACES PARTNERS",
+   "desc": "Частка у визнаному спа на Балі, який родина може відвідати, зрозуміти й відстежувати місяць за місяцем. Щодня ним керують засновники."
+  },
+  "ar": {
+   "title": "نشاط تجاري في أوبود يمكن تقييمه معاً · THE FACES PARTNERS",
+   "desc": "حصة في منتجع صحي راسخ في بالي يمكن للعائلة زيارته وفهمه ومتابعته شهراً بعد شهر. يديره المؤسسان كل يوم."
+  },
+  "zh": {
+   "title": "一家可以全家一起评估的乌布企业 · THE FACES PARTNERS",
+   "desc": "一家成熟巴厘岛水疗中心的股份，家人可以参观、了解并按月跟进。由创始人每天经营。"
+  },
+  "ja": {
+   "title": "ご家族で検討できるウブドの事業 · THE FACES PARTNERS",
+   "desc": "ご家族で訪れ、理解し、毎月見守ることができる、バリ島の確立されたスパの持分。創業者が毎日運営しています。"
+  },
+  "th": {
+   "title": "ธุรกิจในอูบุดที่ครอบครัวพิจารณาร่วมกันได้ · THE FACES PARTNERS",
+   "desc": "หุ้นในสปาที่มั่นคงในบาหลี ที่ครอบครัวสามารถมาเยี่ยม ทำความเข้าใจ และติดตามได้ทุกเดือน ผู้ก่อตั้งบริหารทุกวัน"
+  },
+  "fr": {
+   "title": "Une entreprise à Ubud à évaluer ensemble · THE FACES PARTNERS",
+   "desc": "Une participation dans un spa établi à Bali qu’une famille peut visiter, comprendre et suivre mois après mois. Dirigé chaque jour par ses fondateurs."
+  },
+  "de": {
+   "title": "Ein Unternehmen in Ubud, das Sie gemeinsam prüfen können · THE FACES PARTNERS",
+   "desc": "Ein Anteil an einem etablierten Spa auf Bali, das eine Familie besuchen, verstehen und Monat für Monat verfolgen kann. Jeden Tag von den Gründern geführt."
   }
  },
  "ubud-lifestyle": {
@@ -53,6 +137,34 @@
   "ru": {
    "title": "Станьте частью дома ритуалов в Убуде · THE FACES PARTNERS",
    "desc": "THE FACES Ubud открывает частному партнёру до 49% своего бизнеса. Доля в работающем спа на Бали, а не жильё."
+  },
+  "uk": {
+   "title": "Станьте частиною дому ритуалів в Убуді · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud відкриває приватному партнеру до 49% свого бізнесу. Частка в чинному спа на Балі, а не житло."
+  },
+  "ar": {
+   "title": "كن جزءاً من دار طقوس في أوبود · THE FACES PARTNERS",
+   "desc": "يفتح THE FACES Ubud ما يصل إلى 49% من نشاطه لشريك خاص. حصة في منتجع صحي عامل في بالي، وليست مسكناً."
+  },
+  "zh": {
+   "title": "成为乌布一座仪式之家的一部分 · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud 向一位私人合伙人开放最高 49% 的企业股份。这是巴厘岛一家营业中水疗中心的股份，而不是住所。"
+  },
+  "ja": {
+   "title": "ウブドのリチュアルの館の一員に · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud は、事業の最大49%を個人のパートナーに開放します。バリ島で営業中のスパの持分であり、住居ではありません。"
+  },
+  "th": {
+   "title": "เป็นส่วนหนึ่งของบ้านแห่งพิธีกรรมในอูบุด · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud เปิดหุ้นสูงสุด 49% ของธุรกิจให้หุ้นส่วนส่วนตัว เป็นหุ้นในสปาที่เปิดดำเนินการในบาหลี ไม่ใช่ที่พักอาศัย"
+  },
+  "fr": {
+   "title": "Faites partie d’une maison de rituels à Ubud · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud ouvre jusqu’à 49 % de son entreprise à un associé privé. Une participation dans un spa en activité à Bali, pas un logement."
+  },
+  "de": {
+   "title": "Werden Sie Teil eines Hauses der Rituale in Ubud · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud öffnet bis zu 49 % seines Unternehmens für einen privaten Partner. Ein Anteil an einem laufenden Spa auf Bali, keine Wohnimmobilie."
   }
  },
  "ubud-operating-partner": {
@@ -67,6 +179,34 @@
   "ru": {
    "title": "Партнёрство в спа, управление — THE FACES · Убуд",
    "desc": "Какие обязанности остаются за командой THE FACES, а какие права принадлежат партнёру по соглашению."
+  },
+  "uk": {
+   "title": "Партнерство в спа, управління — THE FACES · Убуд",
+   "desc": "Які обов’язки залишаються за командою THE FACES, а які права належать партнеру за угодою."
+  },
+  "ar": {
+   "title": "شراكة في منتجع تديره THE FACES · أوبود",
+   "desc": "ما المسؤوليات التي تبقى لدى فريق THE FACES، وما الحقوق التي تعود للشريك في الاتفاقية."
+  },
+  "zh": {
+   "title": "由 THE FACES 经营的水疗合伙 · 乌布",
+   "desc": "哪些职责由 THE FACES 团队承担，哪些权利在协议中属于合伙人。"
+  },
+  "ja": {
+   "title": "THE FACES が運営するスパのパートナーシップ · ウブド",
+   "desc": "THE FACES のチームが担う責任と、契約上パートナーに属する権利。"
+  },
+  "th": {
+   "title": "ความเป็นหุ้นส่วนในสปาที่บริหารโดย THE FACES · อูบุด",
+   "desc": "ความรับผิดชอบใดอยู่กับทีม THE FACES และสิทธิใดเป็นของหุ้นส่วนตามสัญญา"
+  },
+  "fr": {
+   "title": "Un partenariat dans un spa géré par THE FACES · Ubud",
+   "desc": "Quelles responsabilités restent à l’équipe de THE FACES et quels droits reviennent à l’associé dans le contrat."
+  },
+  "de": {
+   "title": "Eine Spa-Partnerschaft, geführt von THE FACES · Ubud",
+   "desc": "Welche Aufgaben beim Team von THE FACES bleiben und welche Rechte dem Partner im Vertrag zustehen."
   }
  }
 }

@@ -22,6 +22,16 @@ La página Ubud 49 % la sirve el plugin en lugar de la versión de Elementor; la
 
 ---
 
+## Versión 2.5.0 · Para un público de 35+ · vídeos · 10 idiomas
+
+- Letra más grande, más contraste y botones más grandes y fáciles de pulsar en el móvil.
+- Vídeos en cada página: una película corta del local (se reproduce sola, sin sonido, con botón de pausa), el vídeo horizontal de los rituales de los Cinco Elementos (ruso en ?lang=ru, inglés en los demás idiomas) y el vídeo de YouTube de los fundadores con pestañas English / Русский.
+- 5 páginas × 10 idiomas (en, es, ru, uk, ar, zh, ja, th, fr, de). La primera vez, el visitante ve la página en el idioma de su móvil u ordenador; si elige otro en el menú, se respeta su elección.
+- Los parámetros de Google Ads (gclid, utm) se conservan al cambiar de idioma.
+- El plugin pesa unos 18 MB (fotos y vídeos). Si WordPress no deja subirlo por tamaño, hay que subirlo por FTP a wp-content/plugins/.
+- Textos y traducciones: `quiet/i18n/src/<idioma>.txt` (línea = número|texto). Después: `python3 quiet/i18n/apply.py all`, `python3 quiet/build_quiet.py` y `python3 landings-ubud/build_landings.py`.
+- Vídeo de rituales: `3-VIDEOS-marca/ads/ads.py A5` (formato 16:9, EN y RU).
+
 ## Versión 2.4.0 · Diseño «Quiet Luxury»
 
 - Las 5 páginas (Ubud 49 %, investor, family, lifestyle y operating partner) tienen ahora el diseño nuevo, cada una con su portada propia.

@@ -51,7 +51,8 @@
     }, { threshold: 0.35 }).observe(v);
   });
   $$('video[data-film]').forEach(function (v) {
-    var once = false;
+    var once = false, fp = v.parentNode.querySelector('.fp');
+    if (fp) fp.addEventListener('click', function () { v.controls = true; fp.hidden = true; v.play(); });
     v.addEventListener('play', function () { if (!once) { once = true; track('thefaces_video_play', { video: v.getAttribute('data-film') }); } });
   });
   $$('.yt').forEach(function (box) {

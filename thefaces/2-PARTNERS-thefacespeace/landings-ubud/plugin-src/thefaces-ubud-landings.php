@@ -2,7 +2,7 @@
 /**
  * Plugin Name: THE FACES · Ubud landings
  * Description: Five pages in one plugin: the Ubud 49% page (/own-49-of-operating-spa-in-ubud-bali/) and four landing pages for THE FACES Ubud in 10 languages (?lang=es, ru, uk, ar, zh, ja, th, fr, de) at /ubud-lifestyle/, /ubud-investor/, /ubud-operating-partner/ and /ubud-family/. Two designs: Quiet Luxury (new, English) and Classic. Forminator 703 for leads. Settings → THE FACES Ubud.
- * Version: 2.4.0
+ * Version: 2.5.0
  * Author: THE FACES PARTNERS
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TFUL_VERSION', '2.4.0' );
+define( 'TFUL_VERSION', '2.5.0' );
 define( 'TFUL_U49_SLUG', 'own-49-of-operating-spa-in-ubud-bali' );
 define( 'TFUL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TFUL_URL', plugin_dir_url( __FILE__ ) );

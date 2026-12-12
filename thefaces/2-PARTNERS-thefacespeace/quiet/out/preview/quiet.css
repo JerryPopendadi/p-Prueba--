@@ -453,3 +453,9 @@
 #tq[dir=rtl] .faq summary:after{right:auto;left:6px}
 #tq[dir=rtl] .model>div+div{border-left:0;border-right:1px solid var(--line);padding-left:0;padding-right:clamp(24px,4vw,60px)}
 #tq[dir=rtl] .hero .ph figcaption{left:auto;right:28px}
+#tq .film .fp{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:1px solid rgba(245,241,233,.9);background:rgba(27,43,36,.55);cursor:pointer;backdrop-filter:blur(4px);transition:transform .3s}
+#tq .film .fp:hover{transform:scale(1.06)}
+#tq .film .fp span{position:absolute;left:42px;top:34px;border-style:solid;border-width:18px 0 18px 28px;border-color:transparent transparent transparent #F5F1E9}
+#tq .film .fp[hidden]{display:none}
+@media (max-width:560px){#tq .figs.big{flex-direction:column}#tq .figs.big div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}#tq[dir=rtl] .figs.big div+div{border-right:0;padding-right:0}}
+@media (max-width:1000px){#tq[dir=rtl] .model>div+div{border-right:0;padding-right:0}}
