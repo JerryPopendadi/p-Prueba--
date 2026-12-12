@@ -1,22 +1,72 @@
 {
  "ubud49": {
-  "title": "THE FACES Ubud · A private business opportunity in Bali",
-  "desc": "Up to 49% of an operating wellness spa in Ubud, Bali, for USD 250,000. Run by THE FACES. Financial information under NDA."
+  "en": {
+   "title": "THE FACES Ubud · A private business opportunity in Bali",
+   "desc": "Up to 49% of an operating wellness spa in Ubud, Bali, for USD 250,000. Run by THE FACES. Financial information under NDA."
+  },
+  "es": {
+   "title": "THE FACES Ubud · Una oportunidad empresarial privada en Bali",
+   "desc": "Hasta el 49 % de un spa de bienestar en funcionamiento en Ubud, Bali, por 250 000 USD. Gestionado por THE FACES. Información financiera bajo NDA."
+  },
+  "ru": {
+   "title": "THE FACES Ubud · Частная возможность владения бизнесом на Бали",
+   "desc": "До 49% работающего wellness-спа в Убуде, Бали, за 250 000 USD. Управляет THE FACES. Финансовая информация — по NDA."
+  }
  },
  "ubud-investor": {
-  "title": "Assess a 49% stake in an operating Ubud spa · THE FACES PARTNERS",
-  "desc": "The asking price, the structure, the documents under NDA and the due diligence for a stake in THE FACES Ubud."
+  "en": {
+   "title": "Assess a 49% stake in an operating Ubud spa · THE FACES PARTNERS",
+   "desc": "The asking price, the structure, the documents under NDA and the due diligence for a stake in THE FACES Ubud."
+  },
+  "es": {
+   "title": "Valore una participación del 49 % en un spa en funcionamiento en Ubud · THE FACES PARTNERS",
+   "desc": "El precio solicitado, la estructura, los documentos bajo NDA y la due diligence de una participación en THE FACES Ubud."
+  },
+  "ru": {
+   "title": "Оценка доли 49% в работающем спа в Убуде · THE FACES PARTNERS",
+   "desc": "Запрашиваемая цена, структура, документы по NDA и проверка доли в THE FACES Ubud."
+  }
  },
  "ubud-family": {
-  "title": "An Ubud business you can evaluate together · THE FACES PARTNERS",
-  "desc": "A share in an established Bali spa a family can visit, understand and follow month by month. Run every day by its founders."
+  "en": {
+   "title": "An Ubud business you can evaluate together · THE FACES PARTNERS",
+   "desc": "A share in an established Bali spa a family can visit, understand and follow month by month. Run every day by its founders."
+  },
+  "es": {
+   "title": "Un negocio en Ubud para valorar en familia · THE FACES PARTNERS",
+   "desc": "Una participación en un spa consolidado en Bali que una familia puede visitar, entender y seguir mes a mes. Gestionado cada día por sus fundadores."
+  },
+  "ru": {
+   "title": "Бизнес в Убуде, который можно оценить вместе · THE FACES PARTNERS",
+   "desc": "Доля в признанном спа на Бали, который семья может посетить, понять и отслеживать месяц за месяцем. Каждый день им управляют основатели."
+  }
  },
  "ubud-lifestyle": {
-  "title": "Become part of a house of rituals in Ubud · THE FACES PARTNERS",
-  "desc": "THE FACES Ubud opens up to 49% of its business to a private partner. A share in an operating spa in Bali, not a residence."
+  "en": {
+   "title": "Become part of a house of rituals in Ubud · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud opens up to 49% of its business to a private partner. A share in an operating spa in Bali, not a residence."
+  },
+  "es": {
+   "title": "Forme parte de una casa de rituales en Ubud · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud abre hasta el 49 % de su negocio a un socio privado. Una participación en un spa en funcionamiento en Bali, no una vivienda."
+  },
+  "ru": {
+   "title": "Станьте частью дома ритуалов в Убуде · THE FACES PARTNERS",
+   "desc": "THE FACES Ubud открывает частному партнёру до 49% своего бизнеса. Доля в работающем спа на Бали, а не жильё."
+  }
  },
  "ubud-operating-partner": {
-  "title": "A spa partnership with operations run by THE FACES · Ubud",
-  "desc": "Which responsibilities stay with the THE FACES team and which rights belong to the partner in the agreement."
+  "en": {
+   "title": "A spa partnership with operations run by THE FACES · Ubud",
+   "desc": "Which responsibilities stay with the THE FACES team and which rights belong to the partner in the agreement."
+  },
+  "es": {
+   "title": "Una sociedad en un spa gestionado por THE FACES · Ubud",
+   "desc": "Qué responsabilidades se quedan en el equipo de THE FACES y qué derechos corresponden al socio en el contrato."
+  },
+  "ru": {
+   "title": "Партнёрство в спа, управление — THE FACES · Убуд",
+   "desc": "Какие обязанности остаются за командой THE FACES, а какие права принадлежат партнёру по соглашению."
+  }
  }
 }

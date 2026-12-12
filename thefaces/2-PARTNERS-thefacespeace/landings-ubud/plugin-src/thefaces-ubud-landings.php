@@ -65,7 +65,26 @@ function tful_quiet_now() {
 	if ( $s ) {
 		return (bool) tful_quiet_file( $s, tful_lang() );
 	}
-	return tful_u49() && tful_quiet_file( 'ubud49' );
+	return tful_u49() && tful_quiet_file( 'ubud49', tful_lang() );
+}
+/* extra fonts for scripts the Quiet Luxury fonts do not cover */
+function tful_quiet_fonts( $lang ) {
+	$f = array(
+		'ar' => 'family=Noto+Naskh+Arabic:wght@400;500&family=Noto+Sans+Arabic:wght@400;500',
+		'zh' => 'family=Noto+Serif+SC:wght@400;500&family=Noto+Sans+SC:wght@400;500',
+		'ja' => 'family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+JP:wght@400;500',
+		'th' => 'family=Noto+Serif+Thai:wght@400;500&family=Noto+Sans+Thai:wght@400;500',
+	);
+	return isset( $f[ $lang ] ) ? 'https://fonts.googleapis.com/css2?' . $f[ $lang ] . '&display=swap' : '';
+}
+/* language menu options for any of our URLs */
+function tful_lang_options( $slug, $cur ) {
+	$names = isset( tful_meta()['names'] ) ? tful_meta()['names'] : array();
+	$opts  = '';
+	foreach ( tful_langs() as $l ) {
+		$opts .= '<option value="' . esc_url( tful_url( $slug, $l ) ) . '" data-l="' . esc_attr( $l ) . '"' . selected( $l, $cur, false ) . '>' . esc_html( isset( $names[ $l ] ) ? $names[ $l ] : $l ) . '</option>';
+	}
+	return $opts;
 }
 function tful_quiet_meta( $id ) {
 	static $m = null;
@@ -73,7 +92,11 @@ function tful_quiet_meta( $id ) {
 		$j = @file_get_contents( TFUL_DIR . 'pages/quiet/pages.json' ); // phpcs:ignore
 		$m = $j ? json_decode( $j, true ) : array();
 	}
-	return isset( $m[ $id ] ) ? $m[ $id ] : null;
+	if ( ! isset( $m[ $id ] ) ) {
+		return null;
+	}
+	$l = tful_lang();
+	return isset( $m[ $id ][ $l ] ) ? $m[ $id ][ $l ] : ( isset( $m[ $id ]['en'] ) ? $m[ $id ]['en'] : null );
 }
 
 function tful_opts() {
@@ -168,6 +191,15 @@ foreach ( array( 'wpseo_metadesc', 'rank_math/frontend/description' ) as $f ) {
 
 /* hreflang alternates, description, social preview */
 add_action( 'wp_head', function () {
+	if ( ! tful_current() && tful_u49() && tful_quiet_file( 'ubud49' ) ) {
+		foreach ( tful_langs() as $l ) {
+			if ( tful_quiet_file( 'ubud49', $l ) ) {
+				echo '<link rel="alternate" hreflang="' . esc_attr( $l ) . '" href="' . esc_url( tful_url( TFUL_U49_SLUG, $l ) ) . '">' . "\n";
+			}
+		}
+		echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( tful_url( TFUL_U49_SLUG, 'en' ) ) . '">' . "\n";
+		return;
+	}
 	$s = tful_current();
 	if ( ! $s ) {
 		return;
@@ -190,6 +222,9 @@ add_action( 'wp_head', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	if ( tful_quiet_now() ) {
 		wp_enqueue_style( 'tful-q-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap&subset=cyrillic', array(), null );
+		if ( tful_quiet_fonts( tful_lang() ) ) {
+			wp_enqueue_style( 'tful-q-fonts-2', tful_quiet_fonts( tful_lang() ), array(), null );
+		}
 		wp_enqueue_style( 'tful-q', TFUL_URL . 'assets/quiet/quiet.css', array(), TFUL_VERSION );
 		wp_enqueue_script( 'tful-q', TFUL_URL . 'assets/quiet/quiet.js', array(), TFUL_VERSION, true );
 		wp_enqueue_script( 'tful-gate', TFUL_URL . 'assets/wa-gate.js', array( 'tful-q' ), TFUL_VERSION, true );
@@ -312,17 +347,22 @@ add_action( 'template_redirect', function () {
 	if ( ! tful_u49() ) {
 		return;
 	}
-	$q    = tful_quiet_file( 'ubud49' );
+	$lang = tful_lang();
+	$q    = tful_quiet_file( 'ubud49', $lang );
+	if ( ! $q ) {
+		$lang = 'en';
+		$q    = tful_quiet_file( 'ubud49', 'en' );
+	}
 	$body = file_get_contents( $q ? $q : TFUL_DIR . 'pages/ubud49.html' );
-	$body = str_replace( '%%Q%%', untrailingslashit( TFUL_URL . 'assets/quiet' ), $body );
+	$body = str_replace( array( '%%Q%%', '%%LANGSEL%%' ), array( untrailingslashit( TFUL_URL . 'assets/quiet' ), tful_lang_options( TFUL_U49_SLUG, $lang ) ), $body );
 	status_header( 200 );
 	?><!doctype html>
-<html <?php language_attributes(); ?>>
+<html lang="<?php echo esc_attr( $q ? $lang : get_bloginfo( 'language' ) ); ?>"<?php echo ( $q && 'ar' === $lang ) ? ' dir="rtl"' : ''; ?>>
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <?php wp_head(); ?>
-<style>html,body{margin:0;padding:0}body.tful-u49{background:<?php echo tful_quiet_file( 'ubud49' ) ? '#F5F1E9' : '#F8F7F3'; ?>}</style>
+<style>html,body{margin:0;padding:0}body.tful-u49{background:<?php echo $q ? '#F5F1E9' : '#F8F7F3'; ?>}</style>
 </head>
 <body class="tful-body tful-u49">
 <?php
@@ -393,7 +433,7 @@ function tful_settings_page() {
 				<tr><th>Google Ads conversion (send_to)</th><td><input type="text" name="tful_options[ads_send_to]" value="<?php echo esc_attr( $o['ads_send_to'] ); ?>" class="regular-text" placeholder="AW-…/…"><p class="description">Only if Tag Assistant shows that the conversion is not recorded otherwise. Fires only after Forminator confirms the submission.</p></td></tr>
 				<tr><th>Hide from Google</th><td><label><input type="checkbox" name="tful_options[noindex]" value="1" <?php checked( $o['noindex'], 1 ); ?>> noindex (keep ticked until the pages are approved)</label></td></tr>
 				<tr><th>Design</th><td>
-					<label><input type="radio" name="tful_options[design]" value="quiet" <?php checked( $o['design'], 'quiet' ); ?>> Quiet Luxury (new · 5 pages in English; other languages keep the classic design)</label><br>
+					<label><input type="radio" name="tful_options[design]" value="quiet" <?php checked( $o['design'], 'quiet' ); ?>> Quiet Luxury (new · 5 pages, 10 languages, opens in the visitor's device language)</label><br>
 					<label><input type="radio" name="tful_options[design]" value="classic" <?php checked( $o['design'], 'classic' ); ?>> Classic (previous design, 10 languages)</label>
 				</td></tr>
 				<tr><th>Ubud 49% page</th><td><label><input type="checkbox" name="tful_options[u49]" value="1" <?php checked( $o['u49'], 1 ); ?>> Serve /<?php echo esc_html( TFUL_U49_SLUG ); ?>/ from this plugin (untick to go back to the Elementor page)</label></td></tr>

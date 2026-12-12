@@ -879,6 +879,7 @@ def build_plugin():
         for f in ('quiet.css', 'quiet.js'):
             shutil.copy(os.path.join(q, f), os.path.join(PLUG, 'assets', 'quiet', f))
         shutil.copytree(os.path.join(q, 'img'), os.path.join(PLUG, 'assets', 'quiet', 'img'))
+        shutil.copytree(os.path.join(q, 'video'), os.path.join(PLUG, 'assets', 'quiet', 'video'))
     shutil.copy(os.path.join(D, 'plugin-src', 'readme.txt'), PLUG)
     z = os.path.join(PLUG, '..', 'thefaces-ubud-landings.zip')
     if os.path.exists(z):

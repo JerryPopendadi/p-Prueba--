@@ -16,6 +16,66 @@
   /* language menu (values are page URLs) and the printable summary */
   var ls = $('.hd select');
   if (ls) ls.addEventListener('change', function () { var v = ls.value; if (/^(https?:|\/|\.)/.test(v)) location.href = v; });
+  /* the visitor's own language: first visit to the English page, device in another supported language */
+  (function () {
+    if (!ls || LANG !== 'en' || qs.has('lang') || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent || '')) return;
+    try { if (localStorage.getItem('tq_lang')) return; } catch (e) { return; }
+    var want = (navigator.languages || [navigator.language || '']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
+    for (var i = 0; i < want.length; i++) {
+      if (want[i] === 'en') return;
+      var o = ls.querySelector('option[data-l="' + want[i] + '"]');
+      if (o) {
+        var u = new URL(o.value, location.href);
+        qs.forEach(function (v, k) { if (k !== 'lang') u.searchParams.set(k, v); });
+        u.hash = location.hash;
+        try { localStorage.setItem('tq_lang', want[i]); } catch (e) {}
+        location.replace(u.toString());
+        return;
+      }
+    }
+  })();
+  if (ls) ls.addEventListener('change', function () { var o = ls.options[ls.selectedIndex]; try { localStorage.setItem('tq_lang', (o && o.getAttribute('data-l')) || 'en'); } catch (e) {} });
+
+  /* films: the short house film plays only while visible; the rituals film and YouTube are started by the visitor */
+  $$('video[data-loop]').forEach(function (v) {
+    var btn = v.parentNode.querySelector('.vp'), user = false;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function set(p) { if (btn) { btn.classList.toggle('paused', !p); btn.setAttribute('aria-label', p ? tx('pause', 'Pause the film') : tx('play', 'Play the film')); } }
+    if (btn) btn.addEventListener('click', function () { if (v.paused) { user = false; v.play(); set(true); } else { user = true; v.pause(); set(false); } });
+    if (calm || !('IntersectionObserver' in window)) { set(false); return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { if (!user) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { set(false); }); set(true); } }
+        else if (!v.paused) v.pause();
+      });
+    }, { threshold: 0.35 }).observe(v);
+  });
+  $$('video[data-film]').forEach(function (v) {
+    var once = false, fp = v.parentNode.querySelector('.fp');
+    if (fp) fp.addEventListener('click', function () { v.controls = true; fp.hidden = true; v.play(); });
+    v.addEventListener('play', function () { if (!once) { once = true; track('thefaces_video_play', { video: v.getAttribute('data-film') }); } });
+  });
+  $$('.yt').forEach(function (box) {
+    var play = $('.yt-play', box), tabs = $$('[data-yt-tab]', box);
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        var id = t.getAttribute('data-yt-tab'), f = $('iframe', box);
+        if (f) f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1' + String.fromCharCode(38) + 'rel=0';
+        else if (play) play.setAttribute('data-yt', id);
+      });
+    });
+    if (play) play.addEventListener('click', function () {
+      var id = play.getAttribute('data-yt'), f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1' + String.fromCharCode(38) + 'rel=0';
+      f.title = play.getAttribute('aria-label') || 'THE FACES';
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+      f.setAttribute('allowfullscreen', '');
+      play.parentNode.replaceChild(f, play);
+      track('thefaces_video_play', { video: 'founders_' + (id === 'uaOdDmGgYvE' ? 'ru' : 'en') });
+    });
+  });
+
   $$('[data-print]').forEach(function (b) { b.addEventListener('click', function () { track('thefaces_cta', { cta: 'print_summary' }); window.print(); }); });
 
   /* header shadow, mobile bar */

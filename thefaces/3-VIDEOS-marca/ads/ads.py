@@ -26,7 +26,7 @@ FPS = 30
 LANGS = ['en', 'ru']
 FORMATS = {'9x16': (1080, 1920), '4x5': (1080, 1350), '16x9': (1920, 1080), '1x1': (1080, 1080)}
 PANEL = (110, 80, 518, 920)          # 16:9 layout: video panel x, y, w, h
-END_DUR = {'A1': 4.2, 'A2': 4.2, 'A3': 3.0, 'A4': 4.5}
+END_DUR = {'A1': 4.2, 'A2': 4.2, 'A3': 3.0, 'A4': 4.5, 'A5': 5.0}
 GAP = 0.45                           # breathing room after each line when there is no voice
 
 # Source clips (Instagram exports of THE FACES Ubud, 720x1280). Regions keep burned-in captions out of frame.
@@ -126,6 +126,34 @@ ADS = [
           'ru': 'Приезжайте в спа. Познакомьтесь с основателями. *Потом решайте.*',
           'shots': [('GD', 0.3), ('GD', 28.4)]},
      ]},
+    {'id': 'A5', 'slug': 'rituals', 'title': 'The Five Elements rituals (web film, quiet style)',
+     'formats': ['16x9'], 'style': 'quiet',
+     'end': {'label': {'en': 'THE FACES Ubud', 'ru': 'THE FACES Ubud'},
+             'cta': {'en': 'Five Elements rituals · Bali', 'ru': 'Ритуалы пяти стихий · Бали'},
+             'kicker': {'en': 'THE FACES Ubud · Bali', 'ru': 'THE FACES Ubud · Бали'}},
+     'scenes': [
+         {'en': 'Not just a treatment. *A ritual.*',
+          'ru': 'Не просто процедура. *Ритуал.*',
+          'shots': [('B', 0.5), ('B', 6.0)], 'kicker': True},
+         {'en': 'Every visit begins *with a cup of tea.*',
+          'ru': 'Каждый визит начинается *с чашки чая.*',
+          'shots': [('Y', 0.0), ('B', 16.0)]},
+         {'en': 'Five Elements guide every ritual: *Earth, Water, Fire, Air and Love.*',
+          'ru': 'Пять стихий ведут каждый ритуал: *Земля, Вода, Огонь, Воздух и Любовь.*',
+          'shots': [('A', 26.0), ('Y', 2.4), ('B', 27.0)]},
+         {'en': 'The head spa: *warm water and silence.*',
+          'ru': 'Хед-спа: *тёплая вода и тишина.*',
+          'shots': [('B', 56.6), ('B', 59.0)]},
+         {'en': 'Face care with natural textures, *slow and precise.*',
+          'ru': 'Уход за лицом с натуральными текстурами, *медленно и точно.*',
+          'shots': [('Y', 6.0), ('B', 48.6)]},
+         {'en': 'And afterwards, *tea by the window.*',
+          'ru': 'А после — *чай у окна.*',
+          'shots': [('Y', 17.6), ('B', 61.0)]},
+         {'en': 'A house guests *come back to.*',
+          'ru': 'Дом, в который *хочется возвращаться.*',
+          'shots': [('W', 13.0), ('A', 68.0)]},
+     ]},
 ]
 END = {
     'label': {'en': 'THE FACES PARTNERS', 'ru': 'THE FACES PARTNERS'},
@@ -165,7 +193,22 @@ BASE_CSS = ('html,body{margin:0;background:transparent}*{box-sizing:border-box}'
             'background-size:auto,72px 72px,72px 72px}')
 
 
+QUIET = {'on': False}
+QFONT = ('<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400'
+         '&family=Manrope:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">')
+QCSS = ('html,body{margin:0;background:transparent}*{box-sizing:border-box}'
+        '.c{position:relative;overflow:hidden;font-family:"Cormorant Garamond",Georgia,serif;color:#F5F1E9}'
+        '.acc{color:#C5B6A1;font-style:italic}'
+        '.kick{font-family:Manrope,Arial,sans-serif;font-size:19px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#A18A64}'
+        '.rule{width:64px;height:1px;background:#A18A64;margin:26px 0 30px}'
+        '.dark{background:#1B2B24;background-image:radial-gradient(1100px 800px at 60% 45%,rgba(197,182,161,.07),transparent 70%)}')
+
+
 def page(w, h, body, extra=''):
+    if QUIET['on']:
+        body = body.replace('rgba(201,163,90,.55)', 'rgba(161,138,100,.6)').replace('#C9A35A', '#A18A64')
+        return ('<!doctype html><meta charset=utf-8>%s<style>%s.c{width:%dpx;height:%dpx}%s</style><body><div class="c">%s</div>'
+                % (QFONT, QCSS, w, h, extra, body))
     return ('<!doctype html><meta charset=utf-8>%s<style>%s.c{width:%dpx;height:%dpx}%s</style><body><div class="c">%s</div>'
             % (FONT, BASE_CSS, w, h, extra, body))
 
@@ -173,12 +216,14 @@ def page(w, h, body, extra=''):
 def ov_text(fmt, text, kicker, lang):
     w, h = FORMATS[fmt]
     n = len(plain(text))
-    kick = '<div class="kick">%s</div><div class="rule"></div>' % html.escape(END['kicker'][lang]) if kicker else ''
+    kick = '<div class="kick">%s</div><div class="rule"></div>' % html.escape((QUIET.get('kick') or END['kicker'])[lang]) if kicker else ''
     if fmt == '16x9':
         size = 62 if n < 60 else 52
+        if QUIET['on']:
+            size = 80 if n < 45 else 70 if n < 70 else 62
         body = ('<div style="position:absolute;left:760px;right:120px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">'
-                '%s<div style="font-size:%dpx;font-weight:300;line-height:1.2;letter-spacing:-.01em;text-wrap:balance">%s</div></div>'
-                % (kick, size, hl(text)))
+                '%s<div style="font-size:%dpx;font-weight:%d;line-height:1.14;letter-spacing:-.01em;text-wrap:balance">%s</div></div>'
+                % (kick, size, 400 if QUIET['on'] else 300, hl(text)))
         return page(w, h, body)
     if fmt == '1x1':
         size = 54 if n < 45 else 48 if n < 70 else 43
@@ -207,7 +252,7 @@ def ov_frame(fmt):
                 '<div style="position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx;background:#000"></div>'
                 '<div style="position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx;border:1px solid rgba(201,163,90,.55)"></div>'
                 '<img src="file://%s" style="position:absolute;left:760px;top:96px;height:46px;opacity:.9">'
-                '<div style="position:absolute;left:760px;bottom:92px;font-size:20px;letter-spacing:.28em;color:rgba(255,255,255,.55)">THEFACESPEACE.COM</div>'
+                '<div style="position:absolute;left:760px;bottom:92px;font-family:Manrope,Montserrat,sans-serif;font-size:18px;letter-spacing:.28em;color:rgba(255,255,255,.55)">THEFACESPEACE.COM</div>'
                 ) % (x, y, pw, ph, x - 14, y - 14, pw + 28, ph + 28, LOGO)
         return page(w, h, body)
     top = {'9x16': 140, '4x5': 70, '1x1': 54}[fmt]
@@ -217,8 +262,9 @@ def ov_frame(fmt):
     return page(w, h, body)
 
 
-def ov_end(fmt, lang):
+def ov_end(fmt, lang, ad=None):
     w, h = FORMATS[fmt]
+    E = dict(END, **((ad or {}).get('end') or {}))
     s = {'4x5': .86, '1x1': .78}.get(fmt, 1)
     body = ('<div class="dark" style="position:absolute;inset:0"></div>'
             '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px">'
@@ -228,7 +274,7 @@ def ov_end(fmt, lang):
             '<div style="margin-top:%dpx;border:1.5px solid #C9A35A;color:#fff;font-size:%dpx;font-weight:500;letter-spacing:.24em;'
             'text-transform:uppercase;padding:22px 44px;border-radius:2px">%s</div>'
             '<div style="margin-top:%dpx;font-size:%dpx;font-weight:300;opacity:.8;max-width:880px;line-height:1.5">%s</div>'
-            '</div>') % (LOGO, 104 * s, 40 * s, html.escape(END['label'][lang]), 60 * s, html.escape(END['cta'][lang]),
+            '</div>') % (LOGO, 104 * s, 40 * s, html.escape(E['label'][lang]), 60 * s, html.escape(E['cta'][lang]),
                          44 * s, 26 * s, html.escape(END['site']), 70 * s, 24 if fmt == '1x1' else 22 * s, html.escape(LEGAL[lang]))
     return page(w, h, body)
 
@@ -272,6 +318,8 @@ def shot(code, start, frames, w, h, out):
 
 def make(ad, lang, fmt, music_cache):
     aid = ad['id']
+    QUIET['on'] = ad.get('style') == 'quiet'
+    QUIET['kick'] = (ad.get('end') or {}).get('kicker')
     tmp = os.path.join(TMP, '%s-%s-%s' % (aid, lang, fmt))
     os.makedirs(tmp, exist_ok=True)
     W, H = FORMATS[fmt]
@@ -289,7 +337,7 @@ def make(ad, lang, fmt, music_cache):
     fr = [round(t * FPS) for t in bounds]
     end_frames = round(END_DUR[aid] * FPS)
 
-    pages = [(os.path.join(tmp, 'frame.png'), W, H, ov_frame(fmt)), (os.path.join(tmp, 'end.png'), W, H, ov_end(fmt, lang))]
+    pages = [(os.path.join(tmp, 'frame.png'), W, H, ov_frame(fmt)), (os.path.join(tmp, 'end.png'), W, H, ov_end(fmt, lang, ad))]
     for i, sc in enumerate(scenes):
         pages.append((os.path.join(tmp, 'txt-%02d.png' % i), W, H, ov_text(fmt, sc[lang], sc.get('kicker'), lang)))
     render(pages)
@@ -341,7 +389,7 @@ def make(ad, lang, fmt, music_cache):
     if key not in music_cache:
         wav = os.path.join(TMP, 'music-%s-%.2f-%.2f.wav' % key)
         subprocess.run([sys.executable, os.path.join(D, 'musica.py'), wav, '%.3f' % total, '%.3f' % T,
-                        str({'A1': 7, 'A2': 11, 'A3': 5, 'A4': 13}[aid])], check=True)
+                        str({'A1': 7, 'A2': 11, 'A3': 5, 'A4': 13, 'A5': 17}[aid])], check=True)
         music_cache[key] = wav
     wav = music_cache[key]
     name = 'THE-FACES-PARTNERS-%s-%s-%s-%s' % (aid, ad['slug'], lang.upper(), fmt)

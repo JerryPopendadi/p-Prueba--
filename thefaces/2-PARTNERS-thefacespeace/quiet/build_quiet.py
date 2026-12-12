@@ -10,6 +10,7 @@ Only real THE FACES photos. No invented figures, returns or testimonials. No pro
 """
 import json
 import os
+import re
 import shutil
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -18,8 +19,8 @@ OUT = os.path.join(D, 'out')
 WA = 'https://wa.me/6282147087927'
 TG = 'https://t.me/thefaces2025'
 MAIL = 'info@thefacespeace.com'
-YT_EN = 'https://www.youtube.com/watch?v=M43ffm_eK9o'
-YT_RU = 'https://www.youtube.com/watch?v=uaOdDmGgYvE'
+YT_EN = 'M43ffm_eK9o'
+YT_RU = 'uaOdDmGgYvE'
 LEGAL = ('Information on this page is indicative only. It is not a public offer, an offer of securities or financial advice. '
          'Final terms are set only in a signed agreement after due diligence and only where the applicable law allows. '
          'Profit varies from month to month, is not guaranteed, and capital can be lost.')
@@ -137,16 +138,39 @@ def s_model(c):
 def s_founders(c):
     return '''<section class="sec%s fnd" id="founders"><div class="w">
   <div class="split">
-    <figure class="pic rv">%s</figure>
+    <div class="yt rv">
+      <button type="button" class="yt-play" data-yt="@YT1@" aria-label="Play the founders' film">%s<span class="pl" aria-hidden="true"></span><span class="cap">The founders, in their own words</span></button>
+      <div class="yt-tabs" role="tablist" aria-label="Language of the film"><button type="button" role="tab" aria-selected="true" data-yt-tab="@YT1@">@YTL1@</button><button type="button" role="tab" aria-selected="false" data-yt-tab="@YT2@">@YTL2@</button></div>
+    </div>
     <div class="rv">
       <span class="num">@N@</span>
       <h2 class="h2b">Anna and Evgenii Dubinin.</h2>
       <p class="lead">More than twenty years creating and running beauty and wellness concepts. Anna leads the concept, the rituals, the brand and the guest experience; Evgenii leads build-out, the team and operations.</p>
       <p>You speak with them directly. There is no broker and no intermediary.</p>
-      <div class="vids"><a class="tl" href="%s" target="_blank" rel="noopener" data-cta="video_en">Watch the founders · English</a><a class="tl" href="%s" target="_blank" rel="noopener" data-cta="video_ru">Смотреть · на русском</a></div>
     </div>
   </div>
-</div></section>''' % (c['alt'], img('founders', 'Anna and Evgenii Dubinin'), YT_EN, YT_RU)
+</div></section>''' % (c['alt'], img('founders', 'Anna and Evgenii Dubinin'))
+
+
+def s_inside(c):
+    return '''<section class="sec%s" id="inside"><div class="w"><div class="split rev inside">
+  <figure class="vid rv"><video data-loop muted loop playsinline preload="none" poster="%%%%Q%%%%/img/house-poster.webp" aria-label="A short film of THE FACES Ubud"><source src="%%%%Q%%%%/video/house.mp4" type="video/mp4"></video>
+    <button type="button" class="vp" aria-label="Pause the film"><span></span></button></figure>
+  <div class="rv">
+    <span class="num">@N@</span>
+    <h2 class="h2b">Step inside, <em>without the journey.</em></h2>
+    <p class="lead">Twenty quiet seconds in THE FACES Ubud: the lounge, the tea ritual, the welcome at reception and the green of Kedewatan from above.</p>
+    <p>Everything you see is real and filmed on site. You are welcome to visit in person before any decision.</p>
+  </div>
+</div></div></section>''' % c['alt']
+
+
+def s_rituals(c):
+    return '''<section class="sec%s" id="rituals"><div class="w">
+  %s
+  <figure class="film rv"><video playsinline preload="none" poster="%%%%Q%%%%/img/rituals-poster@RVP@.webp" data-film="rituals"><source src="%%%%Q%%%%/video/rituals-@RV@.mp4" type="video/mp4"></video><button type="button" class="fp" aria-label="Play the film"><span></span></button></figure>
+  <div class="elements rv"><span>Earth</span><span>Water</span><span>Fire</span><span>Air</span><span>Love</span></div>
+</div></section>''' % (c['alt'], sh('The Five Elements', 'What guests come for, and what makes the house hard to copy: a ritual system built on Earth, Water, Fire, Air and Love.', 'rituals.'))
 
 
 def s_guests(c):
@@ -285,7 +309,7 @@ def s_notres(c):
 
 SECTIONS = dict(opportunity=s_opportunity, band=s_band, business=s_business, story=s_story, space=s_space, financials=s_financials,
                 model=s_model, founders=s_founders, guests=s_guests, process=s_process, faq=s_faq, enquiry=s_enquiry,
-                value=s_value, sheet=s_sheet, rights=s_rights, notres=s_notres)
+                value=s_value, sheet=s_sheet, rights=s_rights, notres=s_notres, inside=s_inside, rituals=s_rituals)
 
 # ---------------------------------------------------------------- the five pages
 PAGES = {
@@ -296,7 +320,7 @@ PAGES = {
         ey='Private business opportunity · Ubud, Bali', h1='A distinguished business.<em>A new chapter.</em>',
         lead='Become a co-owner of THE FACES Ubud, an established wellness house in the green north of Ubud, run every day by the team of its founders.',
         cta=('stake', 'Request a private presentation'), cta2=('info', 'Request financial information'), photo=('hero-terraces', 'Rice terraces near Ubud, Bali', 'Ubud, Bali'),
-        hv='split', order=['opportunity', 'band', 'business', 'story', 'space', 'financials', 'model', 'founders', 'guests', 'process', 'faq', 'enquiry']),
+        hv='split', order=['opportunity', 'inside', 'band', 'business', 'story', 'rituals', 'space', 'financials', 'model', 'founders', 'guests', 'process', 'faq', 'enquiry']),
     'ubud-investor': dict(
         title='Assess a 49% stake in an operating Ubud spa · THE FACES PARTNERS',
         desc='The asking price, the structure, the documents under NDA and the due diligence for a stake in THE FACES Ubud.',
@@ -306,7 +330,7 @@ PAGES = {
         cta=('info', 'Request financial information'), cta2=('stake', 'Request a private presentation'), photo=('reception', 'Reception at THE FACES Ubud', 'THE FACES Ubud'),
         opp_h=('The terms,', 'What is offered and how it is structured. Everything here is confirmed only in the signed agreement.', 'at a glance.'),
         faq_first=[('How is the USD 250,000 price justified?', 'By the accounts. After the NDA you receive monthly sales, costs, profit and distributions for the last 24 months, plus the lease and company documents, to test the price with your own advisers.')],
-        hv='dark', order=['opportunity', 'value', 'financials', 'model', 'process', 'business', 'space', 'founders', 'faq', 'enquiry']),
+        hv='dark', order=['opportunity', 'inside', 'value', 'financials', 'model', 'process', 'business', 'rituals', 'space', 'founders', 'faq', 'enquiry']),
     'ubud-family': dict(
         title='An Ubud business you can evaluate together · THE FACES PARTNERS',
         desc='A share in an established Bali spa a family can visit, understand and follow month by month. Run every day by its founders.',
@@ -316,7 +340,7 @@ PAGES = {
         cta=('meet', 'Arrange a private family briefing'), cta2=('info', 'Request financial information'), photo=('lounge-wide', 'The lounge at THE FACES Ubud', 'THE FACES Ubud'),
         enq_h='A private <em>family briefing.</em>', enq_p='Tell us who will be part of the decision. We arrange a call or a visit with the founders for all of you, usually within a few days.',
         faq_first=[('Can my family join the call or the visit?', 'Yes. Many decisions like this are taken by couples or families. We arrange one call or one visit for everyone who decides with you.')],
-        hv='rev', order=['story', 'business', 'opportunity', 'sheet', 'band', 'model', 'founders', 'space', 'process', 'faq', 'enquiry']),
+        hv='rev', order=['story', 'inside', 'business', 'opportunity', 'sheet', 'rituals', 'model', 'founders', 'space', 'process', 'faq', 'enquiry']),
     'ubud-lifestyle': dict(
         title='Become part of a house of rituals in Ubud · THE FACES PARTNERS',
         desc='THE FACES Ubud opens up to 49% of its business to a private partner. A share in an operating spa in Bali, not a residence.',
@@ -326,7 +350,7 @@ PAGES = {
         cta=('meet', 'Arrange a private visit'), cta2=('stake', 'Request a private presentation'), photo=('sunrise', 'Morning over the valleys of Ubud', 'Ubud at sunrise'),
         space_h=('Natural materials,', 'Lime-washed walls, hand-made lighting, rattan and teak. Real photographs of THE FACES Ubud.', 'quiet light.'),
         faq_first=[('Does a stake give me a residence or a visa?', 'No. It is a share in the company that runs the spa. It does not give a residence, the right to live in the premises, residency or a visa.')],
-        hv='full', order=['space', 'story', 'guests', 'notres', 'business', 'opportunity', 'founders', 'model', 'process', 'faq', 'enquiry']),
+        hv='full', order=['inside', 'rituals', 'space', 'story', 'guests', 'notres', 'business', 'opportunity', 'founders', 'model', 'process', 'faq', 'enquiry']),
     'ubud-operating-partner': dict(
         title='A spa partnership with operations run by THE FACES · Ubud',
         desc='Which responsibilities stay with the THE FACES team and which rights belong to the partner in the agreement.',
@@ -336,9 +360,11 @@ PAGES = {
         cta=('stake', 'Discuss the partner role'), cta2=('info', 'Request financial information'), photo=('spa-front', 'THE FACES Ubud, Kedewatan', 'THE FACES Ubud'),
         model_h=('Who does what.', 'Day-to-day operations stay with an experienced team. The partner owns, follows and decides on the key matters.'),
         faq_first=[('Who manages the team day to day?', 'THE FACES: hiring, training, schedules, service standards and purchasing. The partner receives the monthly report and votes on the key matters set in the agreement.')],
-        hv='center', order=['model', 'rights', 'opportunity', 'business', 'founders', 'space', 'process', 'faq', 'enquiry']),
+        hv='center', order=['model', 'rights', 'inside', 'opportunity', 'business', 'rituals', 'founders', 'space', 'process', 'faq', 'enquiry']),
 }
 SLUG = {'ubud49': 'own-49-of-operating-spa-in-ubud-bali'}
+EXTRA_FONT = {'ar': ['Noto+Naskh+Arabic:wght@400;500', 'Noto+Sans+Arabic:wght@400;500'], 'zh': ['Noto+Serif+SC:wght@400;500', 'Noto+Sans+SC:wght@400;500'],
+              'ja': ['Noto+Serif+JP:wght@400;500', 'Noto+Sans+JP:wght@400;500'], 'th': ['Noto+Serif+Thai:wght@400;500', 'Noto+Sans+Thai:wght@400;500']}
 
 
 def page(pid, langsel=True):
@@ -390,33 +416,107 @@ def page(pid, langsel=True):
                  hero=img(ph[0], ph[1], lazy=False), cap=ph[2], body=html, legal=LEGAL, wa=WA, tg=TG)
 
 
+LANGS = ['en', 'es', 'ru', 'uk', 'ar', 'zh', 'ja', 'th', 'fr', 'de']
+YT_LABEL = {'en': 'English', 'ru': 'Русский'}
+KEEP = re.compile(r'^([IVX]+\.?|THE FACES|WhatsApp|Telegram|E-mail|EN|←|→|×|@thefaces2025|\+62 [0-9 ]+|[\w.]+@[\w.]+|[0-9.,$≈ %–~²m]+|USD [0-9,]+|Смотреть.*)$')
+
+
+def texts(frag):
+    """Translatable pieces of a page: text between tags and alt / aria-label attributes."""
+    out = [' '.join(m.group(1).split()) for m in re.finditer(r'>([^<>]+)<', frag)]
+    out += [m.group(2) for m in re.finditer(r'(alt|aria-label)="([^"]+)"', frag)]
+    return [t for t in out if t and re.search('[A-Za-z]', t) and '%%' not in t and '@' != t[:1] and not KEEP.match(t)]
+
+
+def js_strings():
+    js = open(os.path.join(D, 'quiet.js'), encoding='utf-8').read()
+    return dict(re.findall(r"tx\('([a-z_]+)', '([^']*)'\)", js))
+
+
+def translate(frag, tr):
+    def rep_text(m):
+        raw = m.group(1)
+        key = ' '.join(raw.split())
+        if key in tr and tr[key]:
+            lead = raw[:len(raw) - len(raw.lstrip())]
+            tail = raw[len(raw.rstrip()):]
+            return '>' + lead + tr[key] + tail + '<'
+        return m.group(0)
+    frag = re.sub(r'>([^<>]+)<', rep_text, frag)
+    return re.sub(r'(alt|aria-label)="([^"]+)"', lambda m: '%s="%s"' % (m.group(1), tr.get(m.group(2)) or m.group(2)), frag)
+
+
+def localise(frag, lang, tr):
+    first = YT_RU if lang == 'ru' else YT_EN
+    second = YT_EN if first == YT_RU else YT_RU
+    out = translate(frag, tr) if lang != 'en' else frag
+    out = (out.replace('@YT1@', first).replace('@YT2@', second)
+              .replace('@YTL1@', YT_LABEL['ru' if first == YT_RU else 'en']).replace('@YTL2@', YT_LABEL['en' if first == YT_RU else 'ru'])
+              .replace('@RV@', 'ru' if lang == 'ru' else 'en').replace('@RVP@', '-ru' if lang == 'ru' else ''))
+    out = out.replace('data-lang="en">', 'data-lang="%s" lang="%s"%s>' % (lang, lang, ' dir="rtl"' if lang == 'ar' else ''), 1)
+    out = out.replace('<div id="tq" class="v-', '<div id="tq" class="l-%s v-' % lang, 1)
+    if lang != 'en':
+        js = {k: tr.get(v) or v for k, v in js_strings().items()}
+        out = '<script>window.TQ_I18N=%s;</script>\n' % json.dumps(js, ensure_ascii=False) + out
+    return out
+
+
 if __name__ == '__main__':
+    import sys
+    frags = {pid: page(pid) for pid in PAGES}
+    if 'strings' in sys.argv:   # English source strings for the translators
+        seen = []
+        for pid, c in PAGES.items():
+            seen += [c['title'], c['desc']] + texts(frags[pid])
+        seen += list(js_strings().values()) + ['English', 'Русский']
+        seen = list(dict.fromkeys(seen))
+        os.makedirs(os.path.join(D, 'i18n'), exist_ok=True)
+        json.dump(seen, open(os.path.join(D, 'i18n', 'strings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        print(len(seen), 'strings')
+        raise SystemExit
     pages_dir = os.path.join(OUT, 'pages')
     if os.path.isdir(pages_dir):
         shutil.rmtree(pages_dir)
     os.makedirs(pages_dir)
-    meta = {}
     pv = os.path.join(OUT, 'preview')
     os.makedirs(pv, exist_ok=True)
     for f in ('quiet.css', 'quiet.js'):
         shutil.copy(os.path.join(D, f), os.path.join(pv, f))
-    if os.path.isdir(os.path.join(pv, 'img')):
-        shutil.rmtree(os.path.join(pv, 'img'))
-    shutil.copytree(os.path.join(D, 'img'), os.path.join(pv, 'img'))
+    for sub in ('img', 'video'):
+        if os.path.isdir(os.path.join(pv, sub)):
+            shutil.rmtree(os.path.join(pv, sub))
+        if os.path.isdir(os.path.join(D, sub)):
+            shutil.copytree(os.path.join(D, sub), os.path.join(pv, sub))
     shutil.copy(os.path.join(D, '..', 'whatsapp-fix', 'wa_gate.js'), os.path.join(pv, 'wa-gate.js'))
-    for pid, c in PAGES.items():
-        frag = page(pid, langsel=(pid != 'ubud49'))
-        for bad in ('franchise', 'guarantee', 'invest ', 'ROI', '&&'):
-            assert bad not in frag.replace('not guaranteed', '').replace('guaranteed?', '').replace('Is a return guaranteed', ''), (pid, bad)
-        open(os.path.join(pages_dir, '%s.en.html' % pid), 'w', encoding='utf-8').write(frag)
-        meta[pid] = {'title': c['title'], 'desc': c['desc']}
-        d = os.path.join(pv, pid)
-        os.makedirs(d, exist_ok=True)
-        html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-                '<meta name="robots" content="noindex"><title>%s</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-                '<link href="%s" rel="stylesheet"><link rel="stylesheet" href="../quiet.css"><style>body{margin:0}</style></head><body>%s'
-                '<script src="../quiet.js"></script><script src="../wa-gate.js"></script></body></html>') % (
-            c['title'], FONTS_URL.replace('&', '&amp;'), frag.replace('%%Q%%', '..').replace('%%LANGSEL%%', '<option>EN</option>'))
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
+    meta = {pid: {} for pid in PAGES}
+    for lang in LANGS:
+        tr = {}
+        p = os.path.join(D, 'i18n', '%s.json' % lang)
+        if lang != 'en':
+            if not os.path.exists(p):
+                continue
+            tr = json.load(open(p, encoding='utf-8'))
+        missing = set()
+        for pid, c in PAGES.items():
+            frag = frags[pid]
+            if lang != 'en':
+                missing |= {t for t in texts(frag) + [c['title'], c['desc']] if not tr.get(t)}
+            out = localise(frag, lang, tr)
+            for bad in ('franchise', 'guarantee', 'invest ', 'ROI', '&&'):
+                assert bad not in out.replace('not guaranteed', '').replace('guaranteed?', '').replace('Is a return guaranteed', ''), (pid, lang, bad)
+            open(os.path.join(pages_dir, '%s.%s.html' % (pid, lang)), 'w', encoding='utf-8').write(out)
+            meta[pid][lang] = {'title': tr.get(c['title']) or c['title'], 'desc': tr.get(c['desc']) or c['desc']}
+            d = os.path.join(pv, pid, lang)
+            os.makedirs(d, exist_ok=True)
+            opts = ''.join('<option value="../%s/" data-l="%s"%s>%s</option>' % (l, l, ' selected' if l == lang else '', l.upper()) for l in LANGS)
+            html = ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                    '<meta name="robots" content="noindex"><title>%s</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+                    '<link href="%s" rel="stylesheet">%s<link rel="stylesheet" href="../../quiet.css"><style>body{margin:0}</style></head><body>%s'
+                    '<script src="../../quiet.js"></script><script src="../../wa-gate.js"></script></body></html>') % (
+                lang, ' dir="rtl"' if lang == 'ar' else '', meta[pid][lang]['title'], FONTS_URL.replace('&', '&amp;'),
+                ('<link href="https://fonts.googleapis.com/css2?family=%s&amp;display=swap" rel="stylesheet">' % '&amp;family='.join(EXTRA_FONT[lang])) if lang in EXTRA_FONT else '',
+                out.replace('%%Q%%', '../..').replace('%%LANGSEL%%', opts))
+            open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
+        print(lang, 'missing %d' % len(missing) if missing else 'complete')
     json.dump(meta, open(os.path.join(pages_dir, 'pages.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('ok', ', '.join(PAGES))
