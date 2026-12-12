@@ -872,6 +872,13 @@ def build_plugin():
     u49 = os.path.join(D, '..', 'PEGAR-the-faces-ubud-venta.html')   # page 5: the Ubud 49% page
     if os.path.exists(u49):
         shutil.copy(u49, os.path.join(PLUG, 'pages', 'ubud49.html'))
+    q = os.path.join(D, '..', 'quiet')   # Quiet Luxury design (python3 ../quiet/build_quiet.py first)
+    if os.path.isdir(os.path.join(q, 'out', 'pages')):
+        shutil.copytree(os.path.join(q, 'out', 'pages'), os.path.join(PLUG, 'pages', 'quiet'))
+        os.makedirs(os.path.join(PLUG, 'assets', 'quiet'))
+        for f in ('quiet.css', 'quiet.js'):
+            shutil.copy(os.path.join(q, f), os.path.join(PLUG, 'assets', 'quiet', f))
+        shutil.copytree(os.path.join(q, 'img'), os.path.join(PLUG, 'assets', 'quiet', 'img'))
     shutil.copy(os.path.join(D, 'plugin-src', 'readme.txt'), PLUG)
     z = os.path.join(PLUG, '..', 'thefaces-ubud-landings.zip')
     if os.path.exists(z):

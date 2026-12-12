@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: THE FACES · Ubud landings
- * Description: Five pages in one plugin: the Ubud 49% page (/own-49-of-operating-spa-in-ubud-bali/) and four landing pages for THE FACES Ubud in 10 languages (?lang=es, ru, uk, ar, zh, ja, th, fr, de) at /ubud-lifestyle/, /ubud-investor/, /ubud-operating-partner/ and /ubud-family/. One shared simulator, Forminator 703 for leads. Settings → THE FACES Ubud.
- * Version: 2.3.0
+ * Description: Five pages in one plugin: the Ubud 49% page (/own-49-of-operating-spa-in-ubud-bali/) and four landing pages for THE FACES Ubud in 10 languages (?lang=es, ru, uk, ar, zh, ja, th, fr, de) at /ubud-lifestyle/, /ubud-investor/, /ubud-operating-partner/ and /ubud-family/. Two designs: Quiet Luxury (new, English) and Classic. Forminator 703 for leads. Settings → THE FACES Ubud.
+ * Version: 2.4.0
  * Author: THE FACES PARTNERS
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TFUL_VERSION', '2.3.0' );
+define( 'TFUL_VERSION', '2.4.0' );
 define( 'TFUL_U49_SLUG', 'own-49-of-operating-spa-in-ubud-bali' );
 define( 'TFUL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TFUL_URL', plugin_dir_url( __FILE__ ) );
@@ -46,7 +46,34 @@ function tful_url( $slug, $lang ) {
 function tful_info( $slug ) {
 	$p = tful_pages()[ $slug ];
 	$l = tful_lang();
+	if ( tful_quiet_file( $slug, $l ) && tful_quiet_meta( $slug ) ) {
+		return tful_quiet_meta( $slug );
+	}
 	return isset( $p[ $l ] ) ? $p[ $l ] : $p['en'];
+}
+
+/* Quiet Luxury design: pages/quiet/<id>.<lang>.html, English for now; other languages keep the classic design */
+function tful_quiet_file( $id, $lang = 'en' ) {
+	if ( 'quiet' !== tful_opts()['design'] ) {
+		return '';
+	}
+	$f = TFUL_DIR . 'pages/quiet/' . $id . '.' . $lang . '.html';
+	return file_exists( $f ) ? $f : '';
+}
+function tful_quiet_now() {
+	$s = tful_current();
+	if ( $s ) {
+		return (bool) tful_quiet_file( $s, tful_lang() );
+	}
+	return tful_u49() && tful_quiet_file( 'ubud49' );
+}
+function tful_quiet_meta( $id ) {
+	static $m = null;
+	if ( null === $m ) {
+		$j = @file_get_contents( TFUL_DIR . 'pages/quiet/pages.json' ); // phpcs:ignore
+		$m = $j ? json_decode( $j, true ) : array();
+	}
+	return isset( $m[ $id ] ) ? $m[ $id ] : null;
 }
 
 function tful_opts() {
@@ -59,6 +86,7 @@ function tful_opts() {
 		'noindex'      => 1,
 		'draft_banner' => 1,
 		'u49'          => 1,            // 1 = serve the Ubud 49% page from this plugin (replaces the Elementor version)
+		'design'       => 'quiet',      // quiet | classic
 	);
 	$o = get_option( 'tful_options', array() );
 	return wp_parse_args( is_array( $o ) ? $o : array(), $defaults );
@@ -160,6 +188,13 @@ add_action( 'wp_head', function () {
 
 /* assets; theme styles are removed on these pages so the design is not altered */
 add_action( 'wp_enqueue_scripts', function () {
+	if ( tful_quiet_now() ) {
+		wp_enqueue_style( 'tful-q-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap&subset=cyrillic', array(), null );
+		wp_enqueue_style( 'tful-q', TFUL_URL . 'assets/quiet/quiet.css', array(), TFUL_VERSION );
+		wp_enqueue_script( 'tful-q', TFUL_URL . 'assets/quiet/quiet.js', array(), TFUL_VERSION, true );
+		wp_enqueue_script( 'tful-gate', TFUL_URL . 'assets/wa-gate.js', array( 'tful-q' ), TFUL_VERSION, true );
+		return;
+	}
 	if ( ! tful_current() ) {
 		return;
 	}
@@ -205,7 +240,10 @@ add_action( 'template_redirect', function () {
 	}
 	$o    = tful_opts();
 	$lang = tful_lang();
-	$file = TFUL_DIR . 'pages/' . $s . '.' . $lang . '.html';
+	$file = tful_quiet_file( $s, $lang );
+	if ( ! $file ) {
+		$file = TFUL_DIR . 'pages/' . $s . '.' . $lang . '.html';
+	}
 	if ( ! file_exists( $file ) ) {
 		$lang = 'en';
 		$file = TFUL_DIR . 'pages/' . $s . '.en.html';
@@ -216,7 +254,7 @@ add_action( 'template_redirect', function () {
 	foreach ( tful_langs() as $l ) {
 		$opts .= '<option value="' . esc_url( tful_url( $s, $l ) ) . '" data-l="' . esc_attr( $l ) . '"' . selected( $l, $lang, false ) . '>' . esc_html( isset( $names[ $l ] ) ? $names[ $l ] : $l ) . '</option>';
 	}
-	$body = str_replace( array( '%%A%%', '%%LANGSEL%%' ), array( untrailingslashit( TFUL_URL . 'assets' ), $opts ), $body );
+	$body = str_replace( array( '%%A%%', '%%Q%%', '%%LANGSEL%%' ), array( untrailingslashit( TFUL_URL . 'assets' ), untrailingslashit( TFUL_URL . 'assets/quiet' ), $opts ), $body );
 	if ( ! $o['draft_banner'] ) {
 		$body = preg_replace( '#<div class="draft">.*?</div>#s', '', $body, 1 );
 	}
@@ -274,7 +312,9 @@ add_action( 'template_redirect', function () {
 	if ( ! tful_u49() ) {
 		return;
 	}
-	$body = file_get_contents( TFUL_DIR . 'pages/ubud49.html' );
+	$q    = tful_quiet_file( 'ubud49' );
+	$body = file_get_contents( $q ? $q : TFUL_DIR . 'pages/ubud49.html' );
+	$body = str_replace( '%%Q%%', untrailingslashit( TFUL_URL . 'assets/quiet' ), $body );
 	status_header( 200 );
 	?><!doctype html>
 <html <?php language_attributes(); ?>>
@@ -282,7 +322,7 @@ add_action( 'template_redirect', function () {
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <?php wp_head(); ?>
-<style>html,body{margin:0;padding:0}body.tful-u49{background:#F8F7F3}</style>
+<style>html,body{margin:0;padding:0}body.tful-u49{background:<?php echo tful_quiet_file( 'ubud49' ) ? '#F5F1E9' : '#F8F7F3'; ?>}</style>
 </head>
 <body class="tful-body tful-u49">
 <?php
@@ -352,6 +392,10 @@ function tful_settings_page() {
 				<tr><th>Booking link (call with the founders)</th><td><input type="url" name="tful_options[calendar_url]" value="<?php echo esc_attr( $o['calendar_url'] ); ?>" class="regular-text" placeholder="https://calendar.app.google/…"><p class="description">Empty = the call buttons open WhatsApp.</p></td></tr>
 				<tr><th>Google Ads conversion (send_to)</th><td><input type="text" name="tful_options[ads_send_to]" value="<?php echo esc_attr( $o['ads_send_to'] ); ?>" class="regular-text" placeholder="AW-…/…"><p class="description">Only if Tag Assistant shows that the conversion is not recorded otherwise. Fires only after Forminator confirms the submission.</p></td></tr>
 				<tr><th>Hide from Google</th><td><label><input type="checkbox" name="tful_options[noindex]" value="1" <?php checked( $o['noindex'], 1 ); ?>> noindex (keep ticked until the pages are approved)</label></td></tr>
+				<tr><th>Design</th><td>
+					<label><input type="radio" name="tful_options[design]" value="quiet" <?php checked( $o['design'], 'quiet' ); ?>> Quiet Luxury (new · 5 pages in English; other languages keep the classic design)</label><br>
+					<label><input type="radio" name="tful_options[design]" value="classic" <?php checked( $o['design'], 'classic' ); ?>> Classic (previous design, 10 languages)</label>
+				</td></tr>
 				<tr><th>Ubud 49% page</th><td><label><input type="checkbox" name="tful_options[u49]" value="1" <?php checked( $o['u49'], 1 ); ?>> Serve /<?php echo esc_html( TFUL_U49_SLUG ); ?>/ from this plugin (untick to go back to the Elementor page)</label></td></tr>
 				<tr><th>Draft banner</th><td><label><input type="checkbox" name="tful_options[draft_banner]" value="1" <?php checked( $o['draft_banner'], 1 ); ?>> Show "Draft for review" at the top</label></td></tr>
 			</table>

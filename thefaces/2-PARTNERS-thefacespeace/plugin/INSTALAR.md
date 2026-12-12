@@ -22,6 +22,15 @@ La página Ubud 49 % la sirve el plugin en lugar de la versión de Elementor; la
 
 ---
 
+## Versión 2.4.0 · Diseño «Quiet Luxury»
+
+- Las 5 páginas (Ubud 49 %, investor, family, lifestyle y operating partner) tienen ahora el diseño nuevo, cada una con su portada propia.
+- Ajustes → THE FACES Ubud → **Design**: «Quiet Luxury» (nuevo) o «Classic» (el anterior). Si algo no te gusta, marca Classic y guarda: vuelve todo como estaba.
+- El diseño nuevo está en inglés. Los demás idiomas (?lang=ru, es…) siguen con el diseño clásico hasta que se traduzcan.
+- WhatsApp y Telegram: en la portada, en la barra del móvil, en el bloque de contacto y en el pie, siempre con la ventana de filtro antes.
+- Formulario por pasos: envía a través de Forminator 703, sin tocarlo.
+- Para regenerar: `python3 quiet/build_quiet.py` y luego `python3 landings-ubud/build_landings.py`.
+
 ## 1 · Subir el plugin
 
 1. Entra en el escritorio de WordPress (`thefacespeace.com/wp-admin`).

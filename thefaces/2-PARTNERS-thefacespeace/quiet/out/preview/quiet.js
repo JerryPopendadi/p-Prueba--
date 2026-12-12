@@ -13,6 +13,11 @@
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid'].forEach(function (k) { if (qs.get(k)) utm[k] = qs.get(k); });
   function track(ev, o) { o = o || {}; o.event = ev; o.landing = PAGE; o.lang = LANG; for (var k in utm) { if (k !== 'gclid') o[k] = utm[k]; } dl.push(o); }
 
+  /* language menu (values are page URLs) and the printable summary */
+  var ls = $('.hd select');
+  if (ls) ls.addEventListener('change', function () { var v = ls.value; if (/^(https?:|\/|\.)/.test(v)) location.href = v; });
+  $$('[data-print]').forEach(function (b) { b.addEventListener('click', function () { track('thefaces_cta', { cta: 'print_summary' }); window.print(); }); });
+
   /* header shadow, mobile bar */
   var hd = $('.hd'), mbar = $('.mbar'), hero = $('.hero');
   function onScroll() {
