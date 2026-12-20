@@ -20,7 +20,7 @@ Todo lo que hace falta para atender a un posible socio, desde el primer mensaje 
 
 | Proyecto | Estado | Participación | Condiciones | Dato clave |
 |---|---|---|---|---|
-| **THE FACES Ubud** | En funcionamiento (unos 3 años) | 300.000 USD | Hasta el 49 % de las acciones y hasta el 50 % del beneficio | Cuentas reales revisables con NDA. Se puede visitar hoy. |
+| **THE FACES Ubud** | En funcionamiento (unos 3 años) | **250.000 USD** (antes 300.000) | Hasta el 49 % de las acciones y hasta el 50 % del beneficio | Cuentas reales revisables con NDA. Se puede visitar hoy. |
 | **The White Temple** (Sanur) | Reforma en marcha | 250.000 USD | Hasta el 49 % / hasta el 50 % | Contrato de alquiler de 10 años firmado. 5 salas rituales. |
 | **WATERFALL** (Ubud) | En construcción | 300.000 USD | Hasta el 49 % / hasta el 50 % | Capital por tramos según hitos de obra. Se proponen tanteo, recompra y *tag-along*. |
 | **THE FACES SANUR** | Planos listos | 450.000 USD | Socio al 50/50 | 250 m² frente al Hyatt, dos plantas, 15 puestos, alquiler de 10 años firmado y en parte prepagado |
@@ -55,6 +55,7 @@ Común a todos:
 
 | Material | Dónde está | Para qué |
 |---|---|---|
+| **Presentación de Ubud 49 % · 250.000 USD (EN, RU)** | `presentacion/THE-FACES-PARTNERS-Ubud-49-EN.pdf` y `-RU.pdf` (se genera con `presentacion/ubud-250/build_deck.py`) | **La que se envía para Ubud.** 11 páginas, 2,4 MB, contactos actuales |
 | Presentación completa de los 4 proyectos (EN, RU) | `presentacion/THE-FACES-INVEST-4-projects-Bali-EN.pdf` y `-RU.pdf` | Tras la primera conversación |
 | Presentación corta (EN, RU) | `presentacion/THE-FACES-INVEST-minimal-*.pdf` | Primer contacto, móvil |
 | Catálogos con página de aviso legal (EN, ID, JA) | `legal/pdf/*-con-aviso.pdf` | Siempre que se envíe un catálogo antiguo |
@@ -67,6 +68,8 @@ Común a todos:
 | Fotos de Ubud y del diseño | `deck-ubud/img/`, `ubud-media/` | Mensajes y presentaciones |
 | Artículos del blog (proceso, due diligence, PT PMA, Ubud o Sanur…) | `blog-wordpress/` y en la web | Para responder dudas con un enlace |
 
+> **No enviar para Ubud las presentaciones «INVEST»**: tienen Ubud a 300.000 USD, el WhatsApp antiguo (+62 823 2322 3433), el Telegram @thefacesinvest y, en la corta en ruso, un ejemplo de «se recupera en 1,7 años». Para Ubud, usar la presentación nueva de arriba.
+>
 > Las presentaciones con «INVEST» en el nombre son anteriores al cambio de marca. El contenido vale, pero si se rehacen, que sean THE FACES PARTNERS.
 
 ## 5. Documentos que pedirá un inversor serio (tenerlos preparados)
